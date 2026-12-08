@@ -1,7 +1,10 @@
 name: Build installers
 
-# Builds native installers for Windows, macOS (Apple Silicon + Intel) and Linux.
-# Run it manually from the Actions tab, or push a tag like v0.1.0 to create a draft release.
+# Builds native installers for Windows, macOS and Linux.
+# macOS gets one universal app (Apple Silicon + Intel) built on a single runner: Intel macOS
+# runners are often unavailable, and one download for every Mac is simpler for users.
+# Run it manually from the Actions tab (installers are attached to the run as artifacts),
+# or push a tag like v0.1.0 to create a draft release with every installer.
 on:
   workflow_dispatch:
   push:
@@ -16,9 +19,7 @@ jobs:
       matrix:
         include:
           - platform: macos-latest
-            args: --target aarch64-apple-darwin
-          - platform: macos-latest
-            args: --target x86_64-apple-darwin
+            args: --target universal-apple-darwin
           - platform: ubuntu-22.04
             args: ""
           - platform: windows-latest
@@ -38,6 +39,7 @@ jobs:
           node-version: 22
           cache: npm
 
+      # A universal macOS app needs both Rust targets.
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}

@@ -32,8 +32,7 @@ Get the installer for your system from the [latest release](https://github.com/e
 | System | File |
 | --- | --- |
 | Windows | `.msi` or `-setup.exe` |
-| macOS (Apple Silicon: M1, M2, M3…) | `aarch64.dmg` |
-| macOS (Intel) | `x64.dmg` |
+| macOS (Apple Silicon or Intel) | `universal.dmg` (works on every Mac); release 0.1.0 has separate `aarch64.dmg` and `x64.dmg` |
 | Linux | `.AppImage`, `.deb` (Debian/Ubuntu) or `.rpm` (Fedora) |
 
 The installers are not signed yet, so the first time you open Codigram your system may warn you:
@@ -132,9 +131,10 @@ Installers end up in `src-tauri/target/release/bundle/`.
 ### Building for all three systems
 
 A Tauri app is built on the system it targets. The GitHub Actions workflow in
-`.github/workflows/build.yml` builds Windows (`.msi`, `.exe`), macOS (`.dmg`, Apple Silicon
-and Intel) and Linux (`.deb`, `.rpm`, `.AppImage`). Push a tag such as `v0.1.0` to get a
-draft release with every installer attached, or run it by hand from the Actions tab.
+`.github/workflows/build.yml` builds Windows (`.msi`, `.exe`), macOS (one universal `.dmg`
+for Apple Silicon and Intel) and Linux (`.deb`, `.rpm`, `.AppImage`). Push a tag such as
+`v0.2.0` to get a draft release with every installer attached, or run it by hand from the
+Actions tab to get the installers as downloadable artifacts of the run.
 
 ## Project layout
 
