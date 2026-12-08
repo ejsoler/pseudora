@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <title>Codigram — Source Code</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="/src/code-window.css" />
+  </head>
+  <body class="code-window">
+    <header class="toolbar">
+      <span class="cw-title">Source Code</span>
+      <div class="spacer"></div>
+      <button class="tb compare-btn" type="button" data-act="compare" aria-pressed="false" title="Show two languages side by side"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg><span>Compare</span></button>
+    </header>
+    <main class="cw-panes"></main>
+    <footer class="status"><span class="status-msg">Waiting for the flowchart…</span><span class="status-file"></span></footer>
+    <script type="module" src="/src/code-window.ts"></script>
+  </body>
+</html>

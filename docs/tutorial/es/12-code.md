@@ -1,0 +1,19 @@
+---
+title: "12. Del flowchart al código"
+---
+
+<sub>[Tutorial de Codigram](index.md) · [Read in English](../en/12-code.md)</sub>
+
+# 12. Del flowchart al código
+
+<p>Cada flowchart es un programa de verdad. Presiona <kbd>Source Code</kbd> (<kbd>Ctrl+E</kbd>) para verlo en una ventana aparte, o elige un <kbd>Layout</kbd> con panel <b>Code</b> para verlo junto al diagrama.</p>
+<ul>
+  <li>Haz clic en el botón del lenguaje para elegir entre <b>35 lenguajes</b>: Python, JavaScript, Java, C++, C#, Go, Rust, Swift, Pascal… y pseudocódigo.</li>
+  <li>El código se actualiza mientras editas el flowchart. Compara los bloques con las líneas de código para aprender cómo cada lenguaje escribe la misma idea.</li>
+  <li>Usa <kbd>Copy</kbd> o <kbd>Save as file</kbd> para seguir trabajando el código en tu editor.</li>
+</ul>
+<p>Algunos lenguajes no pueden hacerlo todo (por ejemplo, Bash solo usa números enteros). Cuando pasa, el código incluye un comentario que lo explica.</p>
+
+---
+
+[← Anterior: Leer y escribir archivos](11-files.md) · [Todas las lecciones](index.md) · [Siguiente: Guardar, exportar y personalizar →](13-save.md)

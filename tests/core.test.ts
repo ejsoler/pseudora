@@ -1,0 +1,309 @@
+import { describe, expect, it } from "vitest";
+import { newFunction, newProgram, newStmt, type Program, type Stmt } from "../src/core/model";
+import { describeFrame, Interpreter, RuntimeError } from "../src/core/interpreter";
+import { parseExpr } from "../src/core/expr";
+import { generateCode, LANGUAGES } from "../src/core/codegen";
+
+function s<K extends Stmt["kind"]>(kind: K, props: Partial<Extract<Stmt, { kind: K }>>): Stmt {
+  return Object.assign(newStmt(kind), props) as Stmt;
+}
+
+function run(p: Program, inputs: string[] = []): string {
+  let out = "";
+  const it = new Interpreter(p, { output: (t, nl) => (out += t + (nl ? "\n" : "")) }).run();
+  let r = it.next();
+  while (!r.done) {
+    r = r.value.type === "input" ? it.next(inputs.shift()) : it.next();
+  }
+  return out;
+}
+
+function factorialProgram(): Program {
+  const p = newProgram();
+  const fact = newFunction("Factorial");
+  fact.params = [{ name: "n", type: "Integer", isArray: false }];
+  fact.returnType = "Integer";
+  fact.returnVar = "result";
+  fact.body = [
+    s("declare", { names: "result", type: "Integer" }),
+    s("if", {
+      condition: "n <= 1",
+      then: [s("assign", { variable: "result", expression: "1" })],
+      else: [s("assign", { variable: "result", expression: "n * Factorial(n - 1)" })],
+    }),
+  ];
+  p.functions.push(fact);
+  p.functions[0].body = [
+    s("declare", { names: "n, i", type: "Integer" }),
+    s("declare", { names: "squares", type: "Integer", isArray: true, size: "5" }),
+    s("input", { variable: "n" }),
+    s("output", { expression: '"Factorial of " & n & " is " & Factorial(n)' }),
+    s("for", {
+      variable: "i",
+      start: "0",
+      end: "4",
+      body: [s("assign", { variable: "squares[i]", expression: "i ^ 2" })],
+    }),
+    s("output", { expression: "squares[4] + 7 / 2", newline: false }),
+    s("output", { expression: '" " & 7.0 / 2 & " " & (3 > 2 and not false)' }),
+    s("declare", { names: "k", type: "Integer" }),
+    s("assign", { variable: "k", expression: "0" }),
+    s("do", { condition: "k < 3", body: [s("assign", { variable: "k", expression: "k + 1" })] }),
+    s("while", { condition: "k > 0", body: [s("output", { expression: "k", newline: false }), s("assign", { variable: "k", expression: "k - 1" })] }),
+    s("for", { variable: "i", start: "10", end: "1", step: "3", descending: true, body: [s("output", { expression: '" " & i', newline: false })] }),
+  ];
+  return p;
+}
+
+describe("expressions", () => {
+  it("respects precedence", () => {
+    const e = parseExpr("1 + 2 * 3 ^ 2 = 19 and not x");
+    expect(e.k).toBe("bin");
+  });
+  it("reports readable errors", () => {
+    expect(() => parseExpr("(1 + 2")).toThrow(/Expected '\)'/);
+    expect(() => parseExpr('"abc')).toThrow(/closing quote/);
+  });
+});
+
+describe("interpreter", () => {
+  it("runs a complete program", () => {
+    expect(run(factorialProgram(), ["5"])).toBe("Factorial of 5 is 120\n19 3.5 true\n321 10 7 4 1");
+  });
+  it("re-asks on invalid input", () => {
+    const p = newProgram();
+    p.functions[0].body = [s("declare", { names: "x", type: "Integer" }), s("input", { variable: "x" }), s("output", { expression: "x * 2" })];
+    expect(run(p, ["abc", "4"])).toBe("'abc' is not a valid Integer. Try again.\n8\n");
+  });
+  it("reports runtime errors with the block id", () => {
+    const p = newProgram();
+    const bad = s("output", { expression: "y" });
+    p.functions[0].body = [bad];
+    try {
+      run(p);
+      throw new Error("should fail");
+    } catch (e) {
+      expect(e).toBeInstanceOf(RuntimeError);
+      expect((e as RuntimeError).blockId).toBe(bad.id);
+      expect((e as Error).message).toMatch(/not been declared/);
+    }
+  });
+  it("drops the decimals when a Real is stored in an Integer (like Flowgorithm)", () => {
+    const p = newProgram();
+    p.functions[0].body = [
+      s("declare", { names: "x, y", type: "Integer" }),
+      s("assign", { variable: "x", expression: "7.9" }),
+      s("assign", { variable: "y", expression: "-2.5" }),
+      s("output", { expression: 'x & " " & y' }),
+    ];
+    expect(run(p)).toBe("7 -2\n");
+    expect(generateCode(p, "Java")).toContain("x = (int) (7.9);");
+    expect(generateCode(p, "Python")).toContain("x = int(7.9)");
+    expect(generateCode(p, "Go")).toContain("x = int(7.9)");
+    expect(generateCode(p, "Rust")).toContain("x = (7.9) as i64;");
+  });
+});
+
+describe("code generation", () => {
+  for (const lang of LANGUAGES) {
+    it(`generates ${lang}`, () => {
+      const code = generateCode(factorialProgram(), lang);
+      expect(code).toContain("Factorial");
+      expect(code).not.toContain("invalid expression");
+    });
+  }
+  it("renames identifiers that a language reserves", () => {
+    const p = factorialProgram(); // uses variables named n, i, result
+    p.functions[0].body.unshift(s("declare", { names: "name, data", type: "String" }));
+    expect(generateCode(p, "Pascal")).toContain("result_: Integer;");
+    expect(generateCode(p, "Nim")).toContain("var resultVar: int");
+    expect(generateCode(p, "QBasic")).toContain("DIM nameVar AS STRING");
+    expect(generateCode(p, "AppleScript")).toContain("set |data| to");
+    expect(generateCode(p, "VBA")).toContain("Dim name_ As String");
+  });
+  it("keeps compound loop bounds together (Smalltalk has no precedence)", () => {
+    const p = newProgram();
+    p.functions[0].body = [s("declare", { names: "i, n", type: "Integer" }), s("assign", { variable: "n", expression: "3" }), s("for", { variable: "i", start: "0", end: "n - 1", body: [] })];
+    expect(generateCode(p, "Smalltalk")).toContain("[i <= (n - 1)] whileTrue: [");
+  });
+  it("calls methods on typed values in Rust and wraps literals in C++", () => {
+    const p = newProgram();
+    p.functions[0].body = [s("output", { expression: 'Abs(-7) & 2 ^ 10 & Len("hello")' })];
+    expect(generateCode(p, "Rust")).toContain("((-7) as i64).abs()");
+    expect(generateCode(p, "Rust")).toContain("(2 as i64).pow(10 as u32)");
+    expect(generateCode(p, "C++")).toContain('string("hello").length()');
+  });
+  it("wraps method receivers in parentheses", () => {
+    const p = newProgram();
+    p.functions[0].body = [s("output", { expression: 'ToFixed(7.0 / 2, 2) & Len("a" & "b")' })];
+    const js = generateCode(p, "JavaScript");
+    expect(js).toContain("(7.0 / 2).toFixed(2)");
+    expect(js).toContain('("a" + "b").length');
+    expect(generateCode(p, "Java")).toContain('("a" + "b").length()');
+  });
+  it("produces runnable-looking Python", () => {
+    const code = generateCode(factorialProgram(), "Python");
+    expect(code).toContain("def Factorial(n):");
+    expect(code).toContain("for i in range(10, 1 - 1, -3):");
+    expect(code).toContain('print("Factorial of " + str(n) + " is " + str(Factorial(n)))');
+  });
+});
+
+describe("turtle, files and breakpoints", () => {
+  function runIO(p: Program, files: Record<string, string> = {}) {
+    let out = "";
+    const ops: string[] = [];
+    const events: string[] = [];
+    const it = new Interpreter(p, { output: (t, nl) => (out += t + (nl ? "\n" : "")), turtle: (op) => ops.push(JSON.stringify(op)) }).run();
+    let r = it.next();
+    while (!r.done) {
+      const ev = r.value;
+      events.push(ev.type);
+      if (ev.type === "file-read") r = it.next(files[ev.path]);
+      else if (ev.type === "file-write") {
+        files[ev.path] = ev.content;
+        r = it.next();
+      } else r = it.next();
+    }
+    return { out, ops, events, files };
+  }
+
+  it("sends turtle commands", () => {
+    const p = newProgram();
+    p.functions[0].body = [
+      s("pen", { down: false, color: "red", width: "1 + 2" }),
+      s("forward", { distance: "10 * 2" }),
+      s("turn", { angle: "90", direction: "left" }),
+      s("home", {}),
+      s("clear", {}),
+    ];
+    expect(runIO(p).ops).toEqual([
+      '{"op":"pen","down":false,"color":"red","width":3}',
+      '{"op":"forward","distance":20,"draw":true}',
+      '{"op":"turn","degrees":-90}',
+      '{"op":"home"}',
+      '{"op":"clear"}',
+    ]);
+  });
+
+  it("writes, appends and reads files", () => {
+    const p = newProgram();
+    p.functions[0].body = [
+      s("declare", { names: "n, total", type: "Integer" }),
+      s("open", { path: '"a.txt"', mode: "write" }),
+      s("write", { expression: "5" }),
+      s("close", {}),
+      s("open", { path: '"a.txt"', mode: "append" }),
+      s("write", { expression: "7" }),
+      s("close", {}),
+      s("assign", { variable: "total", expression: "0" }),
+      s("open", { path: '"a.txt"', mode: "read" }),
+      s("while", { condition: "not EndOfFile()", body: [s("read", { variable: "n" }), s("assign", { variable: "total", expression: "total + n" })] }),
+      s("close", {}),
+      s("output", { expression: "total" }),
+    ];
+    const r = runIO(p);
+    expect(r.files["a.txt"]).toBe("5\n7\n");
+    expect(r.out).toBe("12\n");
+  });
+
+  it("saves a file the program forgot to close", () => {
+    const p = newProgram();
+    p.functions[0].body = [s("open", { path: '"b.txt"', mode: "write" }), s("write", { expression: '"hi"' })];
+    expect(runIO(p).files["b.txt"]).toBe("hi\n");
+  });
+
+  it("reports reading past the end and missing files", () => {
+    const p = newProgram();
+    p.functions[0].body = [s("declare", { names: "x", type: "Integer" }), s("open", { path: '"c.txt"', mode: "read" }), s("read", { variable: "x" })];
+    expect(() => runIO(p, { "c.txt": "" })).toThrow(/no more lines/);
+    expect(() => runIO(p)).toThrow(/does not exist/);
+  });
+
+  it("yields a breakpoint event", () => {
+    const p = newProgram();
+    p.functions[0].body = [s("breakpoint", {})];
+    expect(runIO(p).events).toContain("breakpoint");
+  });
+
+  it("generates code for the new blocks in every language", () => {
+    const p = newProgram();
+    p.functions[0].body = [
+      s("declare", { names: "x", type: "Integer" }),
+      s("open", { path: '"d.txt"', mode: "read" }),
+      s("while", { condition: "not EndOfFile()", body: [s("read", { variable: "x" })] }),
+      s("close", {}),
+      s("forward", { distance: "50" }),
+      s("breakpoint", {}),
+    ];
+    for (const lang of LANGUAGES) expect(generateCode(p, lang)).not.toContain("invalid expression");
+    const py = generateCode(p, "Python");
+    expect(py).toContain("import turtle");
+    expect(py).toContain("t.forward(50)");
+    expect(py).toContain("while not end_of_file(file):");
+    expect(generateCode(p, "Java")).toContain("while (fileReader.ready())");
+    expect(generateCode(p, "C++")).toContain("while (fileIn.peek() != EOF)");
+  });
+});
+
+describe("input prompt", () => {
+  const prog = () => {
+    const p = newProgram();
+    p.functions[0].body = [
+      s("declare", { names: "age", type: "Integer" }),
+      s("declare", { names: "name", type: "String" }),
+      s("input", { variable: "name", prompt: '"Name: "' }),
+      s("input", { variable: "age", prompt: 'name & ", your age? "' }),
+      s("output", { expression: 'name & " is " & age' }),
+    ];
+    return p;
+  };
+  it("shows the prompt on the same line as the answer, and again after a bad value", () => {
+    expect(run(prog(), ["Ana", "x", "12"])).toBe("Name: Ana, your age? 'x' is not a valid Integer. Try again.\nAna, your age? Ana is 12\n");
+  });
+  it("generates the prompt in every language", () => {
+    const p = prog();
+    expect(generateCode(p, "Python")).toContain('name = input("Name: ")');
+    expect(generateCode(p, "Python")).toContain('age = int(input(name + ", your age? "))');
+    expect(generateCode(p, "Java")).toContain('System.out.print("Name: ");');
+    expect(generateCode(p, "JavaScript")).toContain('name = prompt("Name: ");');
+    expect(generateCode(p, "Bash")).toContain('read -r -p "Name: " name');
+    expect(generateCode(p, "QBasic")).toContain('INPUT "Name: ", nameVar');
+    expect(generateCode(p, "QBasic")).toContain('PRINT nameVar + ", your age? ";');
+    expect(generateCode(p, "VBA")).toContain('name_ = InputBox("Name: ")');
+    expect(generateCode(p, "Go")).toContain('fmt.Print("Name: ")');
+    for (const lang of LANGUAGES) expect(generateCode(p, lang), lang).not.toContain("invalid expression");
+  });
+});
+
+describe("decimal places for Real values", () => {
+  const prog = (decimals?: number) => {
+    const p = newProgram();
+    if (decimals !== undefined) p.realDecimals = decimals;
+    p.functions[0].body = [
+      s("declare", { names: "r, tiny", type: "Real" }),
+      s("declare", { names: "n", type: "Integer" }),
+      s("assign", { variable: "r", expression: "35.0 / 3" }),
+      s("assign", { variable: "tiny", expression: "-0.001" }),
+      s("assign", { variable: "n", expression: "7" }),
+      s("output", { expression: 'r & " | " & ToString(r) & " | " & tiny & " | " & n & " | " & 4.0' }),
+    ];
+    return p;
+  };
+  it("is automatic by default", () => {
+    expect(run(prog())).toBe("11.6666666666667 | 11.6666666666667 | -0.001 | 7 | 4.0\n");
+  });
+  it("uses the chosen number of decimals for Reals only", () => {
+    expect(run(prog(2))).toBe("11.67 | 11.67 | 0.00 | 7 | 4.00\n");
+    expect(run(prog(0))).toBe("12 | 12 | 0 | 7 | 4\n");
+  });
+  it("applies to the Variables panel", () => {
+    const interp = new Interpreter(prog(3), { output: () => {} });
+    const g = interp.run();
+    let r = g.next();
+    while (!r.done) r = g.next();
+    const rows = describeFrame(interp.stack[0], interp.decimals);
+    expect(rows.find((x) => x.name === "r")?.value).toBe("11.667");
+    expect(rows.find((x) => x.name === "n")?.value).toBe("7");
+  });
+});

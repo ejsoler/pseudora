@@ -1,0 +1,28 @@
+---
+title: "13. Guardar, exportar y personalizar"
+---
+
+<sub>[Tutorial de Codigram](index.md) · [Read in English](../en/13-save.md)</sub>
+
+# 13. Guardar, exportar y personalizar
+
+<ul>
+  <li><kbd>Save</kbd> (<kbd>Ctrl+S</kbd>) guarda tu flowchart como archivo <code>.cgm</code>; <kbd>Open</kbd> (<kbd>Ctrl+O</kbd>) lo vuelve a cargar.</li>
+  <li><kbd>Open</kbd> también lee programas de <b>Flowgorithm</b> (<code>.fprg</code>), y el menú junto a <kbd>Save</kbd> puede guardar en ese formato, para compartir programas con quienes usan Flowgorithm.</li>
+  <li><kbd>Copy Image</kbd> pone el flowchart en el portapapeles, listo para pegar en un documento. <kbd>Export Image</kbd> guarda un PNG y <kbd>Export SVG</kbd> un archivo vectorial que se ve nítido a cualquier tamaño.</li>
+  <li><kbd>Colors</kbd> cambia el color de cada tipo de bloque (prueba <b>Monochrome</b> para imprimir).</li>
+  <li>El botón de tema alterna entre <b>System</b>, <b>Light</b> y <b>Dark</b>.</li>
+  <li><kbd>Layout</kbd> elige qué paneles aparecen junto al diagrama.</li>
+</ul>
+<h4>Atajos útiles</h4>
+<table>
+  <tr><td><kbd>F5</kbd></td><td>Run</td><td><kbd>F10</kbd></td><td>Step</td></tr>
+  <tr><td><kbd>Shift+F5</kbd></td><td>Stop</td><td><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd></td><td>Undo / Redo</td></tr>
+  <tr><td><kbd>Enter</kbd></td><td>Editar el bloque seleccionado</td><td><kbd>Ctrl+D</kbd></td><td>Duplicate</td></tr>
+  <tr><td><kbd>Ctrl</kbd> + rueda</td><td>Zoom</td><td><kbd>Ctrl+E</kbd></td><td>Source Code</td></tr>
+</table>
+<p>En Mac, usa <kbd>⌘</kbd> en lugar de <kbd>Ctrl</kbd>.</p>
+
+---
+
+[← Anterior: Del flowchart al código](12-code.md) · [Todas las lecciones](index.md) · [Siguiente: Referencia: operadores y functions →](14-reference.md)

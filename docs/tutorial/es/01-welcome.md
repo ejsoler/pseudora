@@ -1,0 +1,20 @@
+---
+title: "1. Bienvenido a Codigram"
+---
+
+<sub>[Tutorial de Codigram](index.md) · [Read in English](../en/01-welcome.md)</sub>
+
+# 1. Bienvenido a Codigram
+
+<p>Codigram te permite escribir programas dibujando <b>flowcharts</b> (diagramas de flujo). Cada bloque es una instrucción y las flechas muestran el orden en que se ejecutan. Cuando quieras, Codigram te muestra el mismo programa en 35 lenguajes de programación.</p>
+<h4>La ventana</h4>
+<ul>
+  <li><b>Barra de herramientas</b> (arriba): abrir y guardar, ejecutar el programa con <b>Run</b>, zoom, exportar y cambiar el <b>Layout</b>.</li>
+  <li><b>Flowchart</b> (centro): tu programa. Siempre empieza en <b>Main</b> y termina en <b>End</b>.</li>
+  <li><b>Paneles</b> (derecha): la <b>Console</b> muestra lo que escribe tu programa y te deja escribir respuestas; <b>Variables</b> muestra los valores mientras se ejecuta.</li>
+</ul>
+<p>Usa <kbd>Siguiente</kbd> para seguir las lecciones en orden, o elige cualquiera de la lista. Casi todas tienen un <b>ejemplo</b> que puedes abrir y ejecutar.</p>
+
+---
+
+[Todas las lecciones](index.md) · [Siguiente: Tu primer programa →](02-first.md)

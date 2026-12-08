@@ -1,0 +1,17 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permissions for the editor and the source code window",
+  "windows": ["main", "code"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-set-title",
+    "core:window:allow-set-theme",
+    "core:window:allow-set-focus",
+    "core:window:allow-set-size",
+    "core:window:allow-destroy",
+    "core:window:allow-close",
+    "core:webview:allow-create-webview-window",
+    "dialog:default"
+  ]
+}

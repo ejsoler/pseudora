@@ -1,0 +1,22 @@
+---
+title: "11. Leer y escribir archivos"
+---
+
+<sub>[Tutorial de Codigram](index.md) · [Read in English](../en/11-files.md)</sub>
+
+# 11. Leer y escribir archivos
+
+<p>Los programas pueden guardar datos en archivos de texto y leerlos después, una línea a la vez.</p>
+<ol>
+  <li><img src="../../images/blocks/open.svg" alt="Open" width="24" height="17" style="vertical-align:-3px"> <b>Open</b> abre un archivo por nombre, por ejemplo <code>"scores.txt"</code>, en modo <b>Read</b>, <b>Write</b> (reemplaza el archivo) o <b>Append</b> (agrega al final).</li>
+  <li><img src="../../images/blocks/write.svg" alt="Write" width="24" height="17" style="vertical-align:-3px"> <b>Write</b> agrega una línea; <img src="../../images/blocks/read.svg" alt="Read" width="24" height="17" style="vertical-align:-3px"> <b>Read</b> lee la siguiente línea en una variable.</li>
+  <li><img src="../../images/blocks/close.svg" alt="Close" width="24" height="17" style="vertical-align:-3px"> <b>Close</b> cierra el archivo cuando terminas.</li>
+</ol>
+<p>Para leer un archivo completo, usa un loop con <code>While not EndOfFile()</code>.</p>
+<p>Un nombre sin carpeta se busca junto a tu flowchart guardado (o en Documentos si todavía no lo guardaste). Solo puede haber un archivo abierto a la vez.</p>
+
+<p>💡 Pruébalo en Codigram: abre <b>Examples → Save and read a file</b> y presiona <kbd>Run</kbd>.</p>
+
+---
+
+[← Anterior: Dibujar con Turtle Graphics](10-turtle.md) · [Todas las lecciones](index.md) · [Siguiente: Del flowchart al código →](12-code.md)

@@ -1,0 +1,23 @@
+---
+title: "10. Drawing with Turtle Graphics"
+---
+
+<sub>[Codigram Tutorial](index.md) · [Leer en español](../es/10-turtle.md)</sub>
+
+# 10. Drawing with Turtle Graphics
+
+<p>Imagine a turtle holding a pen. You give it orders and it draws as it moves. The drawing appears in the <b>Graphics</b> panel.</p>
+<ul>
+  <li><img src="../../images/blocks/forward.svg" alt="Forward" width="24" height="17" style="vertical-align:-3px"> <b>Forward</b>: moves ahead a distance, for example <code>100</code>.</li>
+  <li><img src="../../images/blocks/turn.svg" alt="Turn" width="24" height="17" style="vertical-align:-3px"> <b>Turn</b>: rotates right or left a number of degrees (<code>90</code> is a corner).</li>
+  <li><img src="../../images/blocks/pen.svg" alt="Pen" width="24" height="17" style="vertical-align:-3px"> <b>Pen</b>: <b>Up</b> moves without drawing, <b>Down</b> draws. Also sets the colour and width.</li>
+  <li><img src="../../images/blocks/home.svg" alt="Home" width="24" height="17" style="vertical-align:-3px"> <b>Home</b>: back to the center, facing up.</li>
+  <li><img src="../../images/blocks/clear.svg" alt="Clear" width="24" height="17" style="vertical-align:-3px"> <b>Clear</b>: erases the drawing.</li>
+</ul>
+<p>The canvas is 400 × 400 with (0, 0) in the center. Try a square: a For loop that repeats 4 times <code>Forward 100</code> and <code>Turn right 90</code>.</p>
+
+<p>💡 Try it in Codigram: open <b>Examples → Turtle star</b> and press <kbd>Run</kbd>.</p>
+
+---
+
+[← Previous: Arrays](09-arrays.md) · [All lessons](index.md) · [Next: Reading and writing files →](11-files.md)

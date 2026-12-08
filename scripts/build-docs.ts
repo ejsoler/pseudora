@@ -1,0 +1,117 @@
+// Builds the tutorial web pages in docs/ from the same lessons the app shows.
+// Run with: npm run docs
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { LESSONS, type TutorialLang } from "../src/ui/tutorial-content";
+import { EXAMPLES } from "../src/ui/examples";
+import { shapeIcon } from "../src/ui/render";
+import type { StmtKind } from "../src/core/model";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..", "docs");
+
+// Block colours of the light theme (same as src/styles.css).
+const COLORS: Record<string, [string, string]> = {
+  declare: ["#fff4c7", "#c49a17"],
+  assign: ["#ffe3c8", "#d97a26"],
+  input: ["#d9ecff", "#3a80c9"],
+  output: ["#d7f4e3", "#2f9e63"],
+  if: ["#fde2e5", "#d1506a"],
+  while: ["#ece4ff", "#7a5bd6"],
+  for: ["#ece4ff", "#7a5bd6"],
+  do: ["#ece4ff", "#7a5bd6"],
+  call: ["#d6f3f2", "#22948f"],
+  comment: ["#f3f3f3", "#9a9a9a"],
+  forward: ["#e5f5cf", "#5f9419"],
+  turn: ["#e5f5cf", "#5f9419"],
+  pen: ["#e5f5cf", "#5f9419"],
+  home: ["#e5f5cf", "#5f9419"],
+  clear: ["#e5f5cf", "#5f9419"],
+  open: ["#daf0fb", "#2785b8"],
+  close: ["#daf0fb", "#2785b8"],
+  read: ["#daf0fb", "#2785b8"],
+  write: ["#e2e7fd", "#4f63c9"],
+  breakpoint: ["#ffdcd9", "#d63c35"],
+};
+
+const NAMES: Record<string, string> = { declare: "Declare", assign: "Assign", input: "Input", output: "Output", if: "If", while: "While", for: "For", do: "Do", call: "Call", comment: "Comment", forward: "Forward", turn: "Turn", pen: "Pen", home: "Home", clear: "Clear", open: "Open", close: "Close", read: "Read", write: "Write", breakpoint: "Breakpoint" };
+
+function write(path: string, text: string): void {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, text);
+}
+
+// ------------------------------------------------------------ block images
+
+for (const [kind, [fill, stroke]] of Object.entries(COLORS)) {
+  const inner = /<svg[^>]*>([\s\S]*)<\/svg>/.exec(shapeIcon(kind as StmtKind))![1];
+  const dash = kind === "comment" ? "stroke-dasharray:3 2;" : "";
+  write(
+    join(root, "images", "blocks", `${kind}.svg`),
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 32 22" width="32" height="22"><style>.shape{fill:${fill};stroke:${stroke};stroke-width:1.5;${dash}}.inner{fill:none;stroke:${stroke};stroke-width:1.1}</style>${inner}</svg>\n`,
+  );
+}
+
+// ------------------------------------------------------------ lesson pages
+
+const UI: Record<TutorialLang, { title: string; lessons: string; prev: string; next: string; index: string; example: string; other: string; otherLink: string; intro: string; app: string }> = {
+  en: {
+    title: "Codigram Tutorial",
+    lessons: "Lessons",
+    prev: "Previous",
+    next: "Next",
+    index: "All lessons",
+    example: "Try it in Codigram: open <b>Examples → {name}</b> and press <kbd>Run</kbd>.",
+    other: "Leer en español",
+    otherLink: "../es/index.md",
+    intro: "Learn to program with flowcharts. These are the same lessons you find in the app under <b>Tutorial</b> (<kbd>F1</kbd>).",
+    app: "Back to Codigram",
+  },
+  es: {
+    title: "Tutorial de Codigram",
+    lessons: "Lecciones",
+    prev: "Anterior",
+    next: "Siguiente",
+    index: "Todas las lecciones",
+    example: "Pruébalo en Codigram: abre <b>Examples → {name}</b> y presiona <kbd>Run</kbd>.",
+    other: "Read in English",
+    otherLink: "../en/index.md",
+    intro: "Aprende a programar con flowcharts. Son las mismas lecciones que encuentras en la app en <b>Tutorial</b> (<kbd>F1</kbd>). Los términos de programación (If, While, loop, Declare…) se mantienen en inglés porque son las palabras que usan la app y el código.",
+    app: "Volver a Codigram",
+  },
+};
+
+const fileName = (i: number) => `${String(i + 1).padStart(2, "0")}-${LESSONS[i].id}.md`;
+const frontMatter = (title: string) => `---\ntitle: "${title.replace(/"/g, '\\"')}"\n---\n\n`;
+
+for (const lang of ["en", "es"] as TutorialLang[]) {
+  const t = UI[lang];
+  const dir = join(root, "tutorial", lang);
+
+  LESSONS.forEach((lesson, i) => {
+    const body = lesson.body[lang]
+      .trim()
+      .replace(/\{\{(\w+)\}\}/g, (_m, kind: string) => `<img src="../../images/blocks/${kind}.svg" alt="${NAMES[kind] ?? kind}" width="24" height="17" style="vertical-align:-3px">`);
+    const example = lesson.example && EXAMPLES.some((e) => e.name === lesson.example) ? `\n\n<p>💡 ${t.example.replace("{name}", lesson.example)}</p>` : "";
+    const nav = [
+      i > 0 ? `[← ${t.prev}: ${LESSONS[i - 1].title[lang]}](${fileName(i - 1)})` : "",
+      `[${t.index}](index.md)`,
+      i < LESSONS.length - 1 ? `[${t.next}: ${LESSONS[i + 1].title[lang]} →](${fileName(i + 1)})` : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    const other = `${t.otherLink.replace("index.md", "")}${fileName(i)}`;
+    write(
+      join(dir, fileName(i)),
+      `${frontMatter(`${i + 1}. ${lesson.title[lang]}`)}<sub>[${t.title}](index.md) · [${t.other}](${other})</sub>\n\n# ${i + 1}. ${lesson.title[lang]}\n\n${body}${example}\n\n---\n\n${nav}\n`,
+    );
+  });
+
+  const list = LESSONS.map((l, i) => `${i + 1}. [${l.title[lang]}](${fileName(i)})`).join("\n");
+  write(
+    join(dir, "index.md"),
+    `${frontMatter(t.title)}# ${t.title}\n\n${t.intro}\n\n<sub>[${t.other}](${t.otherLink})</sub>\n\n## ${t.lessons}\n\n${list}\n\n---\n\n[${t.app}](../index.md)\n`,
+  );
+}
+
+console.log(`Wrote ${LESSONS.length * 2} lessons and ${Object.keys(COLORS).length} block images to docs/.`);

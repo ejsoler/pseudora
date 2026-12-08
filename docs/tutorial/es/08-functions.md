@@ -1,0 +1,25 @@
+---
+title: "8. Functions"
+---
+
+<sub>[Tutorial de Codigram](index.md) · [Read in English](../en/08-functions.md)</sub>
+
+# 8. Functions
+
+<p>Una <b>function</b> es un pequeño programa con su propio flowchart que puedes usar muchas veces. Créala con la pestaña <kbd>+ Function</kbd> sobre el diagrama.</p>
+<ul>
+  <li>Los <b>parameters</b> son los valores que recibe la function, por ejemplo <code>Integer n</code>.</li>
+  <li>Una function puede <b>return</b> (devolver) un valor: elige el <b>Return type</b> y la variable cuyo valor se devuelve. Declara esa variable dentro de la function.</li>
+</ul>
+<p>Cómo usarla:</p>
+<ul>
+  <li>Si devuelve un valor, úsala dentro de cualquier expresión: <code>total = Square(5) + 1</code>.</li>
+  <li>Si no devuelve nada, ejecútala con un bloque <img src="../../images/blocks/call.svg" alt="Call" width="24" height="17" style="vertical-align:-3px"> <b>Call</b>: <code>ShowMenu()</code>.</li>
+</ul>
+<p>Cada function tiene sus propias variables. Una function incluso puede llamarse a sí misma (<b>recursion</b>), como en el ejemplo del factorial. Haz doble clic en una pestaña para editar el nombre y los parameters.</p>
+
+<p>💡 Pruébalo en Codigram: abre <b>Examples → Factorial (recursion)</b> y presiona <kbd>Run</kbd>.</p>
+
+---
+
+[← Anterior: Ejecutar paso a paso](07-debug.md) · [Todas las lecciones](index.md) · [Siguiente: Arrays →](09-arrays.md)

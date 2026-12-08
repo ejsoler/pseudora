@@ -1,0 +1,21 @@
+---
+title: "9. Arrays"
+---
+
+<sub>[Tutorial de Codigram](index.md) · [Read in English](../en/09-arrays.md)</sub>
+
+# 9. Arrays
+
+<p>Un <b>array</b> guarda muchos valores del mismo tipo bajo un solo nombre. En un bloque <img src="../../images/blocks/declare.svg" alt="Declare" width="24" height="17" style="vertical-align:-3px"> <b>Declare</b>, marca <b>Array</b> e indica el <b>size</b> (tamaño):</p>
+<pre>Integer Array scores[5]</pre>
+<p>Cada elemento tiene una posición llamada <b>index</b>, que empieza en <b>0</b>: <code>scores[0]</code> es el primero y <code>scores[4]</code> el último. Usar un index fuera del array detiene el programa con un error.</p>
+<p>Los arrays y los loops For funcionan muy bien juntos:</p>
+<pre>For i = 0 to Size(scores) - 1
+    scores[i] = i * 10</pre>
+<p>Cuando pasas un array a una function, la function trabaja sobre el <b>mismo</b> array, así que sus cambios se conservan.</p>
+
+<p>💡 Pruébalo en Codigram: abre <b>Examples → Average of an array</b> y presiona <kbd>Run</kbd>.</p>
+
+---
+
+[← Anterior: Functions](08-functions.md) · [Todas las lecciones](index.md) · [Siguiente: Dibujar con Turtle Graphics →](10-turtle.md)
