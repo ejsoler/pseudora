@@ -28,3 +28,6 @@ title: "13. Save, export and customize"
 ---
 
 [← Previous: From flowchart to code](12-code.md) · [All lessons](index.md) · [Next: Reference: operators and functions →](14-reference.md)
+
+
+<p style="text-align:center;margin-top:2em">If Pseudora is useful to you, you can support its development on Ko-fi:<br><a href="https://ko-fi.com/O8O227N74P"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" /></a></p>

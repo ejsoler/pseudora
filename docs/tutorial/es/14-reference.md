@@ -33,3 +33,6 @@ title: "14. Referencia: operadores y functions"
 ---
 
 [← Anterior: Guardar, exportar y personalizar](13-save.md) · [Todas las lecciones](index.md)
+
+
+<p style="text-align:center;margin-top:2em">Si Pseudora te es útil, puedes apoyar su desarrollo en Ko-fi:<br><a href="https://ko-fi.com/O8O227N74P"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" /></a></p>

@@ -21,3 +21,6 @@ title: "9. Arrays"
 ---
 
 [← Previous: Functions](08-functions.md) · [All lessons](index.md) · [Next: Drawing with Turtle Graphics →](10-turtle.md)
+
+
+<p style="text-align:center;margin-top:2em">If Pseudora is useful to you, you can support its development on Ko-fi:<br><a href="https://ko-fi.com/O8O227N74P"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" /></a></p>

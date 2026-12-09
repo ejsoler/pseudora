@@ -29,3 +29,6 @@ title: "2. Your first program"
 ---
 
 [← Previous: Welcome to Pseudora](01-welcome.md) · [All lessons](index.md) · [Next: Variables →](03-variables.md)
+
+
+<p style="text-align:center;margin-top:2em">If Pseudora is useful to you, you can support its development on Ko-fi:<br><a href="https://ko-fi.com/O8O227N74P"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" /></a></p>

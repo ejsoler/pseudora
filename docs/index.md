@@ -12,6 +12,10 @@ Windows, macOS and Linux.
 cambian las variables y mira el mismo programa en 35 lenguajes de programación. Gratis y de código abierto (MIT),
 para Windows, macOS y Linux.
 
+<p align="center">
+  <a href="https://ko-fi.com/O8O227N74P"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" /></a>
+</p>
+
 ![Pseudora running a program step by step](images/editor.png)
 
 ## Tutorial
@@ -30,5 +34,12 @@ Descarga el instalador para tu sistema desde la [última versión](https://githu
 |---|---|
 | ![Two languages side by side](images/compare.png) | ![Turtle graphics](images/turtle.png) |
 | ![Dark theme with the Code panel](images/dark-code.png) | ![Bilingual tutorial](images/tutorial.png) |
+
+## Support / Apoyo
+
+If Pseudora is useful to you, you can support its development on Ko-fi.
+Si Pseudora te es útil, puedes apoyar su desarrollo en Ko-fi.
+
+<p><a href="https://ko-fi.com/O8O227N74P"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" /></a></p>
 
 [Source code on GitHub](https://github.com/ejsoler/pseudora)

@@ -54,8 +54,11 @@ for (const [kind, [fill, stroke]] of Object.entries(COLORS)) {
 
 // ------------------------------------------------------------ lesson pages
 
-const UI: Record<TutorialLang, { title: string; lessons: string; prev: string; next: string; index: string; example: string; other: string; otherLink: string; intro: string; app: string }> = {
+const KOFI = '<a href="https://ko-fi.com/O8O227N74P"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" /></a>';
+
+const UI: Record<TutorialLang, { support: string; title: string; lessons: string; prev: string; next: string; index: string; example: string; other: string; otherLink: string; intro: string; app: string }> = {
   en: {
+    support: "If Pseudora is useful to you, you can support its development on Ko-fi:",
     title: "Pseudora Tutorial",
     lessons: "Lessons",
     prev: "Previous",
@@ -68,6 +71,7 @@ const UI: Record<TutorialLang, { title: string; lessons: string; prev: string; n
     app: "Back to Pseudora",
   },
   es: {
+    support: "Si Pseudora te es útil, puedes apoyar su desarrollo en Ko-fi:",
     title: "Tutorial de Pseudora",
     lessons: "Lecciones",
     prev: "Anterior",
@@ -83,6 +87,8 @@ const UI: Record<TutorialLang, { title: string; lessons: string; prev: string; n
 
 const fileName = (i: number) => `${String(i + 1).padStart(2, "0")}-${LESSONS[i].id}.md`;
 const frontMatter = (title: string) => `---\ntitle: "${title.replace(/"/g, '\\"')}"\n---\n\n`;
+
+const support = (t: { support: string }) => `\n\n<p style="text-align:center;margin-top:2em">${t.support}<br>${KOFI}</p>\n`;
 
 for (const lang of ["en", "es"] as TutorialLang[]) {
   const t = UI[lang];
@@ -105,14 +111,14 @@ for (const lang of ["en", "es"] as TutorialLang[]) {
     const other = `${t.otherLink.replace("index.md", "")}${fileName(i)}`;
     write(
       join(dir, fileName(i)),
-      `${frontMatter(`${i + 1}. ${lesson.title[lang]}`)}<sub>[${t.title}](index.md) · [${t.other}](${other})</sub>\n\n# ${i + 1}. ${lesson.title[lang]}\n\n${shot}\n\n${body}${example}\n\n---\n\n${nav}\n`,
+      `${frontMatter(`${i + 1}. ${lesson.title[lang]}`)}<sub>[${t.title}](index.md) · [${t.other}](${other})</sub>\n\n# ${i + 1}. ${lesson.title[lang]}\n\n${shot}\n\n${body}${example}\n\n---\n\n${nav}\n${support(t)}`,
     );
   });
 
   const list = LESSONS.map((l, i) => `${i + 1}. [${l.title[lang]}](${fileName(i)})`).join("\n");
   write(
     join(dir, "index.md"),
-    `${frontMatter(t.title)}# ${t.title}\n\n${t.intro}\n\n<sub>[${t.other}](${t.otherLink})</sub>\n\n## ${t.lessons}\n\n${list}\n\n---\n\n[${t.app}](../index.md)\n`,
+    `${frontMatter(t.title)}# ${t.title}\n\n${t.intro}\n\n<sub>[${t.other}](${t.otherLink})</sub>\n\n## ${t.lessons}\n\n${list}\n\n---\n\n[${t.app}](../index.md)\n${support(t)}`,
   );
 }
 
