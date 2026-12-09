@@ -13,7 +13,7 @@ cambian las variables y mira el mismo programa en 35 lenguajes de programación.
 para Windows, macOS y Linux.
 
 <p align="center">
-  <a href="https://ko-fi.com/O8O227N74P"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" /></a>
+  <a href="https://ko-fi.com/ejsoler"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" /></a>
 </p>
 
 ![Pseudora running a program step by step](images/editor.png)
@@ -40,6 +40,6 @@ Descarga el instalador para tu sistema desde la [última versión](https://githu
 If Pseudora is useful to you, you can support its development on Ko-fi.
 Si Pseudora te es útil, puedes apoyar su desarrollo en Ko-fi.
 
-<p><a href="https://ko-fi.com/O8O227N74P"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" /></a></p>
+<p><a href="https://ko-fi.com/ejsoler"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" /></a></p>
 
 [Source code on GitHub](https://github.com/ejsoler/pseudora)

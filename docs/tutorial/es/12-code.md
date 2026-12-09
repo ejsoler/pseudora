@@ -21,4 +21,4 @@ title: "12. Del flowchart al código"
 [← Anterior: Leer y escribir archivos](11-files.md) · [Todas las lecciones](index.md) · [Siguiente: Guardar, exportar y personalizar →](13-save.md)
 
 
-<p style="text-align:center;margin-top:2em">Si Pseudora te es útil, puedes apoyar su desarrollo en Ko-fi:<br><a href="https://ko-fi.com/O8O227N74P"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" /></a></p>
+<p style="text-align:center;margin-top:2em">Si Pseudora te es útil, puedes apoyar su desarrollo en Ko-fi:<br><a href="https://ko-fi.com/ejsoler"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" /></a></p>

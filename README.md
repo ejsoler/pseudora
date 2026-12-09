@@ -1,7 +1,7 @@
 # Pseudora
 
 <p align="center">
-  <a href="https://ko-fi.com/O8O227N74P"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" align="middle" /></a>
+  <a href="https://ko-fi.com/ejsoler"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" align="middle" /></a>
   <a href="https://gitmanual.com/ejsoler/pseudora"><img src="https://gitmanual.com/ejsoler/pseudora/badge.svg" alt="Setup manual" align="middle" /></a>
 </p>
 
@@ -175,7 +175,7 @@ docs/                      website: tutorial pages and screenshots (GitHub Pages
 
 If Pseudora is useful to you, you can support its development on Ko-fi:
 
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/O8O227N74P)
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ejsoler)
 
 ## License
 

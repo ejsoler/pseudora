@@ -54,7 +54,7 @@ for (const [kind, [fill, stroke]] of Object.entries(COLORS)) {
 
 // ------------------------------------------------------------ lesson pages
 
-const KOFI = '<a href="https://ko-fi.com/O8O227N74P"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" /></a>';
+const KOFI = '<a href="https://ko-fi.com/ejsoler"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" /></a>';
 
 const UI: Record<TutorialLang, { support: string; title: string; lessons: string; prev: string; next: string; index: string; example: string; other: string; otherLink: string; intro: string; app: string }> = {
   en: {
