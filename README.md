@@ -1,5 +1,7 @@
 # Pseudora
 
+[![Setup manual](https://gitmanual.com/ejsoler/pseudora/badge.svg)](https://gitmanual.com/ejsoler/pseudora)
+
 **Learn to program with flowcharts.** Build a program from blocks, run it step by step while you watch
 the variables change, and see the same program in **35 programming languages**. Runs natively on
 **Windows, macOS and Linux** (built with [Tauri](https://tauri.app)). Free and open source under the
