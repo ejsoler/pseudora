@@ -1,6 +1,9 @@
 # Pseudora
 
-[![Setup manual](https://gitmanual.com/ejsoler/pseudora/badge.svg)](https://gitmanual.com/ejsoler/pseudora)
+<p align="center">
+  <a href="https://ko-fi.com/O8O227N74P"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" align="middle" /></a>
+  <a href="https://gitmanual.com/ejsoler/pseudora"><img src="https://gitmanual.com/ejsoler/pseudora/badge.svg" alt="Setup manual" align="middle" /></a>
+</p>
 
 **Learn to program with flowcharts.** Build a program from blocks, run it step by step while you watch
 the variables change, and see the same program in **35 programming languages**. Runs natively on
@@ -16,10 +19,6 @@ the variables change, and see the same program in **35 programming languages**. 
 [**📘 Tutorial (English)**](docs/tutorial/en/index.md) ·
 [**📗 Tutorial (Español)**](docs/tutorial/es/index.md) ·
 [**🌐 Website**](https://ejsoler.github.io/pseudora/)
-
-<p align="center">
-  <a href="https://ko-fi.com/O8O227N74P"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" /></a>
-</p>
 
 ![Pseudora running a program step by step](docs/images/editor.png)
 
