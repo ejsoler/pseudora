@@ -1,8 +1,8 @@
 ---
-title: "Codigram Tutorial"
+title: "Pseudora Tutorial"
 ---
 
-# Codigram Tutorial
+# Pseudora Tutorial
 
 Learn to program with flowcharts. These are the same lessons you find in the app under <b>Tutorial</b> (<kbd>F1</kbd>).
 
@@ -10,7 +10,7 @@ Learn to program with flowcharts. These are the same lessons you find in the app
 
 ## Lessons
 
-1. [Welcome to Codigram](01-welcome.md)
+1. [Welcome to Pseudora](01-welcome.md)
 2. [Your first program](02-first.md)
 3. [Variables](03-variables.md)
 4. [Input and Output](04-io.md)
@@ -27,4 +27,4 @@ Learn to program with flowcharts. These are the same lessons you find in the app
 
 ---
 
-[Back to Codigram](../index.md)
+[Back to Pseudora](../index.md)

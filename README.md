@@ -1,4 +1,4 @@
-# Codigram
+# Pseudora
 
 **Learn to program with flowcharts.** Build a program from blocks, run it step by step while you watch
 the variables change, and see the same program in **35 programming languages**. Runs natively on
@@ -8,12 +8,14 @@ the variables change, and see the same program in **35 programming languages**. 
 **Aprende a programar con flowcharts.** Arma programas con bloques, ejecútalos paso a paso y míralos en
 35 lenguajes de programación. Incluye un tutorial en inglés y español.
 
-[**⬇ Download / Descargar**](https://github.com/ejsoler/codigram/releases/latest) ·
+> Pseudora was first published as **Codigram** (version 0.1.0). It was renamed because that name was already in use.
+
+[**⬇ Download / Descargar**](https://github.com/ejsoler/pseudora/releases/latest) ·
 [**📘 Tutorial (English)**](docs/tutorial/en/index.md) ·
 [**📗 Tutorial (Español)**](docs/tutorial/es/index.md) ·
-[**🌐 Website**](https://ejsoler.github.io/codigram/)
+[**🌐 Website**](https://ejsoler.github.io/pseudora/)
 
-![Codigram running a program step by step](docs/images/editor.png)
+![Pseudora running a program step by step](docs/images/editor.png)
 
 ## Screenshots
 
@@ -27,20 +29,20 @@ the variables change, and see the same program in **35 programming languages**. 
 
 ## Download
 
-Get the installer for your system from the [latest release](https://github.com/ejsoler/codigram/releases/latest):
+Get the installer for your system from the [latest release](https://github.com/ejsoler/pseudora/releases/latest):
 
 | System | File |
 | --- | --- |
 | Windows | `.msi` or `-setup.exe` |
-| macOS (Apple Silicon or Intel) | `universal.dmg` (works on every Mac); release 0.1.0 has separate `aarch64.dmg` and `x64.dmg` |
+| macOS (Apple Silicon or Intel) | `universal.dmg` (works on every Mac) |
 | Linux | `.AppImage`, `.deb` (Debian/Ubuntu) or `.rpm` (Fedora) |
 
-The installers are not signed yet, so the first time you open Codigram your system may warn you:
+The installers are not signed yet, so the first time you open Pseudora your system may warn you:
 
-- **macOS**: right-click Codigram in Applications and choose **Open**, then **Open** again. If macOS says the app
-  "is damaged", run `xattr -dr com.apple.quarantine /Applications/Codigram.app` in Terminal.
+- **macOS**: right-click Pseudora in Applications and choose **Open**, then **Open** again. If macOS says the app
+  "is damaged", run `xattr -dr com.apple.quarantine /Applications/Pseudora.app` in Terminal.
 - **Windows**: in the SmartScreen window choose **More info → Run anyway**.
-- **Linux (AppImage)**: make the file executable (`chmod +x Codigram*.AppImage`) and run it.
+- **Linux (AppImage)**: make the file executable (`chmod +x Pseudora*.AppImage`) and run it.
 
 ## Features
 
@@ -55,7 +57,7 @@ The installers are not signed yet, so the first time you open Codigram your syst
 - **Source code in 35 languages**, live, in a separate window (with **Compare** to see two side by side) or in a panel
   next to the chart: Ada 95, AppleScript, AutoHotkey, Bash, C#, C++, Fortran 2003, Go, Groovy, Java, JavaScript, Kotlin,
   Lua, MATLAB, NetRexx, Nim, Pascal, Perl, PHP, PowerShell, Python, QBasic, Ruby, Rust, Scala, Smalltalk, Swift,
-  Transact-SQL, TypeScript, VBA, Excel (VBA), Visual Basic .NET and three pseudocode styles (Gaddis, IB and Codigram's own).
+  Transact-SQL, TypeScript, VBA, Excel (VBA), Visual Basic .NET and three pseudocode styles (Gaddis, IB and Pseudora's own).
 - **Flowgorithm files**: open and save `.fprg` programs (see below).
 - **Export** the chart as PNG or SVG, or copy it as an image. **Color scheme editor** with presets, light/dark theme,
   8 window **layouts**, undo/redo, cut/copy/paste, drag to move (hold Alt to copy), zoom.
@@ -73,7 +75,7 @@ The lesson text lives in `src/ui/tutorial-content.ts`; `npm run docs` regenerate
 
 ## Flowgorithm files (.fprg)
 
-**Open** reads Flowgorithm programs (`.fprg`) as well as Codigram's own `.cgm` files. **Save** keeps the
+**Open** reads Flowgorithm programs (`.fprg`) as well as Pseudora's own `.pseudora` files (and `.cgm` files from version 0.1.0, when the app was called Codigram). **Save** keeps the
 format of the file you opened, and the menu next to Save offers **Save as Flowgorithm (.fprg)…**.
 
 - Converted both ways: Declare, Assign, Input, Output, If, While, For, Do, Call, Comment, Breakpoint
@@ -81,8 +83,8 @@ format of the file you opened, and the menu next to Save offers **Save as Flowgo
   blocks Home, Clear, Turn and Forward (draw or move).
 - Flowgorithm ignores upper/lower case in names; on import every name is written the way it was declared.
 - Storing a number with decimals in an Integer drops the decimals, as in Flowgorithm.
-- Flowgorithm blocks Codigram does not support are kept as notes and saved back unchanged.
-- Codigram-only blocks (Pen colour/width, the file blocks, Input prompts) are exported with Flowgorithm's own blocks
+- Flowgorithm blocks Pseudora does not support are kept as notes and saved back unchanged.
+- Pseudora-only blocks (Pen colour/width, the file blocks, Input prompts) are exported with Flowgorithm's own blocks
   where possible (a prompt becomes an Output before the Input) or as comments, with a notice.
 - The file's `created`/`edited` history is written back exactly as it was; it is never generated for new files.
 

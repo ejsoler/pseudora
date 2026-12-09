@@ -22,7 +22,7 @@ let theme: ThemeChoice = loadTheme();
 let program: Program = newProgram();
 let funcIndex = 0;
 let filePath: string | null = null;
-let fileName = "Untitled.cgm";
+let fileName = "Untitled.pseudora";
 let dirty = false;
 let selectedId: string | null = null;
 let clipboard: Stmt | null = null;
@@ -553,12 +553,12 @@ function showSaveMenu(): void {
   showPopup(
     r.left,
     r.bottom + 4,
-    item("save", "Save", `${mod}S`) + item("save-as", "Save As…", `${mod}⇧S`) + `<div class="sep"></div>` + item("fprg", "Save as Flowgorithm (.fprg)…") + item("cgm", "Save as Codigram (.cgm)…"),
+    item("save", "Save", `${mod}S`) + item("save-as", "Save As…", `${mod}⇧S`) + `<div class="sep"></div>` + item("fprg", "Save as Flowgorithm (.fprg)…") + item("native", "Save as Pseudora (.pseudora)…"),
     (a) => {
       if (a === "save") void saveFile();
       if (a === "save-as") void saveFile(true);
       if (a === "fprg") void saveFile(true, "fprg");
-      if (a === "cgm") void saveFile(true, "cgm");
+      if (a === "native") void saveFile(true, "pseudora");
     },
   );
 }
@@ -569,7 +569,7 @@ function showExamplesMenu(): void {
   const html = EXAMPLES.map((ex, i) => `<button class="menu-item row" data-action="${i}" role="menuitem"><span class="name">${ex.name}</span></button>`).join("");
   showPopup(r.left, r.bottom + 4, `<div class="menu-title">Open an example</div>${html}`, async (a) => {
     if (!(await confirmDiscard())) return;
-    loadProgram(EXAMPLES[Number(a)].build(), null, `${EXAMPLES[Number(a)].name}.cgm`);
+    loadProgram(EXAMPLES[Number(a)].build(), null, `${EXAMPLES[Number(a)].name}.pseudora`);
   });
 }
 
@@ -719,7 +719,7 @@ splitter.addEventListener("mousedown", (e) => {
 
 function setDirty(d: boolean): void {
   dirty = d;
-  const title = `${dirty ? "• " : ""}${fileName.replace(/\.cgm$/i, "")} — Codigram`;
+  const title = `${dirty ? "• " : ""}${fileName.replace(/\.(pseudora|cgm)$/i, "")} — Pseudora`;
   void platform.setWindowTitle(title);
   statusFile.textContent = `${fileName}${dirty ? " (modified)" : ""}`;
 }
@@ -752,7 +752,7 @@ function loadProgram(p: Program, path: string | null, name: string): void {
 
 async function newFile(): Promise<void> {
   if (runner.active || !(await confirmDiscard())) return;
-  loadProgram(newProgram(), null, "Untitled.cgm");
+  loadProgram(newProgram(), null, "Untitled.pseudora");
 }
 
 async function openFile(): Promise<void> {
@@ -772,15 +772,15 @@ async function openFile(): Promise<void> {
   }
 }
 
-/** Saves in the current file's format. Save As lets you pick .cgm or .fprg; `as` forces one. */
+/** Saves in the current file's format. Save As lets you pick .pseudora or .fprg; `as` forces one. */
 async function saveFile(saveAs = false, as?: platform.FileFormat): Promise<void> {
   try {
-    const base = fileName.replace(/\.(cgm|fprg)$/i, "");
+    const base = fileName.replace(/\.(pseudora|cgm|fprg)$/i, "");
     const format = as ?? platform.formatOf(fileName);
     const suggested = `${base}.${format}`;
     let notes: string[] = [];
     const saved = await platform.saveFile(saveAs || as ? null : filePath, suggested, (fmt) => {
-      if (fmt === "cgm") return JSON.stringify(program, null, 2);
+      if (fmt === "pseudora") return JSON.stringify(program, null, 2);
       const out = exportFprg(program);
       notes = out.notes;
       return out.xml;
@@ -1036,7 +1036,7 @@ function showTutorial(): void {
     openExample: async (name) => {
       const ex = EXAMPLES.find((x) => x.name === name);
       if (!ex || !(await confirmDiscard())) return false;
-      loadProgram(ex.build(), null, `${ex.name}.cgm`);
+      loadProgram(ex.build(), null, `${ex.name}.pseudora`);
       setStatus(`Example “${ex.name}” loaded. Press Run (F5) to try it. Press F1 to go back to the tutorial.`);
       return true;
     },

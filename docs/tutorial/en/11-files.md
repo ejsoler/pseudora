@@ -2,7 +2,7 @@
 title: "11. Reading and writing files"
 ---
 
-<sub>[Codigram Tutorial](index.md) · [Leer en español](../es/11-files.md)</sub>
+<sub>[Pseudora Tutorial](index.md) · [Leer en español](../es/11-files.md)</sub>
 
 # 11. Reading and writing files
 
@@ -15,7 +15,7 @@ title: "11. Reading and writing files"
 <p>To read a whole file, loop with <code>While not EndOfFile()</code>.</p>
 <p>A name without a folder is looked up next to your saved flowchart (or in Documents if you haven't saved it yet). Only one file can be open at a time.</p>
 
-<p>💡 Try it in Codigram: open <b>Examples → Save and read a file</b> and press <kbd>Run</kbd>.</p>
+<p>💡 Try it in Pseudora: open <b>Examples → Save and read a file</b> and press <kbd>Run</kbd>.</p>
 
 ---
 

@@ -56,28 +56,28 @@ for (const [kind, [fill, stroke]] of Object.entries(COLORS)) {
 
 const UI: Record<TutorialLang, { title: string; lessons: string; prev: string; next: string; index: string; example: string; other: string; otherLink: string; intro: string; app: string }> = {
   en: {
-    title: "Codigram Tutorial",
+    title: "Pseudora Tutorial",
     lessons: "Lessons",
     prev: "Previous",
     next: "Next",
     index: "All lessons",
-    example: "Try it in Codigram: open <b>Examples → {name}</b> and press <kbd>Run</kbd>.",
+    example: "Try it in Pseudora: open <b>Examples → {name}</b> and press <kbd>Run</kbd>.",
     other: "Leer en español",
     otherLink: "../es/index.md",
     intro: "Learn to program with flowcharts. These are the same lessons you find in the app under <b>Tutorial</b> (<kbd>F1</kbd>).",
-    app: "Back to Codigram",
+    app: "Back to Pseudora",
   },
   es: {
-    title: "Tutorial de Codigram",
+    title: "Tutorial de Pseudora",
     lessons: "Lecciones",
     prev: "Anterior",
     next: "Siguiente",
     index: "Todas las lecciones",
-    example: "Pruébalo en Codigram: abre <b>Examples → {name}</b> y presiona <kbd>Run</kbd>.",
+    example: "Pruébalo en Pseudora: abre <b>Examples → {name}</b> y presiona <kbd>Run</kbd>.",
     other: "Read in English",
     otherLink: "../en/index.md",
     intro: "Aprende a programar con flowcharts. Son las mismas lecciones que encuentras en la app en <b>Tutorial</b> (<kbd>F1</kbd>). Los términos de programación (If, While, loop, Declare…) se mantienen en inglés porque son las palabras que usan la app y el código.",
-    app: "Volver a Codigram",
+    app: "Volver a Pseudora",
   },
 };
 

@@ -36,5 +36,5 @@ pub fn run() {
             }
         })
         .run(tauri::generate_context!())
-        .expect("error while running Codigram");
+        .expect("error while running Pseudora");
 }

@@ -1,13 +1,13 @@
 {
-  "name": "codigram",
+  "name": "pseudora",
   "private": true,
-  "version": "0.1.0",
-  "description": "Codigram: learn to program with flowcharts. Run them step by step and see them in 35 programming languages.",
+  "version": "0.1.1",
+  "description": "Pseudora: learn to program with flowcharts. Run them step by step and see them in 35 programming languages.",
   "license": "MIT",
   "author": "Emmanuel J. Soler Méndez",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ejsoler/codigram.git"
+    "url": "https://github.com/ejsoler/pseudora.git"
   },
   "type": "module",
   "scripts": {

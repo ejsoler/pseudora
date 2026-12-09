@@ -2,7 +2,7 @@
 import { isTauri } from "./platform";
 
 export type ThemeChoice = "system" | "light" | "dark";
-const KEY = "codigram.theme";
+const KEY = "pseudora.theme";
 const ORDER: ThemeChoice[] = ["system", "light", "dark"];
 
 export function loadTheme(): ThemeChoice {

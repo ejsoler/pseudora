@@ -19,7 +19,7 @@ export const LAYOUTS: LayoutDef[] = [
   { id: "code-console", label: "Code & Console", panels: ["code", "console"] },
 ];
 
-const KEY = "codigram.layout";
+const KEY = "pseudora.layout";
 export const DEFAULT_LAYOUT = "vars-console";
 
 export function findLayout(id: string): LayoutDef {

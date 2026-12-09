@@ -2,7 +2,7 @@
 title: "9. Arrays"
 ---
 
-<sub>[Tutorial de Codigram](index.md) · [Read in English](../en/09-arrays.md)</sub>
+<sub>[Tutorial de Pseudora](index.md) · [Read in English](../en/09-arrays.md)</sub>
 
 # 9. Arrays
 
@@ -14,7 +14,7 @@ title: "9. Arrays"
     scores[i] = i * 10</pre>
 <p>Cuando pasas un array a una function, la function trabaja sobre el <b>mismo</b> array, así que sus cambios se conservan.</p>
 
-<p>💡 Pruébalo en Codigram: abre <b>Examples → Average of an array</b> y presiona <kbd>Run</kbd>.</p>
+<p>💡 Pruébalo en Pseudora: abre <b>Examples → Average of an array</b> y presiona <kbd>Run</kbd>.</p>
 
 ---
 

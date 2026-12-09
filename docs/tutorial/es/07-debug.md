@@ -2,7 +2,7 @@
 title: "7. Ejecutar paso a paso"
 ---
 
-<sub>[Tutorial de Codigram](index.md) · [Read in English](../en/07-debug.md)</sub>
+<sub>[Tutorial de Pseudora](index.md) · [Read in English](../en/07-debug.md)</sub>
 
 # 7. Ejecutar paso a paso
 
@@ -16,7 +16,7 @@ title: "7. Ejecutar paso a paso"
 </ul>
 <p>Si algo sale mal, el programa se detiene, el bloque que falló se pone <b>rojo</b> y la Console explica el problema, por ejemplo <i>"Variable 'x' has not been declared"</i>.</p>
 
-<p>💡 Pruébalo en Codigram: abre <b>Examples → Guess the number</b> y presiona <kbd>Run</kbd>.</p>
+<p>💡 Pruébalo en Pseudora: abre <b>Examples → Guess the number</b> y presiona <kbd>Run</kbd>.</p>
 
 ---
 

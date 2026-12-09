@@ -1,12 +1,12 @@
 ---
-title: "1. Bienvenido a Codigram"
+title: "1. Bienvenido a Pseudora"
 ---
 
-<sub>[Tutorial de Codigram](index.md) · [Read in English](../en/01-welcome.md)</sub>
+<sub>[Tutorial de Pseudora](index.md) · [Read in English](../en/01-welcome.md)</sub>
 
-# 1. Bienvenido a Codigram
+# 1. Bienvenido a Pseudora
 
-<p>Codigram te permite escribir programas dibujando <b>flowcharts</b> (diagramas de flujo). Cada bloque es una instrucción y las flechas muestran el orden en que se ejecutan. Cuando quieras, Codigram te muestra el mismo programa en 35 lenguajes de programación.</p>
+<p>Pseudora te permite escribir programas dibujando <b>flowcharts</b> (diagramas de flujo). Cada bloque es una instrucción y las flechas muestran el orden en que se ejecutan. Cuando quieras, Pseudora te muestra el mismo programa en 35 lenguajes de programación.</p>
 <h4>La ventana</h4>
 <ul>
   <li><b>Barra de herramientas</b> (arriba): abrir y guardar, ejecutar el programa con <b>Run</b>, zoom, exportar y cambiar el <b>Layout</b>.</li>

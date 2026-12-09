@@ -2,7 +2,7 @@
 title: "10. Dibujar con Turtle Graphics"
 ---
 
-<sub>[Tutorial de Codigram](index.md) · [Read in English](../en/10-turtle.md)</sub>
+<sub>[Tutorial de Pseudora](index.md) · [Read in English](../en/10-turtle.md)</sub>
 
 # 10. Dibujar con Turtle Graphics
 
@@ -16,7 +16,7 @@ title: "10. Dibujar con Turtle Graphics"
 </ul>
 <p>El lienzo mide 400 × 400 con (0, 0) en el centro. Prueba un cuadrado: un loop For que repite 4 veces <code>Forward 100</code> y <code>Turn right 90</code>.</p>
 
-<p>💡 Pruébalo en Codigram: abre <b>Examples → Turtle star</b> y presiona <kbd>Run</kbd>.</p>
+<p>💡 Pruébalo en Pseudora: abre <b>Examples → Turtle star</b> y presiona <kbd>Run</kbd>.</p>
 
 ---
 

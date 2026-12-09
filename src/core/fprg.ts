@@ -1,10 +1,10 @@
 // Import and export of Flowgorithm programs (.fprg, an XML format).
 //
-// Mapping (Flowgorithm element -> Codigram block):
+// Mapping (Flowgorithm element -> Pseudora block):
 //   declare, assign, input, output, if/then/else, while, for, do, call, comment, breakpoint,
 //   home, clear, turn (rotate=left|right), forward (pen=up|down).
-// Flowgorithm blocks Codigram does not know are kept as XML inside a note and written back
-// unchanged. Codigram-only blocks (Pen colour/width, file blocks) become Flowgorithm comments.
+// Flowgorithm blocks Pseudora does not know are kept as XML inside a note and written back
+// unchanged. Pseudora-only blocks (Pen colour/width, file blocks) become Flowgorithm comments.
 import { DATA_TYPES, type DataType, type Func, newProgram, type Param, type Program, type Stmt, uid, splitNames, walk } from "./model";
 
 // ------------------------------------------------------------------ minimal XML
@@ -180,7 +180,7 @@ export function importFprg(text: string): ImportResult {
         return { id, kind: "forward", distance: a.expression ?? "0", ...((a.pen ?? "down").toLowerCase() === "up" ? { move: true } : {}) };
       default:
         unknown.add(n.name);
-        return { id, kind: "comment", text: `Flowgorithm "${n.name}" block (kept as is; Codigram cannot run it)`, fprgXml: serializeXml(n).join("\n") };
+        return { id, kind: "comment", text: `Flowgorithm "${n.name}" block (kept as is; Pseudora cannot run it)`, fprgXml: serializeXml(n).join("\n") };
     }
   };
 
@@ -206,12 +206,12 @@ export function importFprg(text: string): ImportResult {
   main.name = "Main";
   p.functions = [main, ...funcs];
   normalizeCase(p);
-  if (unknown.size) notes.push(`Some Flowgorithm blocks are not supported in Codigram and were kept as notes (${[...unknown].join(", ")}). They are saved back unchanged when you export to .fprg.`);
+  if (unknown.size) notes.push(`Some Flowgorithm blocks are not supported in Pseudora and were kept as notes (${[...unknown].join(", ")}). They are saved back unchanged when you export to .fprg.`);
   return { program: p, notes };
 }
 
 /**
- * Flowgorithm ignores upper/lower case in names; Codigram (and most languages) do not.
+ * Flowgorithm ignores upper/lower case in names; Pseudora (and most languages) do not.
  * Rewrites every use of a name with the spelling of its declaration.
  */
 function normalizeCase(p: Program): void {
@@ -297,7 +297,7 @@ export function exportFprg(p: Program, now = new Date()): ExportResult {
   const notes = new Set<string>();
   const el = (name: string, attrs: Record<string, string> = {}, children: XNode[] = []): XNode => ({ name, attrs, children });
   const bool = (b: boolean) => (b ? "True" : "False");
-  let penDown = true; // Codigram's Pen block decides whether Forward draws
+  let penDown = true; // Pseudora's Pen block decides whether Forward draws
 
   // Flowgorithm's Input has no prompt: it becomes an Output without a new line, then the Input.
   const nodes = (list: Stmt[]): XNode[] =>
@@ -346,7 +346,7 @@ export function exportFprg(p: Program, now = new Date()): ExportResult {
         if (s.color.trim().toLowerCase() !== "black" || (s.width.trim() !== "" && s.width.trim() !== "1" && s.width.trim() !== "2")) {
           notes.add("Pen colour and width are not exported (Flowgorithm's Forward block only chooses draw or move).");
         }
-        return el("comment", { text: `Codigram: Pen ${s.down ? "down" : "up"}, ${s.color}, width ${s.width}` });
+        return el("comment", { text: `Pseudora: Pen ${s.down ? "down" : "up"}, ${s.color}, width ${s.width}` });
       case "open":
       case "read":
       case "write":
@@ -354,7 +354,7 @@ export function exportFprg(p: Program, now = new Date()): ExportResult {
         notes.add("File blocks (Open, Read, Write, Close) were exported as comments.");
         const text =
           s.kind === "open" ? `Open ${s.path} for ${s.mode}` : s.kind === "read" ? `Read ${s.variable}` : s.kind === "write" ? `Write ${s.expression}` : "Close the file";
-        return el("comment", { text: `Codigram file block: ${text}` });
+        return el("comment", { text: `Pseudora file block: ${text}` });
       }
     }
   };

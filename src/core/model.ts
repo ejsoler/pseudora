@@ -63,7 +63,7 @@ export interface CallStmt extends Base {
 export interface CommentStmt extends Base {
   kind: "comment";
   text: string;
-  /** A Flowgorithm block Codigram does not know, kept as XML so it is saved back unchanged. */
+  /** A Flowgorithm block Pseudora does not know, kept as XML so it is saved back unchanged. */
   fprgXml?: string;
 }
 
@@ -158,7 +158,7 @@ export interface Func {
 }
 
 export interface Program {
-  format: "codigram";
+  format: "pseudora";
   version: 1;
   title: string;
   author: string;
@@ -180,7 +180,7 @@ export function uid(): string {
 
 export function newProgram(): Program {
   return {
-    format: "codigram",
+    format: "pseudora",
     version: 1,
     title: "Untitled",
     author: "",
@@ -303,11 +303,13 @@ export function parseProgramFile(text: string): Program {
   try {
     data = JSON.parse(text);
   } catch {
-    throw new Error("This file is not a valid Codigram flowchart.");
+    throw new Error("This file is not a valid Pseudora flowchart.");
   }
-  const p = data as Program;
-  if (!p || p.format !== "codigram" || !Array.isArray(p.functions) || p.functions.length === 0) {
-    throw new Error("This file is not a valid Codigram flowchart.");
+  const p = data as { format?: string } & Program;
+  // "codigram" is the marker of files saved before the app was renamed to Pseudora (.cgm files).
+  if (!p || (p.format !== "pseudora" && p.format !== "codigram") || !Array.isArray(p.functions) || p.functions.length === 0) {
+    throw new Error("This file is not a valid Pseudora flowchart.");
   }
+  p.format = "pseudora";
   return p;
 }

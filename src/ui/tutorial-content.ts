@@ -15,10 +15,10 @@ export interface Lesson {
 export const LESSONS: Lesson[] = [
   {
     id: "welcome",
-    title: { en: "Welcome to Codigram", es: "Bienvenido a Codigram" },
+    title: { en: "Welcome to Pseudora", es: "Bienvenido a Pseudora" },
     body: {
       en: `
-<p>Codigram lets you write programs by drawing <b>flowcharts</b>. Each block is one instruction, and the arrows show the order in which they run. When you are ready, Codigram shows the same program in 35 programming languages.</p>
+<p>Pseudora lets you write programs by drawing <b>flowcharts</b>. Each block is one instruction, and the arrows show the order in which they run. When you are ready, Pseudora shows the same program in 35 programming languages.</p>
 <h4>The window</h4>
 <ul>
   <li><b>Toolbar</b> (top): open and save, run your program, zoom, export, and change the layout.</li>
@@ -27,7 +27,7 @@ export const LESSONS: Lesson[] = [
 </ul>
 <p>Use <kbd>Next</kbd> to follow the lessons in order, or pick any lesson from the list. Most lessons have an <b>example</b> you can open and run.</p>`,
       es: `
-<p>Codigram te permite escribir programas dibujando <b>flowcharts</b> (diagramas de flujo). Cada bloque es una instrucción y las flechas muestran el orden en que se ejecutan. Cuando quieras, Codigram te muestra el mismo programa en 35 lenguajes de programación.</p>
+<p>Pseudora te permite escribir programas dibujando <b>flowcharts</b> (diagramas de flujo). Cada bloque es una instrucción y las flechas muestran el orden en que se ejecutan. Cuando quieras, Pseudora te muestra el mismo programa en 35 lenguajes de programación.</p>
 <h4>La ventana</h4>
 <ul>
   <li><b>Barra de herramientas</b> (arriba): abrir y guardar, ejecutar el programa con <b>Run</b>, zoom, exportar y cambiar el <b>Layout</b>.</li>
@@ -50,7 +50,7 @@ export const LESSONS: Lesson[] = [
   <li>In <b>Expression</b> type <code>"Hello, world!"</code> (with the quotes) and press <kbd>OK</kbd>.</li>
   <li>Press <kbd>Run</kbd> (or <kbd>F5</kbd>). The text appears in the <b>Console</b>.</li>
 </ol>
-<p>Text always goes between quotes: <code>"like this"</code>. Without quotes, Codigram thinks it is the name of a variable.</p>
+<p>Text always goes between quotes: <code>"like this"</code>. Without quotes, Pseudora thinks it is the name of a variable.</p>
 <h4>Editing blocks</h4>
 <ul>
   <li><b>Double-click</b> a block to change it.</li>
@@ -66,7 +66,7 @@ export const LESSONS: Lesson[] = [
   <li>En <b>Expression</b> escribe <code>"Hello, world!"</code> (con las comillas) y presiona <kbd>OK</kbd>.</li>
   <li>Presiona <kbd>Run</kbd> (o <kbd>F5</kbd>). El texto aparece en la <b>Console</b>.</li>
 </ol>
-<p>El texto siempre va entre comillas: <code>"así"</code>. Sin comillas, Codigram cree que es el nombre de una variable.</p>
+<p>El texto siempre va entre comillas: <code>"así"</code>. Sin comillas, Pseudora cree que es el nombre de una variable.</p>
 <h4>Editar bloques</h4>
 <ul>
   <li>Haz <b>doble clic</b> en un bloque para cambiarlo.</li>
@@ -116,13 +116,13 @@ export const LESSONS: Lesson[] = [
 <p>{{output}} <b>Output</b> writes a value in the Console. Join texts and values with <code>&amp;</code>:</p>
 <pre>"You are " &amp; age &amp; " years old"</pre>
 <p>Untick <b>Start a new line</b> to keep writing on the same line.</p>
-<p>{{input}} <b>Input</b> waits for the user to type a value and stores it in a variable. When the program reaches it, a box appears under the Console: type the value and press <kbd>Enter</kbd>. If the value doesn't match the variable's type (for example, letters for an Integer), Codigram asks again.</p>
+<p>{{input}} <b>Input</b> waits for the user to type a value and stores it in a variable. When the program reaches it, a box appears under the Console: type the value and press <kbd>Enter</kbd>. If the value doesn't match the variable's type (for example, letters for an Integer), Pseudora asks again.</p>
 <p><b>Prompt:</b> fill in the Input's <b>Prompt</b> to show a question first, for example <code>"Enter your age: "</code>. The user types the answer on the same line. Like Output, it can join texts and values: <code>"Grade " &amp; i &amp; ": "</code>.</p>`,
       es: `
 <p>{{output}} <b>Output</b> escribe un valor en la Console. Une textos y valores con <code>&amp;</code>:</p>
 <pre>"You are " &amp; age &amp; " years old"</pre>
 <p>Desmarca <b>Start a new line</b> para seguir escribiendo en la misma línea.</p>
-<p>{{input}} <b>Input</b> espera a que el usuario escriba un valor y lo guarda en una variable. Cuando el programa llega ahí, aparece un cuadro debajo de la Console: escribe el valor y presiona <kbd>Enter</kbd>. Si el valor no coincide con el tipo de la variable (por ejemplo, letras para un Integer), Codigram lo vuelve a pedir.</p>
+<p>{{input}} <b>Input</b> espera a que el usuario escriba un valor y lo guarda en una variable. Cuando el programa llega ahí, aparece un cuadro debajo de la Console: escribe el valor y presiona <kbd>Enter</kbd>. Si el valor no coincide con el tipo de la variable (por ejemplo, letras para un Integer), Pseudora lo vuelve a pedir.</p>
 <p><b>Prompt:</b> llena el campo <b>Prompt</b> del Input para mostrar una pregunta primero, por ejemplo <code>"Entre su edad: "</code>. El usuario escribe la respuesta en la misma línea. Igual que en Output, puedes unir textos y valores: <code>"Nota " &amp; i &amp; ": "</code>.</p>`,
     },
   },
@@ -345,7 +345,7 @@ export const LESSONS: Lesson[] = [
     body: {
       en: `
 <ul>
-  <li><kbd>Save</kbd> (<kbd>Ctrl+S</kbd>) stores your flowchart as a <code>.cgm</code> file; <kbd>Open</kbd> (<kbd>Ctrl+O</kbd>) loads it again.</li>
+  <li><kbd>Save</kbd> (<kbd>Ctrl+S</kbd>) stores your flowchart as a <code>.pseudora</code> file; <kbd>Open</kbd> (<kbd>Ctrl+O</kbd>) loads it again.</li>
   <li><kbd>Open</kbd> also reads <b>Flowgorithm</b> programs (<code>.fprg</code>), and the menu next to <kbd>Save</kbd> can save in that format, so you can share programs with Flowgorithm users.</li>
   <li><kbd>Copy Image</kbd> puts the flowchart in the clipboard, ready to paste into a document. <kbd>Export Image</kbd> saves a PNG and <kbd>Export SVG</kbd> a vector file that stays sharp at any size.</li>
   <li><kbd>Colors</kbd> changes the colour of each kind of block (try <b>Monochrome</b> for printing).</li>
@@ -362,7 +362,7 @@ export const LESSONS: Lesson[] = [
 <p>On a Mac, use <kbd>⌘</kbd> instead of <kbd>Ctrl</kbd>.</p>`,
       es: `
 <ul>
-  <li><kbd>Save</kbd> (<kbd>Ctrl+S</kbd>) guarda tu flowchart como archivo <code>.cgm</code>; <kbd>Open</kbd> (<kbd>Ctrl+O</kbd>) lo vuelve a cargar.</li>
+  <li><kbd>Save</kbd> (<kbd>Ctrl+S</kbd>) guarda tu flowchart como archivo <code>.pseudora</code>; <kbd>Open</kbd> (<kbd>Ctrl+O</kbd>) lo vuelve a cargar.</li>
   <li><kbd>Open</kbd> también lee programas de <b>Flowgorithm</b> (<code>.fprg</code>), y el menú junto a <kbd>Save</kbd> puede guardar en ese formato, para compartir programas con quienes usan Flowgorithm.</li>
   <li><kbd>Copy Image</kbd> pone el flowchart en el portapapeles, listo para pegar en un documento. <kbd>Export Image</kbd> guarda un PNG y <kbd>Export SVG</kbd> un archivo vectorial que se ve nítido a cualquier tamaño.</li>
   <li><kbd>Colors</kbd> cambia el color de cada tipo de bloque (prueba <b>Monochrome</b> para imprimir).</li>

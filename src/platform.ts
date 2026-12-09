@@ -4,15 +4,16 @@ import type { Program } from "./core/model";
 
 export const isTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
-export type FileFormat = "cgm" | "fprg";
+export type FileFormat = "pseudora" | "fprg";
 const FORMAT_FILTERS: Record<FileFormat, { name: string; extensions: string[] }> = {
-  cgm: { name: "Codigram Flowchart", extensions: ["cgm"] },
+  pseudora: { name: "Pseudora Flowchart", extensions: ["pseudora"] },
   fprg: { name: "Flowgorithm Program", extensions: ["fprg"] },
 };
-const OPEN_FILTERS = [{ name: "Flowcharts (Codigram, Flowgorithm)", extensions: ["cgm", "fprg"] }, FORMAT_FILTERS.cgm, FORMAT_FILTERS.fprg];
+// .cgm is the extension used before the app was renamed to Pseudora; those files still open.
+const OPEN_FILTERS = [{ name: "Flowcharts (Pseudora, Flowgorithm)", extensions: ["pseudora", "cgm", "fprg"] }, FORMAT_FILTERS.pseudora, FORMAT_FILTERS.fprg];
 
 export function formatOf(name: string): FileFormat {
-  return /\.fprg$/i.test(name) ? "fprg" : "cgm";
+  return /\.fprg$/i.test(name) ? "fprg" : "pseudora";
 }
 
 export interface OpenedFile {
@@ -33,7 +34,7 @@ export async function openFile(): Promise<OpenedFile | null> {
   return new Promise((resolve) => {
     const input = document.createElement("input");
     input.type = "file";
-    input.accept = ".cgm,.fprg,application/json,text/xml";
+    input.accept = ".pseudora,.cgm,.fprg,application/json,text/xml";
     input.onchange = async () => {
       const file = input.files?.[0];
       resolve(file ? { path: null, name: file.name, content: await file.text() } : null);
@@ -44,7 +45,7 @@ export async function openFile(): Promise<OpenedFile | null> {
 
 /**
  * Saves to `path`, or asks for a location when `path` is null. The file's extension picks the
- * format (.cgm or .fprg); `render` produces the content for it. Returns the path and format used.
+ * format (.pseudora or .fprg); `render` produces the content for it. Returns the path and format used.
  */
 export async function saveFile(
   path: string | null,
@@ -57,10 +58,10 @@ export async function saveFile(
     if (!target) {
       const { save } = await import("@tauri-apps/plugin-dialog");
       const first = formatOf(suggestedName);
-      const filters = first === "fprg" ? [FORMAT_FILTERS.fprg, FORMAT_FILTERS.cgm] : [FORMAT_FILTERS.cgm, FORMAT_FILTERS.fprg];
+      const filters = first === "fprg" ? [FORMAT_FILTERS.fprg, FORMAT_FILTERS.pseudora] : [FORMAT_FILTERS.pseudora, FORMAT_FILTERS.fprg];
       target = await save({ defaultPath: suggestedName, filters });
       if (!target) return null;
-      if (!/\.(cgm|fprg)$/i.test(target)) target += `.${first}`;
+      if (!/\.(pseudora|fprg)$/i.test(target)) target += `.${first}`;
     }
     const format = formatOf(target);
     await invoke("write_text_file", { path: target, contents: render(format) });
@@ -77,7 +78,7 @@ export async function saveFile(
   return { path: suggestedName, format };
 }
 
-export async function confirmDialog(message: string, title = "Codigram"): Promise<boolean> {
+export async function confirmDialog(message: string, title = "Pseudora"): Promise<boolean> {
   if (isTauri) {
     const { ask } = await import("@tauri-apps/plugin-dialog");
     return ask(message, { title, kind: "warning", okLabel: "Discard", cancelLabel: "Cancel" });
@@ -88,7 +89,7 @@ export async function confirmDialog(message: string, title = "Codigram"): Promis
 export async function showError(message: string): Promise<void> {
   if (isTauri) {
     const { message: msg } = await import("@tauri-apps/plugin-dialog");
-    await msg(message, { title: "Codigram", kind: "error" });
+    await msg(message, { title: "Pseudora", kind: "error" });
     return;
   }
   window.alert(message);
@@ -108,7 +109,7 @@ export async function guardClose(isDirty: () => boolean): Promise<void> {
     const { getCurrentWindow } = await import("@tauri-apps/api/window");
     const win = getCurrentWindow();
     await win.onCloseRequested(async (event) => {
-      if (isDirty() && !(await confirmDialog("You have unsaved changes. Close Codigram and discard them?"))) {
+      if (isDirty() && !(await confirmDialog("You have unsaved changes. Close Pseudora and discard them?"))) {
         event.preventDefault();
       }
     });
@@ -125,7 +126,7 @@ function baseName(path: string): string {
 
 // ------------------------------------------------------------ code window bridge
 
-const CHANNEL = "codigram";
+const CHANNEL = "pseudora";
 
 export interface CodeWindowMessage {
   program: Program;
@@ -141,10 +142,10 @@ export async function openCodeWindow(): Promise<void> {
       await existing.setFocus();
       return;
     }
-    new WebviewWindow("code", { url: "code.html", title: "Codigram — Source Code", width: 760, height: 680, minWidth: 420, minHeight: 300 });
+    new WebviewWindow("code", { url: "code.html", title: "Pseudora — Source Code", width: 760, height: 680, minWidth: 420, minHeight: 300 });
     return;
   }
-  window.open("code.html", "codigram-code", "width=760,height=680");
+  window.open("code.html", "pseudora-code", "width=760,height=680");
 }
 
 let bc: BroadcastChannel | null = null;
@@ -191,7 +192,7 @@ export async function subscribeProgram(handler: (msg: CodeWindowMessage) => void
 
 // ------------------------------------------------------------ files used by programs (Open/Read/Write)
 
-const VFS_KEY = "codigram.files";
+const VFS_KEY = "pseudora.files";
 
 function isAbsolute(p: string): boolean {
   return p.startsWith("/") || p.startsWith("\\") || /^[A-Za-z]:[\\/]/.test(p);

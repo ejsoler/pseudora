@@ -2,7 +2,7 @@
 title: "7. Running step by step"
 ---
 
-<sub>[Codigram Tutorial](index.md) · [Leer en español](../es/07-debug.md)</sub>
+<sub>[Pseudora Tutorial](index.md) · [Leer en español](../es/07-debug.md)</sub>
 
 # 7. Running step by step
 
@@ -16,7 +16,7 @@ title: "7. Running step by step"
 </ul>
 <p>If something goes wrong, the program stops, the block that failed turns <b>red</b> and the Console explains the problem, for example <i>"Variable 'x' has not been declared"</i>.</p>
 
-<p>💡 Try it in Codigram: open <b>Examples → Guess the number</b> and press <kbd>Run</kbd>.</p>
+<p>💡 Try it in Pseudora: open <b>Examples → Guess the number</b> and press <kbd>Run</kbd>.</p>
 
 ---
 

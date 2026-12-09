@@ -2,7 +2,7 @@
 title: "2. Tu primer programa"
 ---
 
-<sub>[Tutorial de Codigram](index.md) · [Read in English](../en/02-first.md)</sub>
+<sub>[Tutorial de Pseudora](index.md) · [Read in English](../en/02-first.md)</sub>
 
 # 2. Tu primer programa
 
@@ -13,7 +13,7 @@ title: "2. Tu primer programa"
   <li>En <b>Expression</b> escribe <code>"Hello, world!"</code> (con las comillas) y presiona <kbd>OK</kbd>.</li>
   <li>Presiona <kbd>Run</kbd> (o <kbd>F5</kbd>). El texto aparece en la <b>Console</b>.</li>
 </ol>
-<p>El texto siempre va entre comillas: <code>"así"</code>. Sin comillas, Codigram cree que es el nombre de una variable.</p>
+<p>El texto siempre va entre comillas: <code>"así"</code>. Sin comillas, Pseudora cree que es el nombre de una variable.</p>
 <h4>Editar bloques</h4>
 <ul>
   <li>Haz <b>doble clic</b> en un bloque para cambiarlo.</li>
@@ -22,8 +22,8 @@ title: "2. Tu primer programa"
   <li>Haz <b>clic derecho</b> en un bloque para Cut, Copy, Duplicate y Delete.</li>
 </ul>
 
-<p>💡 Pruébalo en Codigram: abre <b>Examples → Hello</b> y presiona <kbd>Run</kbd>.</p>
+<p>💡 Pruébalo en Pseudora: abre <b>Examples → Hello</b> y presiona <kbd>Run</kbd>.</p>
 
 ---
 
-[← Anterior: Bienvenido a Codigram](01-welcome.md) · [Todas las lecciones](index.md) · [Siguiente: Variables →](03-variables.md)
+[← Anterior: Bienvenido a Pseudora](01-welcome.md) · [Todas las lecciones](index.md) · [Siguiente: Variables →](03-variables.md)

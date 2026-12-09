@@ -1,11 +1,11 @@
 [package]
-name = "codigram"
-version = "0.1.0"
-description = "Codigram - flowchart programming for learners"
+name = "pseudora"
+version = "0.1.1"
+description = "Pseudora - flowchart programming for learners"
 edition = "2021"
 
 [lib]
-name = "codigram_lib"
+name = "pseudora_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

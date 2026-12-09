@@ -132,7 +132,7 @@ describe("Flowgorithm .fprg", () => {
     expect(pauses).toBe(1); // the conditional breakpoint (i = 99) does not pause
   });
 
-  it("exports Codigram-only blocks as comments and says so", () => {
+  it("exports Pseudora-only blocks as comments and says so", () => {
     const p: Program = newProgram();
     const s = (kind: Stmt["kind"], props: object) => Object.assign(newStmt(kind), props) as Stmt;
     p.functions[0].body = [
@@ -147,7 +147,7 @@ describe("Flowgorithm .fprg", () => {
     const { xml, notes } = exportFprg(p);
     expect(xml).toContain('<forward expression="10" pen="up"/>');
     expect(xml).toContain('<forward expression="20" pen="down"/>');
-    expect(xml).toContain("Codigram file block: Open &quot;a.txt&quot; for write");
+    expect(xml).toContain("Pseudora file block: Open &quot;a.txt&quot; for write");
     expect(notes.join(" ")).toMatch(/File blocks/);
     expect(notes.join(" ")).toMatch(/Pen colour/);
     expect(xml).not.toContain('name="created"'); // never invented

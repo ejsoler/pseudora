@@ -2,7 +2,7 @@
 title: "10. Drawing with Turtle Graphics"
 ---
 
-<sub>[Codigram Tutorial](index.md) · [Leer en español](../es/10-turtle.md)</sub>
+<sub>[Pseudora Tutorial](index.md) · [Leer en español](../es/10-turtle.md)</sub>
 
 # 10. Drawing with Turtle Graphics
 
@@ -16,7 +16,7 @@ title: "10. Drawing with Turtle Graphics"
 </ul>
 <p>The canvas is 400 × 400 with (0, 0) in the center. Try a square: a For loop that repeats 4 times <code>Forward 100</code> and <code>Turn right 90</code>.</p>
 
-<p>💡 Try it in Codigram: open <b>Examples → Turtle star</b> and press <kbd>Run</kbd>.</p>
+<p>💡 Try it in Pseudora: open <b>Examples → Turtle star</b> and press <kbd>Run</kbd>.</p>
 
 ---
 

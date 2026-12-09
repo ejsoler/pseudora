@@ -2,12 +2,12 @@
 title: "13. Guardar, exportar y personalizar"
 ---
 
-<sub>[Tutorial de Codigram](index.md) · [Read in English](../en/13-save.md)</sub>
+<sub>[Tutorial de Pseudora](index.md) · [Read in English](../en/13-save.md)</sub>
 
 # 13. Guardar, exportar y personalizar
 
 <ul>
-  <li><kbd>Save</kbd> (<kbd>Ctrl+S</kbd>) guarda tu flowchart como archivo <code>.cgm</code>; <kbd>Open</kbd> (<kbd>Ctrl+O</kbd>) lo vuelve a cargar.</li>
+  <li><kbd>Save</kbd> (<kbd>Ctrl+S</kbd>) guarda tu flowchart como archivo <code>.pseudora</code>; <kbd>Open</kbd> (<kbd>Ctrl+O</kbd>) lo vuelve a cargar.</li>
   <li><kbd>Open</kbd> también lee programas de <b>Flowgorithm</b> (<code>.fprg</code>), y el menú junto a <kbd>Save</kbd> puede guardar en ese formato, para compartir programas con quienes usan Flowgorithm.</li>
   <li><kbd>Copy Image</kbd> pone el flowchart en el portapapeles, listo para pegar en un documento. <kbd>Export Image</kbd> guarda un PNG y <kbd>Export SVG</kbd> un archivo vectorial que se ve nítido a cualquier tamaño.</li>
   <li><kbd>Colors</kbd> cambia el color de cada tipo de bloque (prueba <b>Monochrome</b> para imprimir).</li>

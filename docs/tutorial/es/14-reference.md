@@ -2,7 +2,7 @@
 title: "14. Referencia: operadores y functions"
 ---
 
-<sub>[Tutorial de Codigram](index.md) · [Read in English](../en/14-reference.md)</sub>
+<sub>[Tutorial de Pseudora](index.md) · [Read in English](../en/14-reference.md)</sub>
 
 # 14. Referencia: operadores y functions
 

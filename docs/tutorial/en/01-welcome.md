@@ -1,12 +1,12 @@
 ---
-title: "1. Welcome to Codigram"
+title: "1. Welcome to Pseudora"
 ---
 
-<sub>[Codigram Tutorial](index.md) · [Leer en español](../es/01-welcome.md)</sub>
+<sub>[Pseudora Tutorial](index.md) · [Leer en español](../es/01-welcome.md)</sub>
 
-# 1. Welcome to Codigram
+# 1. Welcome to Pseudora
 
-<p>Codigram lets you write programs by drawing <b>flowcharts</b>. Each block is one instruction, and the arrows show the order in which they run. When you are ready, Codigram shows the same program in 35 programming languages.</p>
+<p>Pseudora lets you write programs by drawing <b>flowcharts</b>. Each block is one instruction, and the arrows show the order in which they run. When you are ready, Pseudora shows the same program in 35 programming languages.</p>
 <h4>The window</h4>
 <ul>
   <li><b>Toolbar</b> (top): open and save, run your program, zoom, export, and change the layout.</li>

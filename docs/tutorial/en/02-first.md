@@ -2,7 +2,7 @@
 title: "2. Your first program"
 ---
 
-<sub>[Codigram Tutorial](index.md) · [Leer en español](../es/02-first.md)</sub>
+<sub>[Pseudora Tutorial](index.md) · [Leer en español](../es/02-first.md)</sub>
 
 # 2. Your first program
 
@@ -13,7 +13,7 @@ title: "2. Your first program"
   <li>In <b>Expression</b> type <code>"Hello, world!"</code> (with the quotes) and press <kbd>OK</kbd>.</li>
   <li>Press <kbd>Run</kbd> (or <kbd>F5</kbd>). The text appears in the <b>Console</b>.</li>
 </ol>
-<p>Text always goes between quotes: <code>"like this"</code>. Without quotes, Codigram thinks it is the name of a variable.</p>
+<p>Text always goes between quotes: <code>"like this"</code>. Without quotes, Pseudora thinks it is the name of a variable.</p>
 <h4>Editing blocks</h4>
 <ul>
   <li><b>Double-click</b> a block to change it.</li>
@@ -22,8 +22,8 @@ title: "2. Your first program"
   <li><b>Right-click</b> a block for Cut, Copy, Duplicate and Delete.</li>
 </ul>
 
-<p>💡 Try it in Codigram: open <b>Examples → Hello</b> and press <kbd>Run</kbd>.</p>
+<p>💡 Try it in Pseudora: open <b>Examples → Hello</b> and press <kbd>Run</kbd>.</p>
 
 ---
 
-[← Previous: Welcome to Codigram](01-welcome.md) · [All lessons](index.md) · [Next: Variables →](03-variables.md)
+[← Previous: Welcome to Pseudora](01-welcome.md) · [All lessons](index.md) · [Next: Variables →](03-variables.md)

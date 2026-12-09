@@ -8,8 +8,8 @@ import { applyTheme, loadTheme, type ThemeChoice } from "./theme";
 
 applyTheme(loadTheme(), false);
 
-const KEY_SECOND = "codigram.language2";
-const KEY_COMPARE = "codigram.compare";
+const KEY_SECOND = "pseudora.language2";
+const KEY_COMPARE = "pseudora.compare";
 
 const panesEl = document.querySelector(".cw-panes") as HTMLElement;
 const compareBtn = document.querySelector('[data-act="compare"]') as HTMLButtonElement;

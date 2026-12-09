@@ -2,7 +2,7 @@
 title: "12. From flowchart to code"
 ---
 
-<sub>[Codigram Tutorial](index.md) · [Leer en español](../es/12-code.md)</sub>
+<sub>[Pseudora Tutorial](index.md) · [Leer en español](../es/12-code.md)</sub>
 
 # 12. From flowchart to code
 

@@ -2,7 +2,7 @@
 title: "8. Functions"
 ---
 
-<sub>[Codigram Tutorial](index.md) · [Leer en español](../es/08-functions.md)</sub>
+<sub>[Pseudora Tutorial](index.md) · [Leer en español](../es/08-functions.md)</sub>
 
 # 8. Functions
 
@@ -18,7 +18,7 @@ title: "8. Functions"
 </ul>
 <p>Each function has its own variables. A function can even call itself (<b>recursion</b>), like the factorial example. Double-click a tab to edit the function's name and parameters.</p>
 
-<p>💡 Try it in Codigram: open <b>Examples → Factorial (recursion)</b> and press <kbd>Run</kbd>.</p>
+<p>💡 Try it in Pseudora: open <b>Examples → Factorial (recursion)</b> and press <kbd>Run</kbd>.</p>
 
 ---
 

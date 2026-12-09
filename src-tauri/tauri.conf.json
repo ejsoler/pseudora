@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Codigram",
-  "version": "0.1.0",
-  "identifier": "app.codigram.desktop",
+  "productName": "Pseudora",
+  "version": "0.1.1",
+  "identifier": "app.pseudora.desktop",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Codigram",
+        "title": "Pseudora",
         "width": 1280,
         "height": 820,
         "minWidth": 820,
@@ -40,10 +40,10 @@
     "fileAssociations": [
       {
         "ext": [
-          "cgm"
+          "pseudora"
         ],
-        "name": "Codigram Flowchart",
-        "description": "Codigram flowchart program",
+        "name": "Pseudora Flowchart",
+        "description": "Pseudora flowchart program",
         "role": "Editor"
       }
     ],

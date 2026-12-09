@@ -3,9 +3,9 @@ import type { StmtKind } from "../core/model";
 import { shapeIcon } from "./render";
 import { LESSONS, type TutorialLang, UI_TEXT } from "./tutorial-content";
 
-const KEY_LANG = "codigram.tutorial.lang";
-const KEY_LESSON = "codigram.tutorial.lesson";
-const KEY_SEEN = "codigram.tutorial.seen";
+const KEY_LANG = "pseudora.tutorial.lang";
+const KEY_LESSON = "pseudora.tutorial.lesson";
+const KEY_SEEN = "pseudora.tutorial.seen";
 
 function load(key: string): string | null {
   try {

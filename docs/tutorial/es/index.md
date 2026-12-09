@@ -1,8 +1,8 @@
 ---
-title: "Tutorial de Codigram"
+title: "Tutorial de Pseudora"
 ---
 
-# Tutorial de Codigram
+# Tutorial de Pseudora
 
 Aprende a programar con flowcharts. Son las mismas lecciones que encuentras en la app en <b>Tutorial</b> (<kbd>F1</kbd>). Los términos de programación (If, While, loop, Declare…) se mantienen en inglés porque son las palabras que usan la app y el código.
 
@@ -10,7 +10,7 @@ Aprende a programar con flowcharts. Son las mismas lecciones que encuentras en l
 
 ## Lecciones
 
-1. [Bienvenido a Codigram](01-welcome.md)
+1. [Bienvenido a Pseudora](01-welcome.md)
 2. [Tu primer programa](02-first.md)
 3. [Variables](03-variables.md)
 4. [Input y Output](04-io.md)
@@ -27,4 +27,4 @@ Aprende a programar con flowcharts. Son las mismas lecciones que encuentras en l
 
 ---
 
-[Volver a Codigram](../index.md)
+[Volver a Pseudora](../index.md)

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { newFunction, newProgram, newStmt, type Program, type Stmt } from "../src/core/model";
+import { newFunction, newProgram, newStmt, parseProgramFile, type Program, type Stmt } from "../src/core/model";
 import { describeFrame, Interpreter, RuntimeError } from "../src/core/interpreter";
 import { parseExpr } from "../src/core/expr";
 import { generateCode, LANGUAGES } from "../src/core/codegen";
@@ -305,5 +305,17 @@ describe("decimal places for Real values", () => {
     const rows = describeFrame(interp.stack[0], interp.decimals);
     expect(rows.find((x) => x.name === "r")?.value).toBe("11.667");
     expect(rows.find((x) => x.name === "n")?.value).toBe("7");
+  });
+});
+
+describe("files from before the rename", () => {
+  it("opens .cgm files saved by Codigram 0.1.0", () => {
+    const old = JSON.stringify({ ...newProgram(), format: "codigram", title: "Old file" });
+    const p = parseProgramFile(old);
+    expect(p.title).toBe("Old file");
+    expect(p.format).toBe("pseudora");
+  });
+  it("still rejects files that are not flowcharts", () => {
+    expect(() => parseProgramFile('{"format":"other","functions":[]}')).toThrow(/not a valid Pseudora/);
   });
 });

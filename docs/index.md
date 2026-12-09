@@ -1,8 +1,8 @@
 ---
-title: Codigram
+title: Pseudora
 ---
 
-# Codigram
+# Pseudora
 
 **Learn to program with flowcharts.** Build programs from blocks, run them step by step while you watch the
 variables change, and see the same program in 35 programming languages. Free and open source (MIT), for
@@ -12,7 +12,7 @@ Windows, macOS and Linux.
 cambian las variables y mira el mismo programa en 35 lenguajes de programación. Gratis y de código abierto (MIT),
 para Windows, macOS y Linux.
 
-![Codigram running a program step by step](images/editor.png)
+![Pseudora running a program step by step](images/editor.png)
 
 ## Tutorial
 
@@ -21,8 +21,8 @@ para Windows, macOS y Linux.
 
 ## Download / Descargar
 
-Get the installer for your system from the [latest release](https://github.com/ejsoler/codigram/releases/latest).
-Descarga el instalador para tu sistema desde la [última versión](https://github.com/ejsoler/codigram/releases/latest).
+Get the installer for your system from the [latest release](https://github.com/ejsoler/pseudora/releases/latest).
+Descarga el instalador para tu sistema desde la [última versión](https://github.com/ejsoler/pseudora/releases/latest).
 
 ## Screenshots
 
@@ -31,4 +31,4 @@ Descarga el instalador para tu sistema desde la [última versión](https://githu
 | ![Two languages side by side](images/compare.png) | ![Turtle graphics](images/turtle.png) |
 | ![Dark theme with the Code panel](images/dark-code.png) | ![Bilingual tutorial](images/tutorial.png) |
 
-[Source code on GitHub](https://github.com/ejsoler/codigram)
+[Source code on GitHub](https://github.com/ejsoler/pseudora)

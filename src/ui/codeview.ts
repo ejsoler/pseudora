@@ -8,7 +8,7 @@ const BASE_EXT: Record<string, string> = { Python: "py", JavaScript: "js", Java:
 export function languageExt(lang: Language): string {
   return TEMPLATE_SPECS[lang]?.ext ?? BASE_EXT[lang] ?? "txt";
 }
-const KEY = "codigram.language";
+const KEY = "pseudora.language";
 
 export function loadLanguage(): Language {
   try {

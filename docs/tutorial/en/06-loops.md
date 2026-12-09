@@ -2,7 +2,7 @@
 title: "6. Loops: While, For and Do"
 ---
 
-<sub>[Codigram Tutorial](index.md) · [Leer en español](../es/06-loops.md)</sub>
+<sub>[Pseudora Tutorial](index.md) · [Leer en español](../es/06-loops.md)</sub>
 
 # 6. Loops: While, For and Do
 
@@ -14,7 +14,7 @@ title: "6. Loops: While, For and Do"
 </ul>
 <p>The loop continues while the condition is <b>true</b>. Make sure something inside the loop eventually makes it false, or the program never ends (an <b>infinite loop</b>). If that happens, press <kbd>Stop</kbd>.</p>
 
-<p>💡 Try it in Codigram: open <b>Examples → Loops</b> and press <kbd>Run</kbd>.</p>
+<p>💡 Try it in Pseudora: open <b>Examples → Loops</b> and press <kbd>Run</kbd>.</p>
 
 ---
 

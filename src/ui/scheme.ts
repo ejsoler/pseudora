@@ -11,7 +11,7 @@ interface Stored {
   dark: Scheme;
 }
 
-const KEY = "codigram.scheme";
+const KEY = "pseudora.scheme";
 
 /** Block families that share a colour, with a representative shape for the preview. */
 export const GROUPS: { token: string; label: string; icon: StmtKind | "start" }[] = [

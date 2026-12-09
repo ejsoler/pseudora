@@ -2,7 +2,7 @@
 title: "11. Leer y escribir archivos"
 ---
 
-<sub>[Tutorial de Codigram](index.md) · [Read in English](../en/11-files.md)</sub>
+<sub>[Tutorial de Pseudora](index.md) · [Read in English](../en/11-files.md)</sub>
 
 # 11. Leer y escribir archivos
 
@@ -15,7 +15,7 @@ title: "11. Leer y escribir archivos"
 <p>Para leer un archivo completo, usa un loop con <code>While not EndOfFile()</code>.</p>
 <p>Un nombre sin carpeta se busca junto a tu flowchart guardado (o en Documentos si todavía no lo guardaste). Solo puede haber un archivo abierto a la vez.</p>
 
-<p>💡 Pruébalo en Codigram: abre <b>Examples → Save and read a file</b> y presiona <kbd>Run</kbd>.</p>
+<p>💡 Pruébalo en Pseudora: abre <b>Examples → Save and read a file</b> y presiona <kbd>Run</kbd>.</p>
 
 ---
 

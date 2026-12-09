@@ -2,7 +2,7 @@
 title: "3. Variables"
 ---
 
-<sub>[Codigram Tutorial](index.md) · [Leer en español](../es/03-variables.md)</sub>
+<sub>[Pseudora Tutorial](index.md) · [Leer en español](../es/03-variables.md)</sub>
 
 # 3. Variables
 
@@ -18,7 +18,7 @@ title: "3. Variables"
 <p><b>Careful:</b> dividing two Integers gives an Integer: <code>7 / 2</code> is <code>3</code>. Use <code>7.0 / 2</code> to get <code>3.5</code>.</p>
 <p><b>Decimal places:</b> use <b>Decimals</b> at the top of the Console to choose how many decimals Real values show (for example <code>2</code> shows <code>11.67</code>). <b>Auto</b> shows them as they are. The setting is saved with your program.</p>
 
-<p>💡 Try it in Codigram: open <b>Examples → Area of a rectangle</b> and press <kbd>Run</kbd>.</p>
+<p>💡 Try it in Pseudora: open <b>Examples → Area of a rectangle</b> and press <kbd>Run</kbd>.</p>
 
 ---
 
