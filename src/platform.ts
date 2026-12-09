@@ -271,3 +271,18 @@ export async function exportFile(suggestedName: string, data: string | Blob, fil
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   return suggestedName;
 }
+
+/** The running app's version (package.json is the single source; Tauri reads it too). */
+export function appVersion(): string {
+  return __APP_VERSION__;
+}
+
+/** Opens a web page in the user's default browser. */
+export async function openExternal(url: string): Promise<void> {
+  if (isTauri) {
+    const { openUrl } = await import("@tauri-apps/plugin-opener");
+    await openUrl(url);
+  } else {
+    window.open(url, "_blank", "noopener");
+  }
+}

@@ -319,3 +319,25 @@ describe("files from before the rename", () => {
     expect(() => parseProgramFile('{"format":"other","functions":[]}')).toThrow(/not a valid Pseudora/);
   });
 });
+
+import { compareVersions, parseRelease, RELEASES_PAGE } from "../src/core/updates";
+
+describe("update check", () => {
+  it("compares versions numerically", () => {
+    expect(compareVersions("0.1.10", "0.1.9")).toBeGreaterThan(0);
+    expect(compareVersions("v0.2.0", "0.1.1")).toBeGreaterThan(0);
+    expect(compareVersions("0.1.1", "v0.1.1")).toBe(0);
+    expect(compareVersions("0.1", "0.1.0")).toBe(0);
+    expect(compareVersions("0.1.1", "1.0.0")).toBeLessThan(0);
+  });
+  it("reads GitHub's latest release", () => {
+    const r = parseRelease({ tag_name: "v0.2.0", name: "Pseudora v0.2.0", body: "Notes", html_url: "https://github.com/ejsoler/pseudora/releases/tag/v0.2.0" });
+    expect(r).toEqual({ version: "0.2.0", name: "Pseudora v0.2.0", notes: "Notes", url: "https://github.com/ejsoler/pseudora/releases/tag/v0.2.0" });
+  });
+  it("never opens a link outside GitHub", () => {
+    expect(parseRelease({ tag_name: "v9.9.9", html_url: "https://evil.example/download" }).url).toBe(RELEASES_PAGE);
+  });
+  it("rejects answers without a version", () => {
+    expect(() => parseRelease({ message: "Not Found" })).toThrow();
+  });
+});

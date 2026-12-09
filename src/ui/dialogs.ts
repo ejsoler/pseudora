@@ -2,7 +2,7 @@
 import { DATA_TYPES, splitNames, type DataType, type Func, type Program, type Stmt } from "../core/model";
 import { checkIdentifier, parseExpr, parseTarget } from "../core/expr";
 
-function esc(s: string): string {
+export function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
@@ -72,11 +72,13 @@ function fieldHtml(f: Field): string {
   }
 }
 
-interface DialogOptions {
+export interface DialogOptions {
   title: string;
   help?: string;
   bodyHtml: string;
   okLabel?: string;
+  /** Text of the Cancel button; null hides it. */
+  cancelLabel?: string | null;
   onMount?: (root: HTMLElement) => void;
   onCancel?: () => void;
   wide?: boolean;
@@ -94,7 +96,7 @@ export function openDialog(opts: DialogOptions): void {
       <form class="modal-body" novalidate>${opts.bodyHtml}
         <p class="error" hidden></p>
         <div class="modal-actions">
-          <button type="button" class="btn" data-act="cancel">Cancel</button>
+          ${opts.cancelLabel === null ? "" : `<button type="button" class="btn" data-act="cancel">${esc(opts.cancelLabel ?? "Cancel")}</button>`}
           <button type="submit" class="btn primary">${esc(opts.okLabel ?? "OK")}</button>
         </div>
       </form>
@@ -118,7 +120,7 @@ export function openDialog(opts: DialogOptions): void {
     }
   };
   document.addEventListener("keydown", onKey, true);
-  root.querySelector('[data-act="cancel"]')!.addEventListener("click", cancel);
+  root.querySelector('[data-act="cancel"]')?.addEventListener("click", cancel);
   backdrop.addEventListener("mousedown", (e) => {
     if (e.target === backdrop) cancel();
   });
