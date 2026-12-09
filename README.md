@@ -15,6 +15,10 @@ the variables change, and see the same program in **35 programming languages**. 
 [**📗 Tutorial (Español)**](docs/tutorial/es/index.md) ·
 [**🌐 Website**](https://ejsoler.github.io/pseudora/)
 
+<p align="center">
+  <a href="https://ko-fi.com/O8O227N74P"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" /></a>
+</p>
+
 ![Pseudora running a program step by step](docs/images/editor.png)
 
 ## Screenshots
@@ -165,6 +169,12 @@ scripts/build-docs.ts      builds the tutorial web pages in docs/
 scripts/screenshots.mjs    takes the screenshots used by the README and the tutorial
 docs/                      website: tutorial pages and screenshots (GitHub Pages)
 ```
+
+## Support
+
+If Pseudora is useful to you, you can support its development on Ko-fi:
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/O8O227N74P)
 
 ## License
 
