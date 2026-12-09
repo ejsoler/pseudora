@@ -6,6 +6,8 @@ title: "11. Reading and writing files"
 
 # 11. Reading and writing files
 
+<p><img src="../../images/tutorial/11-files.png" alt="Reading and writing files" style="max-width:100%;border:1px solid #d9dde5;border-radius:6px"></p>
+
 <p>Programs can save data in text files and read it back later, one line at a time.</p>
 <ol>
   <li><img src="../../images/blocks/open.svg" alt="Open" width="24" height="17" style="vertical-align:-3px"> <b>Open</b> a file by name, for example <code>"scores.txt"</code>, in mode <b>Read</b>, <b>Write</b> (replaces the file) or <b>Append</b> (adds to the end).</li>

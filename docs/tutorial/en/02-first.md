@@ -6,6 +6,8 @@ title: "2. Your first program"
 
 # 2. Your first program
 
+<p><img src="../../images/tutorial/02-first.png" alt="Your first program" style="max-width:100%;border:1px solid #d9dde5;border-radius:6px"></p>
+
 <p>Let's make the computer say hello.</p>
 <ol>
   <li>Move the mouse over the arrow between <b>Main</b> and <b>End</b>. A <b>+</b> appears. Click it.</li>

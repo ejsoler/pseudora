@@ -6,6 +6,8 @@ title: "11. Leer y escribir archivos"
 
 # 11. Leer y escribir archivos
 
+<p><img src="../../images/tutorial/11-files.png" alt="Leer y escribir archivos" style="max-width:100%;border:1px solid #d9dde5;border-radius:6px"></p>
+
 <p>Los programas pueden guardar datos en archivos de texto y leerlos después, una línea a la vez.</p>
 <ol>
   <li><img src="../../images/blocks/open.svg" alt="Open" width="24" height="17" style="vertical-align:-3px"> <b>Open</b> abre un archivo por nombre, por ejemplo <code>"scores.txt"</code>, en modo <b>Read</b>, <b>Write</b> (reemplaza el archivo) o <b>Append</b> (agrega al final).</li>

@@ -6,6 +6,8 @@ title: "14. Reference: operators and functions"
 
 # 14. Reference: operators and functions
 
+<p><img src="../../images/tutorial/14-reference.png" alt="Reference: operators and functions" style="max-width:100%;border:1px solid #d9dde5;border-radius:6px"></p>
+
 <h4>Operators</h4>
 <table>
   <tr><td><code>+ - * /</code></td><td>arithmetic (Integer / Integer drops the decimals)</td></tr>

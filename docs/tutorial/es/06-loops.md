@@ -6,6 +6,8 @@ title: "6. Loops: While, For y Do"
 
 # 6. Loops: While, For y Do
 
+<p><img src="../../images/tutorial/06-loops.png" alt="Loops: While, For y Do" style="max-width:100%;border:1px solid #d9dde5;border-radius:6px"></p>
+
 <p>Un <b>loop</b> repite los bloques que tiene dentro. Hay tres tipos:</p>
 <ul>
   <li><img src="../../images/blocks/while.svg" alt="While" width="24" height="17" style="vertical-align:-3px"> <b>While</b>: revisa la condition <i>antes</i> de cada vuelta. Si es falsa desde el principio, el cuerpo nunca se ejecuta.</li>

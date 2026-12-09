@@ -6,6 +6,8 @@ title: "13. Guardar, exportar y personalizar"
 
 # 13. Guardar, exportar y personalizar
 
+<p><img src="../../images/tutorial/13-save.png" alt="Guardar, exportar y personalizar" style="max-width:100%;border:1px solid #d9dde5;border-radius:6px"></p>
+
 <ul>
   <li><kbd>Save</kbd> (<kbd>Ctrl+S</kbd>) guarda tu flowchart como archivo <code>.pseudora</code>; <kbd>Open</kbd> (<kbd>Ctrl+O</kbd>) lo vuelve a cargar.</li>
   <li><kbd>Open</kbd> también lee programas de <b>Flowgorithm</b> (<code>.fprg</code>), y el menú junto a <kbd>Save</kbd> puede guardar en ese formato, para compartir programas con quienes usan Flowgorithm.</li>

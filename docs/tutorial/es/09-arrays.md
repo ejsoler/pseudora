@@ -6,6 +6,8 @@ title: "9. Arrays"
 
 # 9. Arrays
 
+<p><img src="../../images/tutorial/09-arrays.png" alt="Arrays" style="max-width:100%;border:1px solid #d9dde5;border-radius:6px"></p>
+
 <p>Un <b>array</b> guarda muchos valores del mismo tipo bajo un solo nombre. En un bloque <img src="../../images/blocks/declare.svg" alt="Declare" width="24" height="17" style="vertical-align:-3px"> <b>Declare</b>, marca <b>Array</b> e indica el <b>size</b> (tamaño):</p>
 <pre>Integer Array scores[5]</pre>
 <p>Cada elemento tiene una posición llamada <b>index</b>, que empieza en <b>0</b>: <code>scores[0]</code> es el primero y <code>scores[4]</code> el último. Usar un index fuera del array detiene el programa con un error.</p>

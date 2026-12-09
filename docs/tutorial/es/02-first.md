@@ -6,6 +6,8 @@ title: "2. Tu primer programa"
 
 # 2. Tu primer programa
 
+<p><img src="../../images/tutorial/02-first.png" alt="Tu primer programa" style="max-width:100%;border:1px solid #d9dde5;border-radius:6px"></p>
+
 <p>Hagamos que la computadora salude.</p>
 <ol>
   <li>Pasa el mouse sobre la flecha entre <b>Main</b> y <b>End</b>. Aparece un <b>+</b>. Haz clic.</li>

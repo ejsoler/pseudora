@@ -6,6 +6,8 @@ title: "10. Dibujar con Turtle Graphics"
 
 # 10. Dibujar con Turtle Graphics
 
+<p><img src="../../images/tutorial/10-turtle.png" alt="Dibujar con Turtle Graphics" style="max-width:100%;border:1px solid #d9dde5;border-radius:6px"></p>
+
 <p>Imagina una tortuga que sostiene un lápiz. Le das órdenes y dibuja mientras se mueve. El dibujo aparece en el panel <b>Graphics</b>.</p>
 <ul>
   <li><img src="../../images/blocks/forward.svg" alt="Forward" width="24" height="17" style="vertical-align:-3px"> <b>Forward</b>: avanza una distancia, por ejemplo <code>100</code>.</li>

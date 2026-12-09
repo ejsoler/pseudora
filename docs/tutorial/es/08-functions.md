@@ -6,6 +6,8 @@ title: "8. Functions"
 
 # 8. Functions
 
+<p><img src="../../images/tutorial/08-functions.png" alt="Functions" style="max-width:100%;border:1px solid #d9dde5;border-radius:6px"></p>
+
 <p>Una <b>function</b> es un pequeño programa con su propio flowchart que puedes usar muchas veces. Créala con la pestaña <kbd>+ Function</kbd> sobre el diagrama.</p>
 <ul>
   <li>Los <b>parameters</b> son los valores que recibe la function, por ejemplo <code>Integer n</code>.</li>

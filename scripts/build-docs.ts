@@ -92,6 +92,8 @@ for (const lang of ["en", "es"] as TutorialLang[]) {
     const body = lesson.body[lang]
       .trim()
       .replace(/\{\{(\w+)\}\}/g, (_m, kind: string) => `<img src="../../images/blocks/${kind}.svg" alt="${NAMES[kind] ?? kind}" width="24" height="17" style="vertical-align:-3px">`);
+    // One screenshot per lesson (docs/images/tutorial/NN-id.png), shared by both languages.
+    const shot = `<p><img src="../../images/tutorial/${fileName(i).replace(/\.md$/, ".png")}" alt="${lesson.title[lang].replace(/"/g, "&quot;")}" style="max-width:100%;border:1px solid #d9dde5;border-radius:6px"></p>`;
     const example = lesson.example && EXAMPLES.some((e) => e.name === lesson.example) ? `\n\n<p>💡 ${t.example.replace("{name}", lesson.example)}</p>` : "";
     const nav = [
       i > 0 ? `[← ${t.prev}: ${LESSONS[i - 1].title[lang]}](${fileName(i - 1)})` : "",
@@ -103,7 +105,7 @@ for (const lang of ["en", "es"] as TutorialLang[]) {
     const other = `${t.otherLink.replace("index.md", "")}${fileName(i)}`;
     write(
       join(dir, fileName(i)),
-      `${frontMatter(`${i + 1}. ${lesson.title[lang]}`)}<sub>[${t.title}](index.md) · [${t.other}](${other})</sub>\n\n# ${i + 1}. ${lesson.title[lang]}\n\n${body}${example}\n\n---\n\n${nav}\n`,
+      `${frontMatter(`${i + 1}. ${lesson.title[lang]}`)}<sub>[${t.title}](index.md) · [${t.other}](${other})</sub>\n\n# ${i + 1}. ${lesson.title[lang]}\n\n${shot}\n\n${body}${example}\n\n---\n\n${nav}\n`,
     );
   });
 

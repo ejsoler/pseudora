@@ -6,6 +6,8 @@ title: "7. Ejecutar paso a paso"
 
 # 7. Ejecutar paso a paso
 
+<p><img src="../../images/tutorial/07-debug.png" alt="Ejecutar paso a paso" style="max-width:100%;border:1px solid #d9dde5;border-radius:6px"></p>
+
 <p>Ver cómo se ejecuta un programa es la mejor forma de entenderlo (y de encontrar errores).</p>
 <ul>
   <li><kbd>Step</kbd> (<kbd>F10</kbd>) ejecuta un bloque a la vez. El bloque resaltado es el <b>siguiente</b> que se va a ejecutar.</li>

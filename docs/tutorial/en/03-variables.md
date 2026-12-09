@@ -6,6 +6,8 @@ title: "3. Variables"
 
 # 3. Variables
 
+<p><img src="../../images/tutorial/03-variables.png" alt="Variables" style="max-width:100%;border:1px solid #d9dde5;border-radius:6px"></p>
+
 <p>A <b>variable</b> is a named box that stores a value. Before using one, create it with a <img src="../../images/blocks/declare.svg" alt="Declare" width="24" height="17" style="vertical-align:-3px"> <b>Declare</b> block and choose its type:</p>
 <table>
   <tr><td><b>Integer</b></td><td>whole numbers</td><td><code>7</code>, <code>-3</code></td></tr>

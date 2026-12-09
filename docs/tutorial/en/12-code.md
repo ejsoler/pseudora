@@ -6,6 +6,8 @@ title: "12. From flowchart to code"
 
 # 12. From flowchart to code
 
+<p><img src="../../images/tutorial/12-code.png" alt="From flowchart to code" style="max-width:100%;border:1px solid #d9dde5;border-radius:6px"></p>
+
 <p>Every flowchart is a real program. Press <kbd>Source Code</kbd> (<kbd>Ctrl+E</kbd>) to see it in a separate window, or choose a <kbd>Layout</kbd> with a <b>Code</b> panel to see it next to the chart.</p>
 <ul>
   <li>Click the language button to choose among <b>35 languages</b>: Python, JavaScript, Java, C++, C#, Go, Rust, Swift, Pascal… and pseudocode.</li>

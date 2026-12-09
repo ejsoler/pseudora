@@ -6,6 +6,8 @@ title: "7. Running step by step"
 
 # 7. Running step by step
 
+<p><img src="../../images/tutorial/07-debug.png" alt="Running step by step" style="max-width:100%;border:1px solid #d9dde5;border-radius:6px"></p>
+
 <p>Watching a program run is the best way to understand it (and to find mistakes).</p>
 <ul>
   <li><kbd>Step</kbd> (<kbd>F10</kbd>) runs one block at a time. The highlighted block is the <b>next</b> one to run.</li>

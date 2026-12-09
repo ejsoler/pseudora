@@ -6,6 +6,8 @@ title: "10. Drawing with Turtle Graphics"
 
 # 10. Drawing with Turtle Graphics
 
+<p><img src="../../images/tutorial/10-turtle.png" alt="Drawing with Turtle Graphics" style="max-width:100%;border:1px solid #d9dde5;border-radius:6px"></p>
+
 <p>Imagine a turtle holding a pen. You give it orders and it draws as it moves. The drawing appears in the <b>Graphics</b> panel.</p>
 <ul>
   <li><img src="../../images/blocks/forward.svg" alt="Forward" width="24" height="17" style="vertical-align:-3px"> <b>Forward</b>: moves ahead a distance, for example <code>100</code>.</li>

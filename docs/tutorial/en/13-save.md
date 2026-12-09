@@ -6,6 +6,8 @@ title: "13. Save, export and customize"
 
 # 13. Save, export and customize
 
+<p><img src="../../images/tutorial/13-save.png" alt="Save, export and customize" style="max-width:100%;border:1px solid #d9dde5;border-radius:6px"></p>
+
 <ul>
   <li><kbd>Save</kbd> (<kbd>Ctrl+S</kbd>) stores your flowchart as a <code>.pseudora</code> file; <kbd>Open</kbd> (<kbd>Ctrl+O</kbd>) loads it again.</li>
   <li><kbd>Open</kbd> also reads <b>Flowgorithm</b> programs (<code>.fprg</code>), and the menu next to <kbd>Save</kbd> can save in that format, so you can share programs with Flowgorithm users.</li>
