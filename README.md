@@ -125,10 +125,15 @@ npm run app:dev      # run the desktop app with hot reload
 npm run dev          # or run only the UI in a browser at http://localhost:1420
 npm test             # interpreter, code generator, Flowgorithm and tutorial tests
 npm run docs         # rebuild the tutorial pages in docs/
+npm run docs:shots   # retake the README and tutorial screenshots (needs Chrome)
 npm run app:build    # build the installer for the current OS
 ```
 
 Installers end up in `src-tauri/target/release/bundle/`.
+
+`npm run docs:shots` opens the real app in Chrome (it looks for it automatically; set `CHROME_PATH`
+if needed) and saves every screenshot in `docs/images/`. Use `npm run docs:shots -- tutorial` or
+`-- readme` for only one set. Retake them whenever the interface changes.
 
 ### Building for all three systems
 
@@ -157,6 +162,7 @@ src/code-window.ts         Source Code window
 src/platform.ts            native dialogs, files and windows (Tauri), with browser fallbacks
 src-tauri/                 Rust shell, app config and icons
 scripts/build-docs.ts      builds the tutorial web pages in docs/
+scripts/screenshots.mjs    takes the screenshots used by the README and the tutorial
 docs/                      website: tutorial pages and screenshots (GitHub Pages)
 ```
 
