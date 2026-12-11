@@ -100,7 +100,7 @@ function star(): Program {
   const p = newProgram();
   p.title = "Turtle star";
   p.functions[0].body = [
-    s("comment", { text: "Draws a five-pointed star, then a coloured spiral." }),
+    s("comment", { text: "Draws a five-pointed star, then a colored spiral." }),
     s("declare", { names: "i", type: "Integer" }),
     s("pen", { down: true, color: "#e0a100", width: "3" }),
     s("for", { variable: "i", start: "1", end: "5", body: [s("forward", { distance: "150" }), s("turn", { angle: "144", direction: "right" })] }),

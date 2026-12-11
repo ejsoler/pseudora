@@ -98,7 +98,7 @@ describe("Flowgorithm .fprg", () => {
     const b = lines(xml);
     expect(b.length).toBe(a.length);
     const changed = a.map((l, i) => (l === b[i] ? null : i)).filter((x) => x !== null);
-    // line 7 is the "saved" attribute; the names whose case was normalised also change
+    // line 7 is the "saved" attribute; the names whose case was normalized also change
     expect(b[6]).toBe('        <attribute name="saved" value="2025-01-02 03:04:05 PM"/>');
     for (const i of changed) if (i !== 6) expect(a[i!].toLowerCase()).toBe(b[i!].toLowerCase());
     expect(xml).toContain('<attribute name="edited" value="R0hJSktM"/>');
@@ -149,7 +149,7 @@ describe("Flowgorithm .fprg", () => {
     expect(xml).toContain('<forward expression="20" pen="down"/>');
     expect(xml).toContain("Pseudora file block: Open &quot;a.txt&quot; for write");
     expect(notes.join(" ")).toMatch(/File blocks/);
-    expect(notes.join(" ")).toMatch(/Pen colour/);
+    expect(notes.join(" ")).toMatch(/Pen color/);
     expect(xml).not.toContain('name="created"'); // never invented
     expect(() => parseXml(xml)).not.toThrow();
   });

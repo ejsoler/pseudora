@@ -4,7 +4,7 @@
 //   declare, assign, input, output, if/then/else, while, for, do, call, comment, breakpoint,
 //   home, clear, turn (rotate=left|right), forward (pen=up|down).
 // Flowgorithm blocks Pseudora does not know are kept as XML inside a note and written back
-// unchanged. Pseudora-only blocks (Pen colour/width, file blocks) become Flowgorithm comments.
+// unchanged. Pseudora-only blocks (Pen color/width, file blocks) become Flowgorithm comments.
 import { DATA_TYPES, type DataType, type Func, newProgram, type Param, type Program, type Stmt, uid, splitNames, walk } from "./model";
 
 // ------------------------------------------------------------------ minimal XML
@@ -344,7 +344,7 @@ export function exportFprg(p: Program, now = new Date()): ExportResult {
       case "pen":
         penDown = s.down;
         if (s.color.trim().toLowerCase() !== "black" || (s.width.trim() !== "" && s.width.trim() !== "1" && s.width.trim() !== "2")) {
-          notes.add("Pen colour and width are not exported (Flowgorithm's Forward block only chooses draw or move).");
+          notes.add("Pen color and width are not exported (Flowgorithm's Forward block only chooses draw or move).");
         }
         return el("comment", { text: `Pseudora: Pen ${s.down ? "down" : "up"}, ${s.color}, width ${s.width}` });
       case "open":

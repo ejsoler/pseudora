@@ -5,11 +5,11 @@ title: Pseudora
 # Pseudora
 
 **Learn to program with flowcharts.** Build programs from blocks, run them step by step while you watch the
-variables change, and see the same program in 35 programming languages. Free and open source (MIT), for
+variables change, and see the same program in 37 programming languages. Free and open source (MIT), for
 Windows, macOS and Linux.
 
 **Aprende a programar con flowcharts.** Arma programas con bloques, ejecútalos paso a paso mientras ves cómo
-cambian las variables y mira el mismo programa en 35 lenguajes de programación. Gratis y de código abierto (MIT),
+cambian las variables y mira el mismo programa en 37 lenguajes de programación. Gratis y de código abierto (MIT),
 para Windows, macOS y Linux.
 
 <p align="center">

@@ -17,7 +17,7 @@
   --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
 
-  /* block colours: fill / stroke */
+  /* block colors: fill / stroke */
   --start-f: #e4e8f0; --start-s: #64708a;
   --declare-f: #fff4c7; --declare-s: #c49a17;
   --assign-f: #ffe3c8; --assign-s: #d97a26;

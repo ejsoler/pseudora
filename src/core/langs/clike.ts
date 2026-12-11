@@ -1,7 +1,8 @@
 // C-family and modern compiled/scripting languages.
 import type { DataType, Func } from "../model";
 import type { T } from "../codegen";
-import { C_BLOCKS, cFor, type Ctx, type LangSpec, w, whileFor } from "../templates";
+import type { Expr } from "../expr";
+import { C_BLOCKS, cFor, type Ctx, type LangSpec, paramIn, reserved, w, whileFor } from "../templates";
 
 
 function params(f: Func, fmt: (name: string, type: DataType, isArray: boolean, assigned: boolean) => string, c: Ctx): string {
@@ -968,4 +969,239 @@ export const AutoHotkey: LangSpec = {
   program: (_p, x) => ["#Requires AutoHotkey v2.0", ...x.header, "", "; Main", ...x.main, ...x.funcs.flatMap((f) => ["", ...f])],
 };
 
-export const CLIKE_SPECS = [TypeScript, Kotlin, Swift, Scala, Groovy, Rust, Go, PHP, Perl, PowerShell, AutoHotkey];
+// ------------------------------------------------------------------ C
+
+const cType: Record<DataType, string> = { Integer: "long long", Real: "double", String: "char", Boolean: "bool" };
+const cRet = (t: Func["returnType"]) => (t === "None" ? "void" : t === "String" ? "const char *" : cType[t]);
+
+/** C keywords and library names a variable must not use, plus the names of the helpers below. */
+const C_WORDS =
+  "auto break case char const continue default do double else enum extern float for goto if inline int long register restrict return short signed sizeof static struct switch typedef union unsigned void volatile while " +
+  "bool true false null main file eof stdin stdout stderr " +
+  "printf scanf puts fputs fprintf fscanf snprintf sprintf strlen strcmp strcpy strcat memset malloc calloc free exit abort abs labs llabs fabs sqrt pow fmod sin cos tan asin acos atan log log10 exp floor ceil round " +
+  "rand srand time atoi atoll atof fopen fclose fgets fgetc ungetc feof remove rename system " +
+  "cat str_i str_d str_b ring char_at char_of to_fixed ret_str read_line read_file_line file_eof sgn";
+
+/** A String value as text, for joining with &. */
+const cStr = (code: string, t: T): string => (t === "Integer" ? `str_i(${code})` : t === "Real" ? `str_d(${code})` : t === "Boolean" ? `str_b(${code})` : code);
+
+const isPlainName = (code: string) => /^[A-Za-z_]\w*(\[[^\]]*\])?$/.test(code);
+/** Integer expressions are cast so printf always receives a long long. */
+const cInt = (code: string) => (isPlainName(code) ? code : `(long long)${w(code)}`);
+
+/** printf-style output of one value to a stream (stdout or the open file). */
+function cPrint(stream: string | null, e: string, nl: boolean, t: T): string {
+  const end = nl ? "\\n" : "";
+  const to = stream ?? "stdout";
+  if (t === "Integer") return stream ? `fprintf(${to}, "%lld${end}", ${cInt(e)});` : `printf("%lld${end}", ${cInt(e)});`;
+  const text = t === "Boolean" ? `${w(e)} ? "true" : "false"` : t === "Real" ? `str_d(${e})` : e;
+  if (stream) return `fprintf(${to}, "%s${end}", ${text});`;
+  return nl ? `puts(${text});` : `fputs(${text}, stdout);`;
+}
+
+/** Length of an array argument: arrays that arrive as parameters carry a hidden `_len` parameter. */
+function cArrayLen(name: string, c: Ctx): string {
+  const isParam = c.func.params.some((p) => p.isArray && c.engine.id(p.name) === name);
+  return isParam ? `${name}_len` : `(long long)(sizeof(${name}) / sizeof(${name}[0]))`;
+}
+
+function cParams(f: Func, c: Ctx): string {
+  if (!f.params.length) return "void";
+  return f.params
+    .flatMap((p) => {
+      if (p.isArray) return [p.type === "String" ? `char ${p.name}[][STR_MAX]` : `${cType[p.type]} ${p.name}[]`, `long long ${p.name}_len`];
+      if (p.type === "String") return [`const char *${c.assignedParams.has(p.name) ? paramIn(p.name) : p.name}`];
+      return [`${cType[p.type]} ${p.name}`];
+    })
+    .join(", ");
+}
+
+const cReadValue = (t: T, read: string) =>
+  ({ Integer: `atoll(${read})`, Real: `atof(${read})`, String: `${read}`, Boolean: `(strcmp(${read}, "true") == 0)`, Unknown: `${read}` })[t];
+
+/** Helper functions, written only when the program calls them. */
+const C_HELPERS: { name: string; lines: string[] }[] = [
+  { name: "cat", lines: ["static const char *cat(const char *a, const char *b) {", "    char *r = ring();", '    snprintf(r, RING_SIZE, "%s%s", a, b);', "    return r;", "}"] },
+  { name: "str_i", lines: ["static const char *str_i(long long v) {", "    char *r = ring();", '    snprintf(r, RING_SIZE, "%lld", v);', "    return r;", "}"] },
+  {
+    name: "str_d",
+    lines: [
+      "static const char *str_d(double v) {",
+      "    char *r = ring();",
+      '    snprintf(r, RING_SIZE, "%.15g", v);',
+      '    if (!strpbrk(r, ".eEn")) strcat(r, ".0");   /* 9 -> 9.0 */',
+      "    return r;",
+      "}",
+    ],
+  },
+  { name: "str_b", lines: ["static const char *str_b(bool v) {", '    return v ? "true" : "false";', "}"] },
+  {
+    name: "char_at",
+    lines: [
+      "static const char *char_at(const char *s, long long i) {",
+      "    char *r = ring();",
+      "    r[0] = (i >= 0 && i < (long long)strlen(s)) ? s[i] : '\\0';",
+      "    r[1] = '\\0';",
+      "    return r;",
+      "}",
+    ],
+  },
+  { name: "char_of", lines: ["static const char *char_of(long long code) {", "    char *r = ring();", "    r[0] = (char)code;", "    r[1] = '\\0';", "    return r;", "}"] },
+  { name: "to_fixed", lines: ["static const char *to_fixed(double v, long long digits) {", "    char *r = ring();", '    snprintf(r, RING_SIZE, "%.*f", (int)digits, v);', "    return r;", "}"] },
+  { name: "ret_str", lines: ["static const char *ret_str(const char *s) {", "    char *r = ring();", '    snprintf(r, RING_SIZE, "%s", s);', "    return r;", "}"] },
+  {
+    name: "read_line",
+    lines: [
+      "static const char *read_line(void) {",
+      "    char *r = ring();",
+      "    fflush(stdout);",
+      "    if (!fgets(r, RING_SIZE, stdin)) r[0] = '\\0';",
+      '    r[strcspn(r, "\\r\\n")] = \'\\0\';',
+      "    return r;",
+      "}",
+    ],
+  },
+  { name: "sgn", lines: ["static int sgn(double x) {", "    return (x > 0) - (x < 0);", "}"] },
+  {
+    name: "read_file_line",
+    lines: [
+      "static const char *read_file_line(void) {",
+      "    char *r = ring();",
+      "    if (!file || !fgets(r, RING_SIZE, file)) r[0] = '\\0';",
+      '    r[strcspn(r, "\\r\\n")] = \'\\0\';',
+      "    return r;",
+      "}",
+    ],
+  },
+  {
+    name: "file_eof",
+    lines: ["static bool file_eof(void) {", "    if (!file) return true;", "    int ch = fgetc(file);", "    if (ch == EOF) return true;", "    ungetc(ch, file);", "    return false;", "}"],
+  },
+];
+const C_RING = [
+  "static char *ring(void) {",
+  "    static char bufs[RING_COUNT][RING_SIZE];",
+  "    static int next = 0;",
+  "    char *r = bufs[next];",
+  "    next = (next + 1) % RING_COUNT;",
+  "    return r;",
+  "}",
+];
+
+export const C: LangSpec = {
+  name: "C",
+  ext: "c",
+  comment: (t) => `// ${t}`,
+  ident: reserved(C_WORDS, "_"),
+  toInt: (code) => `(long long)(${code})`,
+  mod: (l, r, ints) => (ints ? `${l} % ${r}` : `fmod(${l}, ${r})`),
+  pow: (l, r, ints) => (ints ? `(long long)pow(${l}, ${r})` : `pow(${l}, ${r})`),
+  strCmp: (l, op, r) => `strcmp(${l}, ${r}) ${op} 0`,
+  concat: (l, r, lt, rt) => `cat(${cStr(l, lt)}, ${cStr(r, rt)})`,
+  toStr: (code, t) => cStr(code, t),
+  builtins: {
+    Abs: (a, _r, t) => (t[0] === "Integer" ? `llabs(${a[0]})` : `fabs(${a[0]})`),
+    Arccos: (a) => `acos(${a[0]})`,
+    Arcsin: (a) => `asin(${a[0]})`,
+    Arctan: (a) => `atan(${a[0]})`,
+    Cos: (a) => `cos(${a[0]})`,
+    Int: (a) => `(long long)(${a[0]})`,
+    Log: (a) => `log(${a[0]})`,
+    Log10: (a) => `log10(${a[0]})`,
+    Sgn: (a) => `sgn(${a[0]})`,
+    Sin: (a) => `sin(${a[0]})`,
+    Sqrt: (a) => `sqrt(${a[0]})`,
+    Tan: (a) => `tan(${a[0]})`,
+    Random: (a) => `(long long)(rand() % (${a[0]}))`,
+    Len: (a) => `(long long)strlen(${a[0]})`,
+    Char: (a) => `char_at(${a[0]}, ${a[1]})`,
+    ToChar: (a) => `char_of(${a[0]})`,
+    ToCode: (_a, r) => `((long long)(unsigned char)${r}[0])`,
+    ToInteger: (a) => `atoll(${a[0]})`,
+    ToReal: (a) => `atof(${a[0]})`,
+    ToString: (a, _r, t) => cStr(a[0], t[0]),
+    ToFixed: (a) => `to_fixed(${a[0]}, ${a[1]})`,
+    Size: (a, _r, _t, c) => (isPlainName(a[0]) ? cArrayLen(a[0], c) : `(long long)(sizeof(${a[0]}) / sizeof(${a[0]}[0]))`),
+  },
+  declare: (n, t, isArr, size) => {
+    if (isArr) {
+      const len = size || "1";
+      return t === "String" ? [`char ${n}[${len}][STR_MAX];`, `memset(${n}, 0, sizeof(${n}));`] : [`${cType[t]} ${n}[${len}];`, `memset(${n}, 0, sizeof(${n}));`];
+    }
+    return { Integer: `long long ${n} = 0;`, Real: `double ${n} = 0.0;`, String: `char ${n}[STR_MAX] = "";`, Boolean: `bool ${n} = false;` }[t];
+  },
+  assign: (target, value, _c, t) => (t === "String" ? `snprintf(${target}, STR_MAX, "%s", ${value});` : `${target} = ${value};`),
+  assignIndex: (name, idx, value, c) => {
+    const type = [...c.scope.vars.entries()].find(([k]) => c.engine.id(k) === name)?.[1].type;
+    return type === "String" ? `snprintf(${name}[${idx}], STR_MAX, "%s", ${value});` : `${name}[${idx}] = ${value};`;
+  },
+  readValue: (t) => cReadValue(t, "read_line()"),
+  output: (e, nl, t) => cPrint(null, e, nl, t),
+  call: (code) => `${code};`,
+  userCall: (f, args, c, _asStatement, argExprs: Expr[]) => {
+    const out: string[] = [];
+    f.params.forEach((p, i) => {
+      out.push(args[i] ?? "");
+      if (p.isArray) {
+        const e = argExprs[i];
+        out.push(e && e.k === "var" ? cArrayLen(c.engine.id(e.name), c) : "0");
+      }
+    });
+    return `${f.name}(${out.join(", ")})`;
+  },
+  ...C_BLOCKS,
+  ifThen: (cond) => `if (${cond}) {`,
+  doLoop: (cond) => ({ start: "do {", end: `} while (${cond});` }),
+  forLoop: (v, s, e, st, d) => cFor(v, s, e, st, d),
+  file: {
+    open: (p, mode) => `file = fopen(${p}, "${mode === "read" ? "r" : mode === "write" ? "w" : "a"}");`,
+    readValue: (t) => cReadValue(t, "read_file_line()"),
+    write: (e, t) => cPrint("file", e, true, t),
+    close: () => ["fclose(file);", "file = NULL;"],
+    eof: "file_eof()",
+  },
+  func: (f, c, body) => {
+    const pre = f.params
+      .filter((p) => !p.isArray && p.type === "String" && c.assignedParams.has(p.name))
+      .flatMap((p) => [`char ${p.name}[STR_MAX];`, `snprintf(${p.name}, STR_MAX, "%s", ${paramIn(p.name)});`]);
+    const ret = f.returnType === "None" ? null : f.returnType === "String" ? `return ret_str(${f.returnVar});` : `return ${f.returnVar};`;
+    return [`${cRet(f.returnType)} ${f.name}(${cParams(f, c)}) {`, ...bodyWithReturn(c, body, ret, pre), "}"];
+  },
+  program: (_p, x) => {
+    const all = [...x.main, ...x.funcs.flat()].join("\n");
+    const has = (name: string) => new RegExp(`\\b${name}\\(`).test(all);
+    const ringUsers = ["cat", "str_i", "str_d", "char_at", "char_of", "to_fixed", "ret_str", "read_line", "read_file_line"].some(has);
+    const usesFile = /\bfile\b/.test(all);
+    const math = /\b(sqrt|pow|fabs|fmod|sin|cos|tan|asin|acos|atan|log|log10)\(/.test(all);
+    const rand = has("rand");
+    const needStr = ringUsers || /STR_MAX/.test(all);
+    const defines = [...(needStr ? ["#define STR_MAX 256"] : []), ...(ringUsers ? ["#define RING_SIZE 1024", "#define RING_COUNT 16"] : [])];
+    const helpers = C_HELPERS.filter((h) => has(h.name)).flatMap((h) => [...h.lines, ""]);
+    const prototypes = x.funcs.map((f) => f[0].replace(/ \{$/, ";"));
+    return [
+      ...x.header,
+      "// Compile with: cc program.c -o program -lm",
+      "",
+      "#include <stdio.h>",
+      "#include <stdlib.h>",
+      "#include <string.h>",
+      "#include <stdbool.h>",
+      ...(math ? ["#include <math.h>"] : []),
+      ...(rand ? ["#include <time.h>"] : []),
+      "",
+      ...(defines.length ? [...defines, ""] : []),
+      ...(usesFile ? ["static FILE *file;", ""] : []),
+      ...(ringUsers ? [...C_RING, ""] : []),
+      ...helpers,
+      ...(prototypes.length ? [...prototypes, ""] : []),
+      "int main(void) {",
+      ...(rand ? ["    srand((unsigned)time(NULL));"] : []),
+      ...x.main.map((l) => (l ? "    " + l : l)),
+      "    return 0;",
+      "}",
+      ...x.funcs.flatMap((f) => ["", ...f]),
+    ];
+  },
+};
+
+export const CLIKE_SPECS = [C, TypeScript, Kotlin, Swift, Scala, Groovy, Rust, Go, PHP, Perl, PowerShell, AutoHotkey];

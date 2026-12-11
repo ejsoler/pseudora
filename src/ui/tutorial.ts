@@ -39,7 +39,7 @@ function withIcons(html: string): string {
 }
 
 export interface TutorialHooks {
-  /** Opens an example by name. Resolves false if the user cancelled (unsaved changes). */
+  /** Opens an example by name. Resolves false if the user canceled (unsaved changes). */
   openExample(name: string): Promise<boolean>;
 }
 

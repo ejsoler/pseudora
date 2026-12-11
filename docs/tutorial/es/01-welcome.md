@@ -8,7 +8,7 @@ title: "1. Bienvenido a Pseudora"
 
 <p><img src="../../images/tutorial/01-welcome.png" alt="Bienvenido a Pseudora" style="max-width:100%;border:1px solid #d9dde5;border-radius:6px"></p>
 
-<p>Pseudora te permite escribir programas dibujando <b>flowcharts</b> (diagramas de flujo). Cada bloque es una instrucción y las flechas muestran el orden en que se ejecutan. Cuando quieras, Pseudora te muestra el mismo programa en 35 lenguajes de programación.</p>
+<p>Pseudora te permite escribir programas dibujando <b>flowcharts</b> (diagramas de flujo). Cada bloque es una instrucción y las flechas muestran el orden en que se ejecutan. Cuando quieras, Pseudora te muestra el mismo programa en 37 lenguajes de programación.</p>
 <h4>La ventana</h4>
 <ul>
   <li><b>Barra de herramientas</b> (arriba): abrir y guardar, ejecutar el programa con <b>Run</b>, zoom, exportar y cambiar el <b>Layout</b>.</li>

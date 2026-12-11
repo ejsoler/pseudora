@@ -10,7 +10,7 @@ import type { StmtKind } from "../src/core/model";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "docs");
 
-// Block colours of the light theme (same as src/styles.css).
+// Block colors of the light theme (same as src/styles.css).
 const COLORS: Record<string, [string, string]> = {
   declare: ["#fff4c7", "#c49a17"],
   assign: ["#ffe3c8", "#d97a26"],

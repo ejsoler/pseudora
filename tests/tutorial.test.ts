@@ -11,6 +11,13 @@ describe("tutorial", () => {
       expect(l.body.es.length, l.id).toBeGreaterThan(200);
     }
   });
+  it("uses American English spelling in the English lessons", () => {
+    const british = /colour|behaviour|organis|centre|catalogue|cancelled|normalis|licence|favour|grey\b|analyse|programme/i;
+    for (const l of LESSONS) {
+      expect(l.title.en, l.id).not.toMatch(british);
+      expect(l.body.en.replace(/<[^>]+>/g, " "), l.id).not.toMatch(british);
+    }
+  });
   it("links only to examples that exist", () => {
     for (const l of LESSONS.filter((x) => x.example)) {
       expect(EXAMPLES.map((e) => e.name), l.id).toContain(l.example);

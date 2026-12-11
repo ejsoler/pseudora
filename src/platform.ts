@@ -246,7 +246,7 @@ export async function writeDataFile(path: string, content: string): Promise<void
 
 // ------------------------------------------------------------ exports (images, code)
 
-/** Asks where to save and writes text or binary data. Returns the file name, or null if cancelled. */
+/** Asks where to save and writes text or binary data. Returns the file name, or null if canceled. */
 export async function exportFile(suggestedName: string, data: string | Blob, filter: { name: string; extensions: string[] }): Promise<string | null> {
   if (isTauri) {
     const { save } = await import("@tauri-apps/plugin-dialog");

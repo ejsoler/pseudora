@@ -401,7 +401,7 @@ export class Renderer {
   }
 }
 
-/** A miniature of a block's real shape, for menus. Uses the same colour classes as the chart. */
+/** A miniature of a block's real shape, for menus. Uses the same color classes as the chart. */
 export function shapeIcon(kind: Stmt["kind"]): string {
   const W = 30;
   const H = 20;

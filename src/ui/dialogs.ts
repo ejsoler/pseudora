@@ -44,7 +44,7 @@ const HELP: Record<Stmt["kind"], string> = {
   turn: "Rotates the turtle by a number of degrees.",
   clear: "Erases everything drawn so far. The turtle stays where it is.",
   home: "Moves the turtle back to the centre, facing up.",
-  pen: "Lifts or lowers the pen, and sets its colour and width.",
+  pen: "Lifts or lowers the pen, and sets its color and width.",
   open: "Opens a text file. Only one file can be open at a time. A name without a folder is looked up next to the saved flowchart.",
   read: "Reads the next line of the open file into a variable. Use EndOfFile() to know when to stop.",
   write: "Writes a value as a new line of the open file.",
@@ -259,7 +259,7 @@ export function editBlock(s: Stmt, onSave: (apply: () => void) => void): void {
             ["up", "Up (moves without drawing)"],
           ],
         },
-        { key: "color", label: "Colour", type: "text", value: s.color, placeholder: "e.g. red, navy or #3366ff", mono: false },
+        { key: "color", label: "Color", type: "text", value: s.color, placeholder: "e.g. red, navy or #3366ff", mono: false },
         { key: "width", label: "Width", type: "text", value: s.width, placeholder: "e.g. 2" },
       ];
       break;
@@ -410,7 +410,7 @@ export function editBlock(s: Stmt, onSave: (apply: () => void) => void): void {
         }
         case "pen": {
           const color = val(root, "color") || "black";
-          if (!CSS.supports("color", color)) return `'${color}' is not a colour. Use a name like red or blue, or a code like #3366ff.`;
+          if (!CSS.supports("color", color)) return `'${color}' is not a color. Use a name like red or blue, or a code like #3366ff.`;
           const err = checkExpr(val(root, "width") || "1", "a width");
           if (err) return err;
           onSave(() => Object.assign(s, { down: val(root, "state") === "down", color, width: val(root, "width") || "1" }));

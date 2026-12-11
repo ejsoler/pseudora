@@ -10,7 +10,7 @@ title: "12. From flowchart to code"
 
 <p>Every flowchart is a real program. Press <kbd>Source Code</kbd> (<kbd>Ctrl+E</kbd>) to see it in a separate window, or choose a <kbd>Layout</kbd> with a <b>Code</b> panel to see it next to the chart.</p>
 <ul>
-  <li>Click the language button to choose among <b>35 languages</b>: Python, JavaScript, Java, C++, C#, Go, Rust, Swift, Pascal… and pseudocode.</li>
+  <li>Click the language button to choose among <b>37 languages</b>: Python, JavaScript, Java, C, C++, C#, COBOL, Go, Rust, Swift, Pascal… and pseudocode.</li>
   <li>The code updates as you edit the flowchart. Compare the blocks with the lines of code to learn how each language writes the same idea.</li>
   <li><kbd>Copy</kbd> or <kbd>Save as file</kbd> to keep working on the code in your editor.</li>
 </ul>

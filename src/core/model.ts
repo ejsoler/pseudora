@@ -88,7 +88,7 @@ export interface HomeStmt extends Base {
 export interface PenStmt extends Base {
   kind: "pen";
   down: boolean;
-  color: string; // CSS colour name or #hex
+  color: string; // CSS color name or #hex
   width: string; // expression
 }
 
@@ -297,7 +297,7 @@ export function splitNames(names: string): string[] {
     .filter((n) => n.length > 0);
 }
 
-/** Validates and normalises a loaded file. Throws with a readable message. */
+/** Validates and normalizes a loaded file. Throws with a readable message. */
 export function parseProgramFile(text: string): Program {
   let data: unknown;
   try {

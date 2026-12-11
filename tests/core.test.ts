@@ -112,6 +112,56 @@ describe("code generation", () => {
       expect(code).not.toContain("invalid expression");
     });
   }
+  it("lists C and COBOL among the languages", () => {
+    expect(LANGUAGES).toContain("C");
+    expect(LANGUAGES).toContain("COBOL");
+    expect(LANGUAGES.length).toBe(37);
+  });
+  it("writes C with 64-bit integers, and helper functions only when the program needs them", () => {
+    const p = newProgram();
+    p.functions[0].body = [s("declare", { names: "a", type: "Integer" }), s("assign", { variable: "a", expression: "6 * 7" }), s("output", { expression: "a" })];
+    const plain = generateCode(p, "C");
+    expect(plain).toContain("#include <stdio.h>");
+    expect(plain).toContain("long long a = 0;");
+    expect(plain).toContain("a = 6 * 7;");
+    expect(plain).toContain('printf("%lld\\n", a);');
+    expect(plain).not.toContain("static const char *cat(");
+    p.functions[0].body.push(s("output", { expression: '"Answer: " & a' }));
+    const joined = generateCode(p, "C");
+    expect(joined).toContain("static const char *cat(");
+    expect(joined).toContain("puts(cat(");
+  });
+  it("passes the length of arrays to C functions", () => {
+    const p = newProgram();
+    const f = newFunction("Total");
+    f.params = [{ name: "v", type: "Integer", isArray: true }];
+    f.returnType = "Integer";
+    f.returnVar = "t";
+    f.body = [s("declare", { names: "t", type: "Integer" }), s("assign", { variable: "t", expression: "Size(v)" })];
+    p.functions.push(f);
+    p.functions[0].body = [s("declare", { names: "a", type: "Integer", isArray: true, size: "3" }), s("output", { expression: "Total(a)" })];
+    const code = generateCode(p, "C");
+    expect(code).toContain("long long Total(long long v[], long long v_len);");
+    expect(code).toContain("Total(a, (long long)(sizeof(a) / sizeof(a[0])))");
+    expect(code).toContain("t = v_len;");
+  });
+  it("writes COBOL with the program first, then recursive subprograms called with copied arguments", () => {
+    const cob = generateCode(factorialProgram(), "COBOL");
+    expect(cob.startsWith(">>SOURCE FORMAT FREE")).toBe(true);
+    expect(cob).toContain("PROGRAM-ID. MAIN-PROGRAM.");
+    expect(cob).toContain("PROGRAM-ID. FN-FACTORIAL IS RECURSIVE.");
+    expect(cob).toContain('CALL "FN-FACTORIAL" USING BY CONTENT');
+    expect(cob.indexOf("MAIN-PROGRAM")).toBeLessThan(cob.indexOf("FN-FACTORIAL"));
+  });
+  it("keeps COBOL variables clear of reserved words and converts numbers to text with helpers", () => {
+    const p = newProgram();
+    p.functions[0].body = [s("declare", { names: "count, end", type: "Integer" }), s("assign", { variable: "count", expression: "4" }), s("output", { expression: '"Count: " & count' })];
+    const cob = generateCode(p, "COBOL");
+    expect(cob).toContain("01 WS-COUNT USAGE BINARY-DOUBLE VALUE 0.");
+    expect(cob).toContain("01 WS-END USAGE BINARY-DOUBLE VALUE 0.");
+    expect(cob).toContain('CALL "PS-INT-TEXT"');
+    expect(cob).toContain("PROGRAM-ID. PS-INT-TEXT.");
+  });
   it("renames identifiers that a language reserves", () => {
     const p = factorialProgram(); // uses variables named n, i, result
     p.functions[0].body.unshift(s("declare", { names: "name, data", type: "String" }));

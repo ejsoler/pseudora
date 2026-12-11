@@ -1,4 +1,4 @@
-// Expression language: tokenizer, parser and built-in function catalogue.
+// Expression language: tokenizer, parser and built-in function catalog.
 //
 // Operators (lowest to highest precedence):
 //   or ||   and &&   not !   = == != <> < <= > >=   &   + -   * / % mod   unary -   ^

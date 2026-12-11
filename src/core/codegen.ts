@@ -3,6 +3,7 @@ import type { DataType, FileMode, Func, Program, Stmt } from "./model";
 import { FILE_KINDS, programUses, splitNames, TURTLE_KINDS, walk } from "./model";
 import { type Expr, findBuiltin, parseExpr } from "./expr";
 import { TEMPLATE_SPECS } from "./langs";
+import { generateCobol } from "./langs/cobol";
 import { TemplateEmitter } from "./templates";
 
 export const LANGUAGES = [
@@ -10,8 +11,10 @@ export const LANGUAGES = [
   "AppleScript",
   "AutoHotkey",
   "Bash",
+  "C",
   "C#",
   "C++",
+  "COBOL",
   "Fortran 2003",
   "Go",
   "Groovy",
@@ -1290,6 +1293,7 @@ class PseudoEmitter extends Emitter {
 }
 
 export function generateCode(program: Program, lang: Language): string {
+  if (lang === "COBOL") return generateCobol(program);
   const spec = TEMPLATE_SPECS[lang];
   if (spec) return new TemplateEmitter(spec).generate(program);
   const emitters: Partial<Record<Language, () => Emitter>> = {

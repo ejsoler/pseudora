@@ -12,7 +12,7 @@ title: "10. Drawing with Turtle Graphics"
 <ul>
   <li><img src="../../images/blocks/forward.svg" alt="Forward" width="24" height="17" style="vertical-align:-3px"> <b>Forward</b>: moves ahead a distance, for example <code>100</code>.</li>
   <li><img src="../../images/blocks/turn.svg" alt="Turn" width="24" height="17" style="vertical-align:-3px"> <b>Turn</b>: rotates right or left a number of degrees (<code>90</code> is a corner).</li>
-  <li><img src="../../images/blocks/pen.svg" alt="Pen" width="24" height="17" style="vertical-align:-3px"> <b>Pen</b>: <b>Up</b> moves without drawing, <b>Down</b> draws. Also sets the colour and width.</li>
+  <li><img src="../../images/blocks/pen.svg" alt="Pen" width="24" height="17" style="vertical-align:-3px"> <b>Pen</b>: <b>Up</b> moves without drawing, <b>Down</b> draws. Also sets the color and width.</li>
   <li><img src="../../images/blocks/home.svg" alt="Home" width="24" height="17" style="vertical-align:-3px"> <b>Home</b>: back to the center, facing up.</li>
   <li><img src="../../images/blocks/clear.svg" alt="Clear" width="24" height="17" style="vertical-align:-3px"> <b>Clear</b>: erases the drawing.</li>
 </ul>

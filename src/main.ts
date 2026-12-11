@@ -80,7 +80,7 @@ const MENU: { title: string; column: 0 | 1; items: { kind: StmtKind; name: strin
     items: [
       { kind: "forward", name: "Forward", hint: "Move and draw" },
       { kind: "turn", name: "Turn", hint: "Rotate" },
-      { kind: "pen", name: "Pen", hint: "Up/down, colour" },
+      { kind: "pen", name: "Pen", hint: "Up/down, color" },
       { kind: "home", name: "Home", hint: "Back to centre" },
       { kind: "clear", name: "Clear", hint: "Erase drawing" },
     ],

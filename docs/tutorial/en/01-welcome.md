@@ -8,7 +8,7 @@ title: "1. Welcome to Pseudora"
 
 <p><img src="../../images/tutorial/01-welcome.png" alt="Welcome to Pseudora" style="max-width:100%;border:1px solid #d9dde5;border-radius:6px"></p>
 
-<p>Pseudora lets you write programs by drawing <b>flowcharts</b>. Each block is one instruction, and the arrows show the order in which they run. When you are ready, Pseudora shows the same program in 35 programming languages.</p>
+<p>Pseudora lets you write programs by drawing <b>flowcharts</b>. Each block is one instruction, and the arrows show the order in which they run. When you are ready, Pseudora shows the same program in 37 programming languages.</p>
 <h4>The window</h4>
 <ul>
   <li><b>Toolbar</b> (top): open and save, run your program, zoom, export, and change the layout.</li>

@@ -4,7 +4,7 @@ import { generateCode, LANGUAGES, type Language } from "../core/codegen";
 import type { Program } from "../core/model";
 import { TEMPLATE_SPECS } from "../core/langs";
 
-const BASE_EXT: Record<string, string> = { Python: "py", JavaScript: "js", Java: "java", "C++": "cpp", "C#": "cs", Pseudocode: "txt" };
+const BASE_EXT: Record<string, string> = { Python: "py", JavaScript: "js", Java: "java", "C++": "cpp", "C#": "cs", COBOL: "cob", Pseudocode: "txt" };
 export function languageExt(lang: Language): string {
   return TEMPLATE_SPECS[lang]?.ext ?? BASE_EXT[lang] ?? "txt";
 }
@@ -33,6 +33,15 @@ const KEYWORDS: Partial<Record<Language, string[]>> = {
   JavaScript: ["function", "return", "if", "else", "while", "for", "do", "let", "const", "new", "true", "false", "debugger"],
   Java: ["public", "private", "static", "class", "void", "return", "if", "else", "while", "for", "do", "new", "true", "false", "import", "throws"],
   "C++": ["return", "if", "else", "while", "for", "do", "true", "false", "using", "namespace", "include"],
+  C: ["return", "if", "else", "while", "for", "do", "true", "false", "static", "void", "const", "break", "continue", "sizeof", "include", "define"],
+  COBOL: [
+    "IDENTIFICATION", "DIVISION", "PROGRAM-ID", "ENVIRONMENT", "DATA", "PROCEDURE", "SECTION", "WORKING-STORAGE", "LOCAL-STORAGE", "LINKAGE",
+    "FILE-CONTROL", "INPUT-OUTPUT", "FILE", "FD", "SELECT", "ASSIGN", "TO", "ORGANIZATION", "IS", "LINE", "SEQUENTIAL", "STATUS", "RECURSIVE",
+    "PIC", "USAGE", "VALUE", "OCCURS", "TIMES", "MOVE", "COMPUTE", "DISPLAY", "ACCEPT", "IF", "ELSE", "END-IF", "EVALUATE", "WHEN", "OTHER",
+    "END-EVALUATE", "PERFORM", "UNTIL", "VARYING", "FROM", "BY", "TEST", "AFTER", "EXIT", "END-PERFORM", "CALL", "USING", "CONTENT", "REFERENCE",
+    "STOP", "RUN", "GOBACK", "OPEN", "CLOSE", "READ", "WRITE", "INTO", "AT", "END", "END-READ", "END-COMPUTE", "ON", "SIZE", "ERROR", "NOT", "AND",
+    "OR", "ADD", "SUBTRACT", "FUNCTION", "ROUNDED", "WITH", "NO", "ADVANCING", "PROGRAM", "CONTINUE", "OUTPUT", "INPUT", "EXTEND", "TRUE",
+  ],
   "C#": ["public", "private", "static", "class", "void", "return", "if", "else", "while", "for", "do", "new", "true", "false", "using"],
   Pseudocode: ["Module", "Function", "End", "Declare", "Set", "Input", "Output", "If", "Then", "Else", "While", "For", "To", "Down", "Step", "Do", "Loop", "Call", "Return", "Array", "and", "or", "not", "mod", "Open", "Read", "Write", "Close", "Reading", "Writing", "Appending"],
 };
@@ -48,9 +57,9 @@ const GENERIC_KEYWORDS = new Set(
     "andalso orelse print_line writeln write readln read open close create append option explicit shared subroutine"
   ).split(" "),
 );
-const CASE_INSENSITIVE = /^(Ada 95|Pascal|Fortran 2003|QBasic|VBA|Excel \(VBA\)|Visual Basic \.NET|Transact-SQL|NetRexx|AppleScript|Gaddis Pseudocode|IBO Pseudocode|MATLAB|Nim|Lua)$/;
+const CASE_INSENSITIVE = /^(Ada 95|COBOL|Pascal|Fortran 2003|QBasic|VBA|Excel \(VBA\)|Visual Basic \.NET|Transact-SQL|NetRexx|AppleScript|Gaddis Pseudocode|IBO Pseudocode|MATLAB|Nim|Lua)$/;
 
-const TYPES = new Set(["int", "double", "bool", "boolean", "string", "String", "vector", "Scanner", "Integer", "Real", "Boolean", "Math", "Console", "Random", "System"]);
+const TYPES = new Set(["int", "double", "bool", "boolean", "string", "String", "vector", "Scanner", "Integer", "Real", "Boolean", "Math", "Console", "Random", "System", "char", "long", "FILE", "BINARY-DOUBLE", "FLOAT-LONG"]);
 
 function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -70,6 +79,7 @@ const COMMENT: Record<string, string> = {
   "Transact-SQL": "--",
   NetRexx: "--",
   MATLAB: "%",
+  COBOL: "*>",
   "Fortran 2003": "!",
   AutoHotkey: ";",
   QBasic: "'",
@@ -87,8 +97,8 @@ export function highlightLine(text: string, lang: Language): string {
   let i = 0;
   while (i < text.length) {
     const rest = text.slice(i);
-    if (rest.startsWith(commentStart) || (lang === "C++" && rest.startsWith("#include")) || (lang === "Smalltalk" && rest.startsWith('"'))) {
-      const cls = rest.startsWith("#include") ? "tok-kw" : "tok-com";
+    if (rest.startsWith(commentStart) || ((lang === "C++" || lang === "C") && /^#(include|define)/.test(rest)) || (lang === "Smalltalk" && rest.startsWith('"'))) {
+      const cls = rest.startsWith("#") ? "tok-kw" : "tok-com";
       out += `<span class="${cls}">${esc(rest)}</span>`;
       break;
     }
@@ -104,7 +114,7 @@ export function highlightLine(text: string, lang: Language): string {
       i += num[0].length;
       continue;
     }
-    const word = /^[A-Za-z_]\w*/.exec(rest);
+    const word = (lang === "COBOL" ? /^[A-Za-z_][\w-]*/ : /^[A-Za-z_]\w*/).exec(rest);
     if (word) {
       const w = word[0];
       const after = text.slice(i + w.length);
@@ -146,8 +156,10 @@ const BADGES: Record<string, [string, number]> = {
   AppleScript: ["AS", 220],
   AutoHotkey: ["AHK", 145],
   Bash: ["$_", 95],
+  C: ["C", 225],
   "C#": ["C#", 275],
   "C++": ["C++", 210],
+  COBOL: ["Cbl", 75],
   "Fortran 2003": ["F", 25],
   Go: ["Go", 190],
   Groovy: ["Gy", 200],

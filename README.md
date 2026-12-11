@@ -6,12 +6,12 @@
 </p>
 
 **Learn to program with flowcharts.** Build a program from blocks, run it step by step while you watch
-the variables change, and see the same program in **35 programming languages**. Runs natively on
+the variables change, and see the same program in **37 programming languages**. Runs natively on
 **Windows, macOS and Linux** (built with [Tauri](https://tauri.app)). Free and open source under the
 [MIT License](LICENSE).
 
 **Aprende a programar con flowcharts.** Arma programas con bloques, ejecútalos paso a paso y míralos en
-35 lenguajes de programación. Incluye un tutorial en inglés y español.
+37 lenguajes de programación. Incluye un tutorial en inglés y español.
 
 > Pseudora was first published as **Codigram** (version 0.1.0). It was renamed because that name was already in use.
 
@@ -29,7 +29,7 @@ the variables change, and see the same program in **35 programming languages**. 
 | ![Source Code window comparing Python and Java](docs/images/compare.png) | ![Drawing a star and a spiral](docs/images/turtle.png) |
 | **Dark theme with the Code panel** | **Bilingual tutorial (English / Español)** |
 | ![Dark theme with the Code panel and the console](docs/images/dark-code.png) | ![The tutorial in Spanish](docs/images/tutorial.png) |
-| **20 kinds of blocks** | **35 languages** |
+| **20 kinds of blocks** | **37 languages** |
 | ![The insert menu with every block](docs/images/insert-menu.png) | ![The language picker](docs/images/languages.png) |
 
 ## Download
@@ -59,8 +59,8 @@ The installers are not signed yet, so the first time you open Pseudora your syst
 - **Console** for output and keyboard input (invalid input is rejected and asked again), a **Variables** panel with the
   call stack, and a **Graphics** panel for turtle drawings. Choose how many **decimals** Real values show.
 - **Clear error messages**: the block that failed is marked in red.
-- **Source code in 35 languages**, live, in a separate window (with **Compare** to see two side by side) or in a panel
-  next to the chart: Ada 95, AppleScript, AutoHotkey, Bash, C#, C++, Fortran 2003, Go, Groovy, Java, JavaScript, Kotlin,
+- **Source code in 37 languages**, live, in a separate window (with **Compare** to see two side by side) or in a panel
+  next to the chart: Ada 95, AppleScript, AutoHotkey, Bash, C, C#, C++, COBOL, Fortran 2003, Go, Groovy, Java, JavaScript, Kotlin,
   Lua, MATLAB, NetRexx, Nim, Pascal, Perl, PHP, PowerShell, Python, QBasic, Ruby, Rust, Scala, Smalltalk, Swift,
   Transact-SQL, TypeScript, VBA, Excel (VBA), Visual Basic .NET and three pseudocode styles (Gaddis, IB and Pseudora's own).
 - **Flowgorithm files**: open and save `.fprg` programs (see below).
@@ -89,7 +89,7 @@ format of the file you opened, and the menu next to Save offers **Save as Flowgo
 - Flowgorithm ignores upper/lower case in names; on import every name is written the way it was declared.
 - Storing a number with decimals in an Integer drops the decimals, as in Flowgorithm.
 - Flowgorithm blocks Pseudora does not support are kept as notes and saved back unchanged.
-- Pseudora-only blocks (Pen colour/width, the file blocks, Input prompts) are exported with Flowgorithm's own blocks
+- Pseudora-only blocks (Pen color/width, the file blocks, Input prompts) are exported with Flowgorithm's own blocks
   where possible (a prompt becomes an Output before the Input) or as comments, with a notice.
 - The file's `created`/`edited` history is written back exactly as it was; it is never generated for new files.
 

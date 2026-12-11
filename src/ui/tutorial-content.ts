@@ -18,7 +18,7 @@ export const LESSONS: Lesson[] = [
     title: { en: "Welcome to Pseudora", es: "Bienvenido a Pseudora" },
     body: {
       en: `
-<p>Pseudora lets you write programs by drawing <b>flowcharts</b>. Each block is one instruction, and the arrows show the order in which they run. When you are ready, Pseudora shows the same program in 35 programming languages.</p>
+<p>Pseudora lets you write programs by drawing <b>flowcharts</b>. Each block is one instruction, and the arrows show the order in which they run. When you are ready, Pseudora shows the same program in 37 programming languages.</p>
 <h4>The window</h4>
 <ul>
   <li><b>Toolbar</b> (top): open and save, run your program, zoom, export, and change the layout.</li>
@@ -27,7 +27,7 @@ export const LESSONS: Lesson[] = [
 </ul>
 <p>Use <kbd>Next</kbd> to follow the lessons in order, or pick any lesson from the list. Most lessons have an <b>example</b> you can open and run.</p>`,
       es: `
-<p>Pseudora te permite escribir programas dibujando <b>flowcharts</b> (diagramas de flujo). Cada bloque es una instrucción y las flechas muestran el orden en que se ejecutan. Cuando quieras, Pseudora te muestra el mismo programa en 35 lenguajes de programación.</p>
+<p>Pseudora te permite escribir programas dibujando <b>flowcharts</b> (diagramas de flujo). Cada bloque es una instrucción y las flechas muestran el orden en que se ejecutan. Cuando quieras, Pseudora te muestra el mismo programa en 37 lenguajes de programación.</p>
 <h4>La ventana</h4>
 <ul>
   <li><b>Barra de herramientas</b> (arriba): abrir y guardar, ejecutar el programa con <b>Run</b>, zoom, exportar y cambiar el <b>Layout</b>.</li>
@@ -275,7 +275,7 @@ export const LESSONS: Lesson[] = [
 <ul>
   <li>{{forward}} <b>Forward</b>: moves ahead a distance, for example <code>100</code>.</li>
   <li>{{turn}} <b>Turn</b>: rotates right or left a number of degrees (<code>90</code> is a corner).</li>
-  <li>{{pen}} <b>Pen</b>: <b>Up</b> moves without drawing, <b>Down</b> draws. Also sets the colour and width.</li>
+  <li>{{pen}} <b>Pen</b>: <b>Up</b> moves without drawing, <b>Down</b> draws. Also sets the color and width.</li>
   <li>{{home}} <b>Home</b>: back to the center, facing up.</li>
   <li>{{clear}} <b>Clear</b>: erases the drawing.</li>
 </ul>
@@ -324,7 +324,7 @@ export const LESSONS: Lesson[] = [
       en: `
 <p>Every flowchart is a real program. Press <kbd>Source Code</kbd> (<kbd>Ctrl+E</kbd>) to see it in a separate window, or choose a <kbd>Layout</kbd> with a <b>Code</b> panel to see it next to the chart.</p>
 <ul>
-  <li>Click the language button to choose among <b>35 languages</b>: Python, JavaScript, Java, C++, C#, Go, Rust, Swift, Pascal… and pseudocode.</li>
+  <li>Click the language button to choose among <b>37 languages</b>: Python, JavaScript, Java, C, C++, C#, COBOL, Go, Rust, Swift, Pascal… and pseudocode.</li>
   <li>The code updates as you edit the flowchart. Compare the blocks with the lines of code to learn how each language writes the same idea.</li>
   <li><kbd>Copy</kbd> or <kbd>Save as file</kbd> to keep working on the code in your editor.</li>
 </ul>
@@ -332,7 +332,7 @@ export const LESSONS: Lesson[] = [
       es: `
 <p>Cada flowchart es un programa de verdad. Presiona <kbd>Source Code</kbd> (<kbd>Ctrl+E</kbd>) para verlo en una ventana aparte, o elige un <kbd>Layout</kbd> con panel <b>Code</b> para verlo junto al diagrama.</p>
 <ul>
-  <li>Haz clic en el botón del lenguaje para elegir entre <b>35 lenguajes</b>: Python, JavaScript, Java, C++, C#, Go, Rust, Swift, Pascal… y pseudocódigo.</li>
+  <li>Haz clic en el botón del lenguaje para elegir entre <b>37 lenguajes</b>: Python, JavaScript, Java, C, C++, C#, COBOL, Go, Rust, Swift, Pascal… y pseudocódigo.</li>
   <li>El código se actualiza mientras editas el flowchart. Compara los bloques con las líneas de código para aprender cómo cada lenguaje escribe la misma idea.</li>
   <li>Usa <kbd>Copy</kbd> o <kbd>Save as file</kbd> para seguir trabajando el código en tu editor.</li>
 </ul>
@@ -348,7 +348,7 @@ export const LESSONS: Lesson[] = [
   <li><kbd>Save</kbd> (<kbd>Ctrl+S</kbd>) stores your flowchart as a <code>.pseudora</code> file; <kbd>Open</kbd> (<kbd>Ctrl+O</kbd>) loads it again.</li>
   <li><kbd>Open</kbd> also reads <b>Flowgorithm</b> programs (<code>.fprg</code>), and the menu next to <kbd>Save</kbd> can save in that format, so you can share programs with Flowgorithm users.</li>
   <li><kbd>Copy Image</kbd> puts the flowchart in the clipboard, ready to paste into a document. <kbd>Export Image</kbd> saves a PNG and <kbd>Export SVG</kbd> a vector file that stays sharp at any size.</li>
-  <li><kbd>Colors</kbd> changes the colour of each kind of block (try <b>Monochrome</b> for printing).</li>
+  <li><kbd>Colors</kbd> changes the color of each kind of block (try <b>Monochrome</b> for printing).</li>
   <li>The theme button switches between <b>System</b>, <b>Light</b> and <b>Dark</b>.</li>
   <li><kbd>Layout</kbd> chooses which panels appear next to the chart.</li>
 </ul>

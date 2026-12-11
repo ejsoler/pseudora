@@ -1,4 +1,4 @@
-// Custom block colours. Stored separately for the light and the dark theme, applied as
+// Custom block colors. Stored separately for the light and the dark theme, applied as
 // CSS variable overrides on top of the built-in palette.
 import type { StmtKind } from "../core/model";
 import { openDialog } from "./dialogs";
@@ -13,7 +13,7 @@ interface Stored {
 
 const KEY = "pseudora.scheme";
 
-/** Block families that share a colour, with a representative shape for the preview. */
+/** Block families that share a color, with a representative shape for the preview. */
 export const GROUPS: { token: string; label: string; icon: StmtKind | "start" }[] = [
   { token: "start", label: "Start / End", icon: "start" },
   { token: "declare", label: "Declare", icon: "declare" },
@@ -104,7 +104,7 @@ function applyOverrides(scheme: Scheme): void {
   for (const [k, v] of Object.entries(scheme)) root.setProperty(k, v);
 }
 
-/** Applies the saved colours for the theme currently shown. Call after any theme change. */
+/** Applies the saved colors for the theme currently shown. Call after any theme change. */
 export function applyScheme(): void {
   applyOverrides(load()[effectiveMode()]);
 }
@@ -146,7 +146,7 @@ export function openSchemeEditor(onChanged: () => void): void {
 
   openDialog({
     title: "Color scheme",
-    help: `Choose the colours of each kind of block. Changes apply to the ${mode} theme; switch the theme to edit the other one.`,
+    help: `Choose the colors of each kind of block. Changes apply to the ${mode} theme; switch the theme to edit the other one.`,
     wide: true,
     bodyHtml: `
       <label class="field"><span>Start from a preset</span>
@@ -175,7 +175,7 @@ export function openSchemeEditor(onChanged: () => void): void {
     },
     onCancel: () => applyOverrides(original),
     onOk: () => {
-      // Keep only real changes, so future default colours still come through.
+      // Keep only real changes, so future default colors still come through.
       applyOverrides({});
       const defaults = getComputedStyle(document.documentElement);
       const clean: Scheme = {};
