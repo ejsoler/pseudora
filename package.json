@@ -1,7 +1,7 @@
 {
   "name": "pseudora",
   "private": true,
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Pseudora: learn to program with flowcharts. Run them step by step and see them in 37 programming languages.",
   "license": "MIT",
   "author": "Emmanuel J. Soler Méndez",

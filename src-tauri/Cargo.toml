@@ -1,6 +1,6 @@
 [package]
 name = "pseudora"
-version = "0.1.2"
+version = "0.1.3"
 description = "Pseudora - flowchart programming for learners"
 edition = "2021"
 
