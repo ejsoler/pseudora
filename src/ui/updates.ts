@@ -1,8 +1,9 @@
-// "Check for Updates": compares this version with the latest GitHub release and
-// sends the user to the download page. Nothing is downloaded or installed here.
+// "Check for Updates". In the desktop app a new version is downloaded, checked against the
+// release signature, installed and the app restarts, all from the dialog. In a browser (or if the
+// automatic install is not possible) the dialog sends the user to the release page instead.
 import { compareVersions, fetchLatestRelease, RELEASES_PAGE, type ReleaseInfo } from "../core/updates";
-import { appVersion, openExternal } from "../platform";
-import { esc, openDialog } from "./dialogs";
+import { appVersion, isTauri, openExternal } from "../platform";
+import { esc, KEEP_OPEN, openDialog } from "./dialogs";
 
 const AUTO_KEY = "pseudora.updates.auto";
 const LAST_KEY = "pseudora.updates.lastCheck";
@@ -26,7 +27,49 @@ function set(key: string, value: string): void {
 
 export const autoCheckEnabled = () => get(AUTO_KEY) !== "0";
 
-/** Markdown release notes → short plain text for the dialog. */
+/** A newer version. `install` is present when the app can install it by itself. */
+export interface FoundUpdate {
+  version: string;
+  notes: string;
+  url: string;
+  install?: (onProgress: (done: number, total: number | null) => void) => Promise<void>;
+}
+
+/** Asks for the newest version. Returns null when this one is up to date. */
+async function findUpdate(): Promise<FoundUpdate | null> {
+  if (isTauri) {
+    try {
+      const { check } = await import("@tauri-apps/plugin-updater");
+      const update = await check();
+      if (!update) return null;
+      return {
+        version: update.version,
+        notes: update.body ?? "",
+        url: RELEASES_PAGE,
+        install: async (onProgress) => {
+          let done = 0;
+          let total: number | null = null;
+          await update.downloadAndInstall((event) => {
+            if (event.event === "Started") total = event.data.contentLength ?? null;
+            else if (event.event === "Progress") {
+              done += event.data.chunkLength;
+              onProgress(done, total);
+            } else if (event.event === "Finished") onProgress(total ?? done, total);
+          });
+          const { relaunch } = await import("@tauri-apps/plugin-process");
+          await relaunch();
+        },
+      };
+    } catch {
+      // The updater could not answer (no signed release yet, offline): ask GitHub so the user still hears about it.
+    }
+  }
+  const release: ReleaseInfo = await fetchLatestRelease();
+  if (compareVersions(release.version, appVersion()) <= 0) return null;
+  return { version: release.version, notes: release.notes, url: release.url };
+}
+
+/** Markdown release notes to short plain text for the dialog. */
 function plainNotes(md: string): string {
   const text = md
     .replace(/\r/g, "")
@@ -41,26 +84,83 @@ function plainNotes(md: string): string {
 
 const autoCheckbox = () =>
   `<label class="field check"><input id="f-auto" type="checkbox"${autoCheckEnabled() ? " checked" : ""}><span>Check for updates when Pseudora starts</span></label>`;
-const saveAuto = (root: HTMLElement) => set(AUTO_KEY, (root.querySelector("#f-auto") as HTMLInputElement).checked ? "1" : "0");
+const saveAuto = (root: HTMLElement) => {
+  const box = root.querySelector("#f-auto") as HTMLInputElement | null;
+  if (box) set(AUTO_KEY, box.checked ? "1" : "0");
+};
 
-function showAvailable(release: ReleaseInfo, onClose: () => void): void {
-  const notes = plainNotes(release.notes);
+const megabytes = (n: number) => (n / 1048576).toFixed(1);
+
+/** Shows the progress of the download and installation inside the open dialog. */
+async function runInstall(root: HTMLElement, found: FoundUpdate, setInstalling: (on: boolean) => void): Promise<void> {
+  const body = root.querySelector(".modal-body") as HTMLElement;
+  const status = root.querySelector(".update-status") as HTMLElement;
+  const bar = root.querySelector(".update-bar") as HTMLProgressElement;
+  const actions = root.querySelector(".modal-actions") as HTMLElement;
+  body.classList.add("installing");
+  actions.hidden = true;
+  status.textContent = "Downloading the update…";
+  try {
+    await found.install!((done, total) => {
+      if (total) {
+        bar.max = total;
+        bar.value = done;
+        status.textContent = done >= total ? "Installing…" : `Downloading the update… ${Math.round((done / total) * 100)}% (${megabytes(done)} of ${megabytes(total)} MB)`;
+      } else status.textContent = `Downloading the update… ${megabytes(done)} MB`;
+    });
+    status.textContent = "Restarting Pseudora…";
+  } catch (e) {
+    setInstalling(false);
+    body.classList.remove("installing");
+    bar.hidden = true;
+    status.textContent = `Pseudora could not install the update by itself (${(e as Error).message}). You can download it from the release page instead.`;
+    status.classList.add("failed");
+    actions.hidden = false;
+    const ok = actions.querySelector(".btn.primary") as HTMLButtonElement;
+    ok.textContent = "Open releases page";
+    ok.onclick = (ev) => {
+      ev.preventDefault();
+      void openExternal(found.url);
+      (root.closest(".modal-backdrop") as HTMLElement).remove();
+    };
+  }
+}
+
+function showAvailable(found: FoundUpdate, onClosed: () => void): void {
+  const notes = plainNotes(found.notes);
+  const auto = !!found.install;
+  let installing = false;
   openDialog({
     title: "Update available",
     bodyHtml: `
-      <p>A new version of Pseudora is available: <strong>${esc(release.version)}</strong>. You have version ${esc(appVersion())}.</p>
+      <p>A new version of Pseudora is available: <strong>${esc(found.version)}</strong>. You have version ${esc(appVersion())}.</p>
       ${notes ? `<div class="update-notes">${esc(notes)}</div>` : ""}
-      <p class="help">Download opens the release page in your browser. Install the new version over this one; your flowcharts are not affected.</p>
+      <div class="update-progress" aria-live="polite">
+        <progress class="update-bar" value="0" max="1"></progress>
+        <p class="update-status"></p>
+      </div>
+      <p class="help update-help">${
+        auto
+          ? "Install downloads the update, installs it and restarts Pseudora. Your flowcharts are not affected, so save any open work first."
+          : "Download opens the release page in your browser. Install the new version over this one; your flowcharts are not affected."
+      }</p>
       ${autoCheckbox()}`,
-    okLabel: "Download",
+    okLabel: auto ? "Install and restart" : "Download",
     cancelLabel: "Later",
     wide: true,
-    onCancel: onClose,
+    canCancel: () => !installing,
+    onCancel: onClosed,
     onOk: (root) => {
       saveAuto(root);
-      void openExternal(release.url);
-      onClose();
-      return null;
+      if (!found.install) {
+        void openExternal(found.url);
+        onClosed();
+        return null;
+      }
+      installing = true;
+      onClosed();
+      void runInstall(root, found, (on) => (installing = on));
+      return KEEP_OPEN;
     },
     onMount: (root) => root.querySelector("#f-auto")!.addEventListener("change", () => saveAuto(root)),
   });
@@ -73,9 +173,9 @@ export interface UpdateHooks {
 
 /** The toolbar's "Check for Updates": always shows an answer. */
 export async function checkForUpdatesNow(hooks: UpdateHooks): Promise<void> {
-  let release: ReleaseInfo;
+  let found: FoundUpdate | null;
   try {
-    release = await fetchLatestRelease();
+    found = await findUpdate();
   } catch (e) {
     openDialog({
       title: "Check for updates",
@@ -91,9 +191,10 @@ export async function checkForUpdatesNow(hooks: UpdateHooks): Promise<void> {
     return;
   }
   set(LAST_KEY, String(Date.now()));
-  if (compareVersions(release.version, appVersion()) > 0) {
-    hooks.onResult(release.version);
-    showAvailable(release, () => set(NOTIFIED_KEY, release.version));
+  if (found) {
+    hooks.onResult(found.version);
+    const version = found.version;
+    showAvailable(found, () => set(NOTIFIED_KEY, version));
   } else {
     hooks.onResult(null);
     openDialog({
@@ -116,20 +217,21 @@ export async function checkForUpdatesOnStart(hooks: UpdateHooks, canShowDialog: 
   if (!autoCheckEnabled()) return;
   const notified = get(NOTIFIED_KEY);
   const last = Number(get(LAST_KEY)) || 0;
-  // A version already found stays visible on the toolbar without asking GitHub again.
+  // A version already found stays visible on the toolbar without asking again.
   if (notified && compareVersions(notified, appVersion()) > 0) hooks.onResult(notified);
   if (Date.now() - last < DAY) return;
-  let release: ReleaseInfo;
+  let found: FoundUpdate | null;
   try {
-    release = await fetchLatestRelease();
+    found = await findUpdate();
   } catch {
     return;
   }
   set(LAST_KEY, String(Date.now()));
-  if (compareVersions(release.version, appVersion()) <= 0) {
+  if (!found) {
     hooks.onResult(null);
     return;
   }
-  hooks.onResult(release.version);
-  if (notified !== release.version && canShowDialog()) showAvailable(release, () => set(NOTIFIED_KEY, release.version));
+  hooks.onResult(found.version);
+  const version = found.version;
+  if (notified !== version && canShowDialog()) showAvailable(found, () => set(NOTIFIED_KEY, version));
 }

@@ -48,6 +48,18 @@
       }
     ],
     "longDescription": "Learn to program with flowcharts: build programs from blocks, run them step by step and see them in 37 programming languages.",
-    "copyright": "Copyright (c) 2026 Emmanuel J. Soler Méndez. MIT License."
+    "copyright": "Copyright (c) 2026 Emmanuel J. Soler Méndez. MIT License.",
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEQ4N0M2NEMwNEI3NUMxRTQKUldUa3dYVkx3R1I4MkYwY25LQnZrTnkrVVh6M3VOWkZuSWphNlhubkdxMmgrSG5lcWFSOEQzWWQK",
+      "endpoints": [
+        "https://github.com/ejsoler/pseudora/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
   }
 }

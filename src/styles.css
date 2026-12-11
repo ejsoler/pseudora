@@ -444,3 +444,14 @@ body.no-side .side, body.no-side .splitter { display: none; }
   padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px;
   background: var(--panel, transparent); font-size: 13px; line-height: 1.45;
 }
+
+/* In-app update: progress while downloading and installing */
+.update-progress { display: none; margin: 0 0 14px; }
+.modal-body.installing .update-progress,
+.update-progress:has(.update-status.failed) { display: block; }
+.modal-body.installing .update-notes,
+.modal-body.installing .update-help,
+.modal-body.installing .field.check { display: none; }
+.update-bar { width: 100%; height: 10px; accent-color: var(--accent); }
+.update-status { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+.update-status.failed { color: var(--danger, #c0392b); }

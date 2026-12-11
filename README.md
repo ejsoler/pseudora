@@ -64,6 +64,9 @@ The installers are not signed yet, so the first time you open Pseudora your syst
   Lua, MATLAB, NetRexx, Nim, Pascal, Perl, PHP, PowerShell, Python, QBasic, Ruby, Rust, Scala, Smalltalk, Swift,
   Transact-SQL, TypeScript, VBA, Excel (VBA), Visual Basic .NET and three pseudocode styles (Gaddis, IB and Pseudora's own).
 - **Flowgorithm files**: open and save `.fprg` programs (see below).
+- **Updates**: Pseudora checks for a new version when it starts (and from the **Check for updates** button). In the
+  desktop app it shows what is new, then downloads the update, checks its signature, installs it and restarts.
+  (The Linux `.deb` and `.rpm` packages cannot update themselves; the `.AppImage` can.)
 - **Export** the chart as PNG or SVG, or copy it as an image. **Color scheme editor** with presets, light/dark theme,
   8 window **layouts**, undo/redo, cut/copy/paste, drag to move (hold Alt to copy), zoom.
 - **Tutorial** in English and Spanish (`F1`), with examples you can open and run.
@@ -147,6 +150,23 @@ A Tauri app is built on the system it targets. The GitHub Actions workflow in
 for Apple Silicon and Intel) and Linux (`.deb`, `.rpm`, `.AppImage`). Push a tag such as
 `v0.2.0` to get a draft release with every installer attached, or run it by hand from the
 Actions tab to get the installers as downloadable artifacts of the run.
+
+### Releasing a new version (and the signing key)
+
+Updates are signed, so the app only installs releases made with your private key. The matching public
+key is in `src-tauri/tauri.conf.json` (`plugins.updater.pubkey`), and the app reads
+`https://github.com/ejsoler/pseudora/releases/latest/download/latest.json` to find the newest version.
+
+1. Make the key once: `npx tauri signer generate -w ~/.tauri/pseudora.key` (keep its password).
+   Put the public key in `tauri.conf.json`.
+2. Add two repository secrets (Settings, Secrets and variables, Actions): `TAURI_SIGNING_PRIVATE_KEY`
+   (the content of the key file) and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`.
+3. Raise the version in `package.json` and `src-tauri/Cargo.toml`, push a tag like `v0.2.0`, wait for the
+   workflow, then publish the draft release. The workflow adds the signatures and `latest.json` by itself.
+
+**Back up the private key and its password** (for example in a password manager). If they are lost, installed
+apps can no longer verify new versions and users would have to download the next one by hand. Never commit
+the key. Apps from before updates existed (0.1.3 and older) must be updated by hand once.
 
 ## Project layout
 
