@@ -24,6 +24,7 @@ Aprende a programar con flowcharts. Son las mismas lecciones que encuentras en l
 12. [Del flowchart al código](12-code.md)
 13. [Guardar, exportar y personalizar](13-save.md)
 14. [Referencia: operadores y functions](14-reference.md)
+15. [Instalar y abrir Pseudora](15-install.md)
 
 ---
 

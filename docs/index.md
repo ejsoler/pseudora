@@ -20,13 +20,15 @@ para Windows, macOS y Linux.
 
 ## Tutorial
 
-- 🇬🇧 [**Tutorial in English**](tutorial/en/index.md) — 14 short lessons, from your first program to functions, arrays, turtle graphics and files.
-- 🇪🇸 [**Tutorial en español**](tutorial/es/index.md) — las mismas 14 lecciones. Los términos de programación (If, While, loop, Declare…) se mantienen en inglés.
+- 🇬🇧 [**Tutorial in English**](tutorial/en/index.md) — 15 short lessons, from your first program to functions, arrays, turtle graphics and files.
+- 🇪🇸 [**Tutorial en español**](tutorial/es/index.md) — las mismas 15 lecciones. Los términos de programación (If, While, loop, Declare…) se mantienen en inglés.
 
 ## Download / Descargar
 
 Get the installer for your system from the [latest release](https://github.com/ejsoler/pseudora/releases/latest).
 Descarga el instalador para tu sistema desde la [última versión](https://github.com/ejsoler/pseudora/releases/latest).
+
+The first time you open it, your system may warn that the app is not signed. / La primera vez, tu sistema puede avisar que la app no está firmada: [how to open it / cómo abrirla](tutorial/en/15-install.md) ([español](tutorial/es/15-install.md)).
 
 ## Screenshots
 

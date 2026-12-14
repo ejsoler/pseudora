@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { LESSONS } from "../src/ui/tutorial-content";
+import { existsSync, readFileSync } from "node:fs";
+import { LESSONS, SHOTS } from "../src/ui/tutorial-content";
 import { EXAMPLES } from "../src/ui/examples";
 import { Interpreter } from "../src/core/interpreter";
 
@@ -16,6 +17,28 @@ describe("tutorial", () => {
     for (const l of LESSONS) {
       expect(l.title.en, l.id).not.toMatch(british);
       expect(l.body.en.replace(/<[^>]+>/g, " "), l.id).not.toMatch(british);
+    }
+  });
+  it("uses only pictures that exist, with a description in both languages", () => {
+    const used = new Set<string>();
+    for (const l of LESSONS) {
+      for (const lang of ["en", "es"] as const) {
+        for (const m of l.body[lang].matchAll(/\{\{shot:([\w-]+)\}\}/g)) {
+          used.add(m[1]);
+          expect(SHOTS[m[1]]?.alt[lang], `${l.id} ${m[1]} ${lang}`).toBeTruthy();
+          expect(SHOTS[m[1]]?.width, `${m[1]} width`).toBeGreaterThan(0);
+        }
+      }
+    }
+    expect(used.size).toBeGreaterThan(0);
+    for (const name of used) expect(existsSync(`public/tutorial/${name}.png`), name).toBe(true);
+  });
+  it("README and the website only show pictures that exist", () => {
+    for (const file of ["README.md", "docs/index.md"]) {
+      for (const m of readFileSync(file, "utf8").matchAll(/src="((?:docs\/)?images\/[^"]+)"/g)) {
+        const path = file === "README.md" ? m[1] : `docs/${m[1]}`;
+        expect(existsSync(path), `${file}: ${path}`).toBe(true);
+      }
     }
   });
   it("links only to examples that exist", () => {

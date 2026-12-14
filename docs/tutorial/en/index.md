@@ -24,6 +24,7 @@ Learn to program with flowcharts. These are the same lessons you find in the app
 12. [From flowchart to code](12-code.md)
 13. [Save, export and customize](13-save.md)
 14. [Reference: operators and functions](14-reference.md)
+15. [Installing and opening Pseudora](15-install.md)
 
 ---
 

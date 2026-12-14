@@ -1,7 +1,7 @@
 // The tutorial window: a list of lessons, an English/Spanish switch and "open example" buttons.
 import type { StmtKind } from "../core/model";
 import { shapeIcon } from "./render";
-import { LESSONS, type TutorialLang, UI_TEXT } from "./tutorial-content";
+import { LESSONS, SHOTS, type TutorialLang, UI_TEXT } from "./tutorial-content";
 
 const KEY_LANG = "pseudora.tutorial.lang";
 const KEY_LESSON = "pseudora.tutorial.lesson";
@@ -33,9 +33,14 @@ export function isFirstRun(): boolean {
   return load(KEY_SEEN) !== "1";
 }
 
-/** Replaces {{if}}-style markers with the block's shape. */
-function withIcons(html: string): string {
-  return html.replace(/\{\{(\w+)\}\}/g, (_m, kind: string) => shapeIcon(kind as StmtKind).replace('class="shape-icon', 'class="shape-icon inline'));
+/** Replaces {{if}}-style markers with the block's shape and {{shot:name}} with a picture. */
+function withIcons(html: string, lang: TutorialLang): string {
+  return html
+    .replace(/\{\{shot:([\w-]+)\}\}/g, (_m, name: string) => {
+      const shot = SHOTS[name];
+      return `<img class="tut-shot" src="tutorial/${name}.png" style="width:min(100%,${shot?.width ?? 400}px)" alt="${(shot?.alt[lang] ?? name).replace(/"/g, "&quot;")}">`;
+    })
+    .replace(/\{\{(\w+)\}\}/g, (_m, kind: string) => shapeIcon(kind as StmtKind).replace('class="shape-icon', 'class="shape-icon inline'));
 }
 
 export interface TutorialHooks {
@@ -93,7 +98,7 @@ export function openTutorial(hooks: TutorialHooks, startAt?: string): void {
     const example = lesson.example
       ? `<div class="tut-example"><button type="button" class="btn primary small" data-act="example">${t.openExample}: ${lesson.example}</button><p>${t.exampleHint}</p></div>`
       : "";
-    body.innerHTML = `<h3>${lesson.title[lang]}</h3>${withIcons(lesson.body[lang])}${example}`;
+    body.innerHTML = `<h3>${lesson.title[lang]}</h3>${withIcons(lesson.body[lang], lang)}${example}`;
     body.scrollTop = 0;
     (root.querySelector(".tut-count") as HTMLElement).textContent = `${index + 1} ${t.of} ${LESSONS.length}`;
     const prev = root.querySelector('[data-act="prev"]') as HTMLButtonElement;

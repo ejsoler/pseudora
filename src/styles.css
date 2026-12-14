@@ -456,3 +456,6 @@ body.no-side .side, body.no-side .splitter { display: none; }
 .update-error { color: var(--danger, #c0392b); }
 .btn.small.ghost { background: transparent; border-color: transparent; color: var(--muted); }
 .btn.small.ghost:hover { color: var(--text, inherit); }
+
+/* Pictures inside tutorial lessons */
+.tut-shot { display: block; max-width: 100%; height: auto; margin: 10px 0 4px; border-radius: 10px; border: 1px solid var(--border); }

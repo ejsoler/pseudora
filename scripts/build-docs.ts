@@ -1,9 +1,9 @@
 // Builds the tutorial web pages in docs/ from the same lessons the app shows.
 // Run with: npm run docs
-import { mkdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { LESSONS, type TutorialLang } from "../src/ui/tutorial-content";
+import { LESSONS, SHOTS, type TutorialLang } from "../src/ui/tutorial-content";
 import { EXAMPLES } from "../src/ui/examples";
 import { shapeIcon } from "../src/ui/render";
 import type { StmtKind } from "../src/core/model";
@@ -52,6 +52,13 @@ for (const [kind, [fill, stroke]] of Object.entries(COLORS)) {
   );
 }
 
+// ------------------------------------------------------------ lesson pictures
+// The pictures live in public/tutorial/ (the app uses them) and are copied to the website.
+for (const name of Object.keys(SHOTS)) {
+  mkdirSync(join(root, "images", "open"), { recursive: true });
+  copyFileSync(join(root, "..", "public", "tutorial", `${name}.png`), join(root, "images", "open", `${name}.png`));
+}
+
 // ------------------------------------------------------------ lesson pages
 
 const KOFI = '<a href="https://ko-fi.com/ejsoler"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" /></a>';
@@ -97,9 +104,13 @@ for (const lang of ["en", "es"] as TutorialLang[]) {
   LESSONS.forEach((lesson, i) => {
     const body = lesson.body[lang]
       .trim()
+      .replace(/\{\{shot:([\w-]+)\}\}/g, (_m, name: string) => {
+        const shot = SHOTS[name];
+        return `<img src="../../images/open/${name}.png" width="${shot?.width ?? 400}" alt="${(shot?.alt[lang] ?? name).replace(/"/g, "&quot;")}" style="max-width:100%;border:1px solid #d9dde5;border-radius:10px">`;
+      })
       .replace(/\{\{(\w+)\}\}/g, (_m, kind: string) => `<img src="../../images/blocks/${kind}.svg" alt="${NAMES[kind] ?? kind}" width="24" height="17" style="vertical-align:-3px">`);
     // One screenshot per lesson (docs/images/tutorial/NN-id.png), shared by both languages.
-    const shot = `<p><img src="../../images/tutorial/${fileName(i).replace(/\.md$/, ".png")}" alt="${lesson.title[lang].replace(/"/g, "&quot;")}" style="max-width:100%;border:1px solid #d9dde5;border-radius:6px"></p>`;
+    const shot = lesson.screenshot === false ? "" : `<p><img src="../../images/tutorial/${fileName(i).replace(/\.md$/, ".png")}" alt="${lesson.title[lang].replace(/"/g, "&quot;")}" style="max-width:100%;border:1px solid #d9dde5;border-radius:6px"></p>`;
     const example = lesson.example && EXAMPLES.some((e) => e.name === lesson.example) ? `\n\n<p>💡 ${t.example.replace("{name}", lesson.example)}</p>` : "";
     const nav = [
       i > 0 ? `[← ${t.prev}: ${LESSONS[i - 1].title[lang]}](${fileName(i - 1)})` : "",
@@ -111,7 +122,7 @@ for (const lang of ["en", "es"] as TutorialLang[]) {
     const other = `${t.otherLink.replace("index.md", "")}${fileName(i)}`;
     write(
       join(dir, fileName(i)),
-      `${frontMatter(`${i + 1}. ${lesson.title[lang]}`)}<sub>[${t.title}](index.md) · [${t.other}](${other})</sub>\n\n# ${i + 1}. ${lesson.title[lang]}\n\n${shot}\n\n${body}${example}\n\n---\n\n${nav}\n${support(t)}`,
+      `${frontMatter(`${i + 1}. ${lesson.title[lang]}`)}<sub>[${t.title}](index.md) · [${t.other}](${other})</sub>\n\n# ${i + 1}. ${lesson.title[lang]}\n\n${shot ? shot + "\n\n" : ""}${body}${example}\n\n---\n\n${nav}\n${support(t)}`,
     );
   });
 

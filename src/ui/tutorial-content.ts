@@ -1,6 +1,7 @@
 // Tutorial lessons in English and Spanish. The Spanish text keeps programming terms in English
 // (If, While, loop, Declare, Integer…) because those are the words used in the app and in code.
-// {{kind}} is replaced by the block's shape, e.g. {{if}}; <kbd> marks keys and buttons.
+// {{kind}} is replaced by the block's shape, e.g. {{if}}; {{shot:name}} by a picture from public/tutorial/;
+// <kbd> marks keys and buttons.
 
 export type TutorialLang = "en" | "es";
 
@@ -10,7 +11,27 @@ export interface Lesson {
   body: Record<TutorialLang, string>;
   /** Name of an entry in EXAMPLES that illustrates the lesson. */
   example?: string;
+  /** false: the lesson has its own pictures, so the web page does not add the editor screenshot on top. */
+  screenshot?: false;
 }
+
+/** Pictures used by {{shot:name}} (public/tutorial/name.png): width in CSS pixels (they are 2x) and descriptions. */
+export const SHOTS: Record<string, { width: number; alt: Record<TutorialLang, string> }> = {
+  "macos-not-opened": {
+    width: 280,
+    alt: {
+      en: "The macOS warning: “Pseudora.app” Not Opened, with the buttons Move to Trash and Done",
+      es: "La advertencia de macOS: “Pseudora.app” Not Opened, con los botones Move to Trash y Done",
+    },
+  },
+  "macos-open-anyway": {
+    width: 490,
+    alt: {
+      en: "System Settings, Privacy & Security, Security: “Pseudora.app” was blocked to protect your Mac, with the Open Anyway button",
+      es: "System Settings, Privacy & Security, Security: “Pseudora.app” was blocked to protect your Mac, con el botón Open Anyway",
+    },
+  },
+};
 
 export const LESSONS: Lesson[] = [
   {
@@ -427,6 +448,59 @@ export const LESSONS: Lesson[] = [
   <tr><td><code>Size(a)</code></td><td>cantidad de elementos de un array</td></tr>
   <tr><td><code>EndOfFile()</code></td><td>true cuando el archivo abierto no tiene más líneas</td></tr>
 </table>`,
+    },
+  },
+  {
+    id: "install",
+    title: { en: "Installing and opening Pseudora", es: "Instalar y abrir Pseudora" },
+    screenshot: false,
+    body: {
+      en: `
+<p>Pseudora is free and open source, but its installers are not signed by Apple or Microsoft (signing costs money every year). So your computer shows a warning the first time you open it. The app is safe if you downloaded it from the <a href="https://github.com/ejsoler/pseudora/releases/latest">official release page</a>. This is how to allow it. On a Mac you repeat these steps for every new version you install.</p>
+<h4>On a Mac</h4>
+<ol>
+  <li>Open the downloaded <code>.dmg</code> and drag <b>Pseudora</b> onto <b>Applications</b>.</li>
+  <li>Open Pseudora from Applications. macOS says <b>“Pseudora.app” Not Opened</b>. Click <b>Done</b> (not <b>Move to Trash</b>).
+    {{shot:macos-not-opened}}</li>
+  <li>Open <b>System Settings → Privacy &amp; Security</b> and scroll down to <b>Security</b>. Next to <i>“Pseudora.app” was blocked to protect your Mac</i>, click <b>Open Anyway</b>.
+    {{shot:macos-open-anyway}}</li>
+  <li>macOS asks for your password or Touch ID, and may ask you to confirm once more. Then Pseudora opens, and from then on it opens normally.</li>
+</ol>
+<p>Right-click → <b>Open</b> used to work for this, but macOS 15 (Sequoia) and later no longer allow it. Use <b>Open Anyway</b> as shown above.</p>
+<h4>On Windows</h4>
+<ol>
+  <li>Run the setup file you downloaded. Windows may show <b>Windows protected your PC</b>.</li>
+  <li>Click <b>More info</b>, then <b>Run anyway</b>.</li>
+</ol>
+<h4>On Linux</h4>
+<ul>
+  <li><b>.AppImage</b>: make it executable (right-click → Properties → allow executing, or <code>chmod +x Pseudora_*.AppImage</code>) and run it.</li>
+  <li><b>.deb</b> or <b>.rpm</b>: open it with your software installer, or on Debian and Ubuntu run <code>sudo apt install ./Pseudora_*.deb</code>.</li>
+</ul>
+<p>When a new version is out, the <b>Updates</b> window downloads the installer for you. Opening it brings you back to these steps.</p>`,
+      es: `
+<p>Pseudora es gratis y de código abierto, pero sus instaladores no están firmados por Apple ni por Microsoft (firmar cuesta dinero cada año). Por eso tu computadora muestra una advertencia la primera vez que lo abres. La app es segura si la descargaste de la <a href="https://github.com/ejsoler/pseudora/releases/latest">página oficial de versiones</a>. Así se permite. En una Mac repites estos pasos con cada versión nueva que instales.</p>
+<h4>En una Mac</h4>
+<ol>
+  <li>Abre el <code>.dmg</code> descargado y arrastra <b>Pseudora</b> a <b>Applications</b>.</li>
+  <li>Abre Pseudora desde Applications. macOS dice <b>“Pseudora.app” Not Opened</b>. Haz clic en <b>Done</b> (no en <b>Move to Trash</b>).
+    {{shot:macos-not-opened}}</li>
+  <li>Abre <b>System Settings → Privacy &amp; Security</b> y baja hasta <b>Security</b>. Junto a <i>“Pseudora.app” was blocked to protect your Mac</i>, haz clic en <b>Open Anyway</b>.
+    {{shot:macos-open-anyway}}</li>
+  <li>macOS te pide tu contraseña o Touch ID, y puede pedirte confirmar una vez más. Luego Pseudora se abre, y desde ese momento se abre normalmente.</li>
+</ol>
+<p>Si tu Mac está en español, esos nombres aparecen traducidos, en el mismo orden. Antes funcionaba clic derecho → <b>Open</b>, pero macOS 15 (Sequoia) y posteriores ya no lo permiten. Usa <b>Open Anyway</b> como se ve arriba.</p>
+<h4>En Windows</h4>
+<ol>
+  <li>Ejecuta el archivo de instalación que descargaste. Windows puede mostrar <b>Windows protected your PC</b> (<b>Windows protegió tu PC</b>).</li>
+  <li>Haz clic en <b>More info</b> (<b>Más información</b>) y luego en <b>Run anyway</b> (<b>Ejecutar de todos modos</b>).</li>
+</ol>
+<h4>En Linux</h4>
+<ul>
+  <li><b>.AppImage</b>: hazlo ejecutable (clic derecho → Propiedades → permitir ejecutar, o <code>chmod +x Pseudora_*.AppImage</code>) y ejecútalo.</li>
+  <li><b>.deb</b> o <b>.rpm</b>: ábrelo con tu instalador de software, o en Debian y Ubuntu ejecuta <code>sudo apt install ./Pseudora_*.deb</code>.</li>
+</ul>
+<p>Cuando hay una versión nueva, la ventana <b>Updates</b> descarga el instalador por ti. Al abrirlo vuelves a estos pasos.</p>`,
     },
   },
 ];

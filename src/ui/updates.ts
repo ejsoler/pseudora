@@ -191,7 +191,7 @@ const isMac = () => /Mac/i.test(navigator.userAgent) && !/iPhone|iPad/i.test(nav
 const isWindows = () => /Windows/i.test(navigator.userAgent);
 
 function installHint(): string {
-  if (isMac()) return "Opens the disk image. Quit Pseudora, then drag the new version to Applications to replace the old one.";
+  if (isMac()) return "Opens the disk image. Quit Pseudora, then drag the new version to Applications to replace the old one. macOS may block it the first time: see the last lesson of the tutorial.";
   if (isWindows()) return "Pseudora closes so the installer can replace it. Your flowcharts and settings are kept.";
   return "Your flowcharts and settings are kept.";
 }

@@ -42,12 +42,51 @@ Get the installer for your system from the [latest release](https://github.com/e
 | macOS (Apple Silicon or Intel) | `universal.dmg` (works on every Mac) |
 | Linux | `.AppImage`, `.deb` (Debian/Ubuntu) or `.rpm` (Fedora) |
 
-The installers are not signed yet, so the first time you open Pseudora your system may warn you:
+### Opening Pseudora for the first time
 
-- **macOS**: right-click Pseudora in Applications and choose **Open**, then **Open** again. If macOS says the app
-  "is damaged", run `xattr -dr com.apple.quarantine /Applications/Pseudora.app` in Terminal.
-- **Windows**: in the SmartScreen window choose **More info → Run anyway**.
-- **Linux (AppImage)**: make the file executable (`chmod +x Pseudora*.AppImage`) and run it.
+The installers are not signed by Apple or Microsoft (signing costs money every year), so your computer warns you the
+first time you open Pseudora. It is safe if you downloaded it from this page. On a Mac you repeat the steps for each
+new version you install.
+
+**macOS** (right-click → Open no longer works on macOS 15 and later):
+
+1. Open the `.dmg`, drag **Pseudora** to **Applications**, and open it. macOS says it was **Not Opened**. Click
+   **Done** (not **Move to Trash**).
+
+   <img src="docs/images/open/macos-not-opened.png" width="280" alt="The macOS warning: Pseudora.app Not Opened, with the buttons Move to Trash and Done">
+
+2. Open **System Settings → Privacy & Security** and scroll down to **Security**. Next to *"Pseudora.app" was blocked to
+   protect your Mac*, click **Open Anyway**.
+
+   <img src="docs/images/open/macos-open-anyway.png" width="490" alt="System Settings, Privacy & Security: Pseudora.app was blocked, with the Open Anyway button">
+
+3. Enter your password or use Touch ID, and confirm once more if asked. Pseudora opens, and from then on it opens normally.
+
+If you prefer Terminal: `xattr -dr com.apple.quarantine /Applications/Pseudora.app`
+
+**Windows**: if you see *Windows protected your PC*, click **More info**, then **Run anyway**.
+
+**Linux**: for the AppImage, make it executable (`chmod +x Pseudora*.AppImage`) and run it. For `.deb` or `.rpm`, open the
+file with your software installer.
+
+<details>
+<summary>En español</summary>
+
+Los instaladores no están firmados por Apple ni por Microsoft, así que la primera vez tu computadora muestra una
+advertencia. Es seguro si lo descargaste de esta página. En una Mac repites los pasos con cada versión nueva.
+
+**macOS** (clic derecho → Open ya no funciona en macOS 15 y posteriores):
+
+1. Abre el `.dmg`, arrastra **Pseudora** a **Applications** y ábrelo. macOS dice que **Not Opened**. Haz clic en **Done**
+   (no en **Move to Trash**).
+2. Abre **System Settings → Privacy & Security** y baja hasta **Security**. Junto a *"Pseudora.app" was blocked to protect
+   your Mac*, haz clic en **Open Anyway** (las mismas capturas de arriba).
+3. Escribe tu contraseña o usa Touch ID, y confirma otra vez si te lo pide. Pseudora se abre, y desde entonces abre normal.
+
+Si tu Mac está en español, los nombres aparecen traducidos, en el mismo orden. **Windows**: si ves *Windows protegió tu PC*,
+haz clic en **Más información** y luego en **Ejecutar de todos modos**.
+
+</details>
 
 ## Features
 
@@ -74,7 +113,7 @@ The installers are not signed yet, so the first time you open Pseudora your syst
 
 ## Tutorial
 
-14 short lessons, from a first program to functions, arrays, turtle graphics and files. They are inside the app
+15 short lessons, from a first program to functions, arrays, turtle graphics and files. They are inside the app
 (**Tutorial** button or `F1`) and also here as web pages:
 
 - [Tutorial in English](docs/tutorial/en/index.md)
