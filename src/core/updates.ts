@@ -49,3 +49,21 @@ export async function fetchLatestRelease(fetchFn: typeof fetch = fetch): Promise
   if (!res.ok) throw new Error(`GitHub answered ${res.status}.`);
   return parseRelease(await res.json());
 }
+
+/**
+ * What's new, as plain text for the Updates window: the release notes without the page's download and
+ * install sections (the window handles those), without Markdown marks and without tables.
+ */
+export function releaseNotesText(md: string): string {
+  const lines = md.replace(/\r/g, "").split("\n");
+  const cut = lines.findIndex((l) => /^#{1,4}\s*(download|install|requirements|getting started|first launch)/i.test(l));
+  const text = (cut > 0 ? lines.slice(0, cut) : lines)
+    .join("\n")
+    .replace(/\*\*|`/g, "")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/^#+\s*/gm, "")
+    .replace(/^\|.*\|$/gm, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  return text.length > 1200 ? text.slice(0, 1200).trimEnd() + "…" : text;
+}

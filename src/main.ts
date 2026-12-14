@@ -8,7 +8,7 @@ import { TurtleCanvas } from "./ui/turtle";
 import { chartPng, chartSvg, copyPng } from "./ui/export";
 import { applyScheme, openSchemeEditor } from "./ui/scheme";
 import { isFirstRun, openTutorial } from "./ui/tutorial";
-import { checkForUpdatesNow, checkForUpdatesOnStart, type UpdateHooks } from "./ui/updates";
+import { openUpdates, startUpdateChecks, subscribeUpdates, updateWaiting } from "./ui/updates";
 import { exportFprg, importFprg, looksLikeFprg } from "./core/fprg";
 import { findLayout, layoutWith, loadLayout, openLayoutPicker, saveLayout, type PanelName } from "./ui/layout";
 import { loadLanguage, openLanguagePicker, renderCode, renderLanguageButton, saveLanguage } from "./ui/codeview";
@@ -912,7 +912,7 @@ const commands: Record<string, () => void> = {
   "export-svg": () => void exportImage("svg"),
   layout: () => openLayoutPicker(layoutId, (id) => setLayout(id)),
   tutorial: () => showTutorial(),
-  updates: () => void checkForUpdatesNow(updateHooks),
+  updates: () => openUpdates(),
   colors: () => openSchemeEditor(() => setStatus("Color scheme saved.")),
   "clear-console": () => {
     consoleOut.innerHTML = "";
@@ -1046,18 +1046,16 @@ function showTutorial(): void {
 }
 
 // Greet new users once.
-const firstRun = isFirstRun();
-if (firstRun) showTutorial();
+if (isFirstRun()) showTutorial();
 
-// Updates: the toolbar button turns into "Update" while a newer version exists.
-const updateHooks: UpdateHooks = {
-  onResult: (newer) => {
-    const btn = $<HTMLButtonElement>('[data-cmd="updates"]');
-    btn.classList.toggle("has-update", !!newer);
-    btn.classList.toggle("icon-only", !newer);
-    btn.querySelector("span")!.hidden = !newer;
-    btn.title = newer ? `Pseudora ${newer} is available. Click for details.` : "Check for updates";
-  },
-};
-// Wait a moment so the check never slows down opening the app; skip the dialog over the tutorial or a run.
-setTimeout(() => void checkForUpdatesOnStart(updateHooks, () => !firstRun && !runner.active && !document.querySelector(".modal-backdrop")), 3000);
+// Updates are checked quietly in the background; a newer version only lights up the toolbar button.
+subscribeUpdates((u) => {
+  const btn = $<HTMLButtonElement>('[data-cmd="updates"]');
+  const waiting = updateWaiting(u);
+  btn.classList.toggle("has-update", waiting);
+  btn.classList.toggle("icon-only", !waiting);
+  btn.querySelector("span")!.hidden = !waiting;
+  btn.title = waiting ? `Pseudora ${u.info?.version} is available. Click for details.` : "Updates";
+  btn.setAttribute("aria-label", btn.title);
+});
+startUpdateChecks();

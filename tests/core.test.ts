@@ -370,7 +370,7 @@ describe("files from before the rename", () => {
   });
 });
 
-import { compareVersions, parseRelease, RELEASES_PAGE } from "../src/core/updates";
+import { compareVersions, parseRelease, RELEASES_PAGE, releaseNotesText } from "../src/core/updates";
 
 describe("update check", () => {
   it("compares versions numerically", () => {
@@ -386,6 +386,12 @@ describe("update check", () => {
   });
   it("never opens a link outside GitHub", () => {
     expect(parseRelease({ tag_name: "v9.9.9", html_url: "https://evil.example/download" }).url).toBe(RELEASES_PAGE);
+  });
+  it("shows the release notes as plain text, without the download table", () => {
+    const md = "**New:** a Help menu.\n\n- Faster runs\n- Fixes for the [code window](https://x.example)\n\n| System | Download |\n|---|---|\n| Mac | `dmg` |\n\n## Download\n\nGet it below.";
+    expect(releaseNotesText(md)).toBe("New: a Help menu.\n\n- Faster runs\n- Fixes for the code window");
+    expect(releaseNotesText("")).toBe("");
+    expect(releaseNotesText("x".repeat(2000)).length).toBeLessThanOrEqual(1201);
   });
   it("rejects answers without a version", () => {
     expect(() => parseRelease({ message: "Not Found" })).toThrow();

@@ -439,19 +439,20 @@ body.no-side .side, body.no-side .splitter { display: none; }
 /* Check for updates */
 .tb.updates.has-update { color: var(--accent); font-weight: 600; }
 .tb.updates.has-update svg { stroke: var(--accent); }
-.update-notes {
-  max-height: 220px; overflow: auto; white-space: pre-wrap; margin: 0 0 14px;
-  padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px;
-  background: var(--panel, transparent); font-size: 13px; line-height: 1.45;
-}
+.update-notes { max-height: 200px; overflow: auto; white-space: pre-wrap; font-size: 13px; line-height: 1.45; }
 
-/* In-app update: progress while downloading and installing */
-.update-progress { display: none; margin: 0 0 14px; }
-.modal-body.installing .update-progress,
-.update-progress:has(.update-status.failed) { display: block; }
-.modal-body.installing .update-notes,
-.modal-body.installing .update-help,
-.modal-body.installing .field.check { display: none; }
-.update-bar { width: 100%; height: 10px; accent-color: var(--accent); }
-.update-status { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
-.update-status.failed { color: var(--danger, #c0392b); }
+/* Updates window */
+.updates-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.updates-head p { margin: 0; }
+.update-card { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin: 0 0 12px; }
+.update-card h3 { margin: 0 0 2px; font-size: 15px; }
+.update-card h4 { margin: 0 0 8px; font-size: 13px; }
+.update-card p { margin: 6px 0 0; }
+.update-card .small { font-size: 12.5px; }
+.update-progress { display: flex; align-items: center; gap: 10px; margin: 10px 0 2px; }
+.update-bar { flex: 1; height: 8px; accent-color: var(--accent); }
+.update-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.update-spacer { flex: 1; }
+.update-error { color: var(--danger, #c0392b); }
+.btn.small.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+.btn.small.ghost:hover { color: var(--text, inherit); }

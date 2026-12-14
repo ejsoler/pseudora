@@ -72,9 +72,6 @@ function fieldHtml(f: Field): string {
   }
 }
 
-/** Returned by onOk to keep the dialog open without showing a message (a long task is running). */
-export const KEEP_OPEN = "\u0000keep-open";
-
 export interface DialogOptions {
   title: string;
   help?: string;
@@ -84,8 +81,6 @@ export interface DialogOptions {
   cancelLabel?: string | null;
   onMount?: (root: HTMLElement) => void;
   onCancel?: () => void;
-  /** Return false to ignore Cancel, Escape and clicks outside (for example while installing). */
-  canCancel?: () => boolean;
   wide?: boolean;
   /** Return an error message to keep the dialog open, or null to close it. */
   onOk: (root: HTMLElement) => string | null;
@@ -115,7 +110,6 @@ export function openDialog(opts: DialogOptions): void {
     document.removeEventListener("keydown", onKey, true);
   };
   const cancel = () => {
-    if (opts.canCancel && !opts.canCancel()) return;
     opts.onCancel?.();
     close();
   };
@@ -133,7 +127,6 @@ export function openDialog(opts: DialogOptions): void {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const msg = opts.onOk(root);
-    if (msg === KEEP_OPEN) return;
     if (msg) {
       error.textContent = msg;
       error.hidden = false;
