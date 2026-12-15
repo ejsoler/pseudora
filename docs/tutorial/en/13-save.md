@@ -11,6 +11,7 @@ title: "13. Save, export and customize"
 <ul>
   <li><kbd>Save</kbd> (<kbd>Ctrl+S</kbd>) stores your flowchart as a <code>.pseudora</code> file; <kbd>Open</kbd> (<kbd>Ctrl+O</kbd>) loads it again.</li>
   <li><kbd>Open</kbd> also reads <b>Flowgorithm</b> programs (<code>.fprg</code>), and the menu next to <kbd>Save</kbd> can save in that format, so you can share programs with Flowgorithm users.</li>
+  <li><kbd>Open</kbd> reads <b>RAPTOR</b> flowcharts (<code>.rap</code>, the current and the older file format) and the menu can <b>Save as RAPTOR (.rap)</b>. RAPTOR has no variable types and no Declare blocks, so Pseudora guesses the types when it opens a file and turns Declare blocks into assignments when it saves. A notice after opening or saving lists what could not be converted.</li>
   <li><kbd>Copy Image</kbd> puts the flowchart in the clipboard, ready to paste into a document. <kbd>Export Image</kbd> saves a PNG and <kbd>Export SVG</kbd> a vector file that stays sharp at any size.</li>
   <li><kbd>Colors</kbd> changes the color of each kind of block (try <b>Monochrome</b> for printing).</li>
   <li>The theme button switches between <b>System</b>, <b>Light</b> and <b>Dark</b>.</li>

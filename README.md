@@ -103,6 +103,7 @@ haz clic en **Más información** y luego en **Ejecutar de todos modos**.
   Lua, MATLAB, NetRexx, Nim, Pascal, Perl, PHP, PowerShell, Python, QBasic, Ruby, Rust, Scala, Smalltalk, Swift,
   Transact-SQL, TypeScript, VBA, Excel (VBA), Visual Basic .NET and three pseudocode styles (Gaddis, IB and Pseudora's own).
 - **Flowgorithm files**: open and save `.fprg` programs (see below).
+- **RAPTOR files**: open and save `.rap` flowcharts, including the older binary format (see below).
 - **Updates**, like in the Penumbra app: Pseudora checks GitHub quietly after it starts and twice a day, and a newer
   version only lights up the toolbar button. The **Updates** window shows what is new and downloads the installer to
   your Downloads folder, checking its SHA-256. Then you open it: on a Mac it opens the disk image and you drag the new
@@ -135,6 +136,26 @@ format of the file you opened, and the menu next to Save offers **Save as Flowgo
 - Pseudora-only blocks (Pen color/width, the file blocks, Input prompts) are exported with Flowgorithm's own blocks
   where possible (a prompt becomes an Output before the Input) or as comments, with a notice.
 - The file's `created`/`edited` history is written back exactly as it was; it is never generated for new files.
+
+## RAPTOR files (.rap)
+
+**Open** reads RAPTOR flowcharts, both the XML format of the current RAPTOR (2022 and later) and the binary format of
+older versions (which newer RAPTOR asks you to rename to `.oldrap`). The menu next to Save offers
+**Save as RAPTOR (.rap)…**, which writes the XML format. Opening a RAPTOR file never overwrites it: **Save** asks where to put the Pseudora copy.
+
+- Converted both ways: Assignment, Input, Output, Call, Selection (If), Loop, comments, procedures with parameters.
+- RAPTOR has no variable types or Declare blocks. On open, Pseudora adds a Declare block per variable and guesses its
+  type from how it is used (Real when it cannot tell); on save, Declare blocks become assignments (`x:=0`).
+- RAPTOR's Loop stops when its condition is true, so `While c` is saved as a Loop that stops when `not c`.
+- RAPTOR counts array positions from 1 and Pseudora from 0, so positions are shifted by one both ways.
+- RAPTOR has no returned values: a Pseudora function that returns a value is saved as a procedure with an extra output
+  parameter, and a call such as `y = F(x)` as `F(x, y)`. When opening a RAPTOR file, output parameters are read as
+  ordinary parameters (the value is not sent back) and a notice says so.
+- RAPTOR cannot assign a comparison to a variable (`ok = n > 5`), so that becomes an If block that sets true or false.
+- RAPTOR does not accept some variable names (`number`, `pi`, `max`, `min`, `random`, `sqrt`...): they are saved with an
+  underscore added (`number_`).
+- Pseudora blocks and functions RAPTOR does not have (turtle, files, `EndOfFile`...) are saved as comments, with a notice.
+- The file was checked with RAPTOR's own code (see `tests/raptor.test.ts`), not by opening it in its window.
 
 ## Expressions
 
@@ -171,7 +192,7 @@ packages listed in `.github/workflows/build.yml`.
 npm install
 npm run app:dev      # run the desktop app with hot reload
 npm run dev          # or run only the UI in a browser at http://localhost:1420
-npm test             # interpreter, code generator, Flowgorithm and tutorial tests
+npm test             # interpreter, code generator, Flowgorithm, RAPTOR and tutorial tests
 npm run docs         # rebuild the tutorial pages in docs/
 npm run docs:shots   # retake the README and tutorial screenshots (needs Chrome)
 npm run app:build    # build the installer for the current OS
@@ -212,6 +233,7 @@ src/core/codegen.ts        code generators for Python, JavaScript, Java, C++, C#
 src/core/templates.ts      template engine for the other 29 languages
 src/core/langs/            one definition per language (C-like, scripting, classic, pseudocode)
 src/core/fprg.ts           Flowgorithm .fprg import and export
+src/core/raptor.ts         RAPTOR .rap import (XML and binary) and export (XML)
 src/ui/render.ts           flowchart auto-layout and SVG rendering
 src/ui/dialogs.ts          block and function editors
 src/ui/runner.ts           run / pause / step / input control

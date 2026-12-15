@@ -4,22 +4,30 @@ import type { Program } from "./core/model";
 
 export const isTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
-export type FileFormat = "pseudora" | "fprg";
+export type FileFormat = "pseudora" | "fprg" | "rap";
 const FORMAT_FILTERS: Record<FileFormat, { name: string; extensions: string[] }> = {
   pseudora: { name: "Pseudora Flowchart", extensions: ["pseudora"] },
   fprg: { name: "Flowgorithm Program", extensions: ["fprg"] },
+  rap: { name: "RAPTOR Flowchart", extensions: ["rap"] },
 };
 // .cgm is the extension used before the app was renamed to Pseudora; those files still open.
-const OPEN_FILTERS = [{ name: "Flowcharts (Pseudora, Flowgorithm)", extensions: ["pseudora", "cgm", "fprg"] }, FORMAT_FILTERS.pseudora, FORMAT_FILTERS.fprg];
+const OPEN_FILTERS = [
+  { name: "Flowcharts (Pseudora, Flowgorithm, RAPTOR)", extensions: ["pseudora", "cgm", "fprg", "rap", "oldrap"] },
+  FORMAT_FILTERS.pseudora,
+  FORMAT_FILTERS.fprg,
+  { name: "RAPTOR Flowchart", extensions: ["rap", "oldrap"] },
+];
 
 export function formatOf(name: string): FileFormat {
-  return /\.fprg$/i.test(name) ? "fprg" : "pseudora";
+  return /\.fprg$/i.test(name) ? "fprg" : /\.(rap|oldrap)$/i.test(name) ? "rap" : "pseudora";
 }
 
 export interface OpenedFile {
   path: string | null;
   name: string;
   content: string;
+  /** The file's bytes, for RAPTOR files (older ones are binary). */
+  bytes?: Uint8Array;
 }
 
 export async function openFile(): Promise<OpenedFile | null> {
@@ -28,16 +36,22 @@ export async function openFile(): Promise<OpenedFile | null> {
     const { invoke } = await import("@tauri-apps/api/core");
     const path = await open({ multiple: false, directory: false, filters: OPEN_FILTERS });
     if (!path || Array.isArray(path)) return null;
+    if (formatOf(path) === "rap") {
+      const bytes = new Uint8Array(await invoke<ArrayBuffer>("read_binary_file", { path }));
+      return { path, name: baseName(path), content: "", bytes };
+    }
     const content = await invoke<string>("read_text_file", { path });
     return { path, name: baseName(path), content };
   }
   return new Promise((resolve) => {
     const input = document.createElement("input");
     input.type = "file";
-    input.accept = ".pseudora,.cgm,.fprg,application/json,text/xml";
+    input.accept = ".pseudora,.cgm,.fprg,.rap,.oldrap,application/json,text/xml";
     input.onchange = async () => {
       const file = input.files?.[0];
-      resolve(file ? { path: null, name: file.name, content: await file.text() } : null);
+      if (!file) return resolve(null);
+      if (formatOf(file.name) === "rap") return resolve({ path: null, name: file.name, content: "", bytes: new Uint8Array(await file.arrayBuffer()) });
+      resolve({ path: null, name: file.name, content: await file.text() });
     };
     input.click();
   });
@@ -58,10 +72,11 @@ export async function saveFile(
     if (!target) {
       const { save } = await import("@tauri-apps/plugin-dialog");
       const first = formatOf(suggestedName);
-      const filters = first === "fprg" ? [FORMAT_FILTERS.fprg, FORMAT_FILTERS.pseudora] : [FORMAT_FILTERS.pseudora, FORMAT_FILTERS.fprg];
+      const all = [FORMAT_FILTERS.pseudora, FORMAT_FILTERS.fprg, FORMAT_FILTERS.rap];
+      const filters = [FORMAT_FILTERS[first], ...all.filter((f) => f !== FORMAT_FILTERS[first])];
       target = await save({ defaultPath: suggestedName, filters });
       if (!target) return null;
-      if (!/\.(pseudora|fprg)$/i.test(target)) target += `.${first}`;
+      if (!/\.(pseudora|fprg|rap)$/i.test(target)) target += `.${first}`;
     }
     const format = formatOf(target);
     await invoke("write_text_file", { path: target, contents: render(format) });
@@ -69,7 +84,7 @@ export async function saveFile(
   }
   const format = formatOf(suggestedName);
   const content = render(format);
-  const blob = new Blob([content], { type: format === "fprg" ? "text/xml" : "application/json" });
+  const blob = new Blob([content], { type: format === "pseudora" ? "application/json" : "text/xml" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = suggestedName;

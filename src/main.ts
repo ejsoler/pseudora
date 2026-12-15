@@ -10,6 +10,7 @@ import { applyScheme, openSchemeEditor } from "./ui/scheme";
 import { isFirstRun, openTutorial } from "./ui/tutorial";
 import { openUpdates, startUpdateChecks, subscribeUpdates, updateWaiting } from "./ui/updates";
 import { exportFprg, importFprg, looksLikeFprg } from "./core/fprg";
+import { exportRaptor, importRaptor, looksLikeRaptor } from "./core/raptor";
 import { findLayout, layoutWith, loadLayout, openLayoutPicker, saveLayout, type PanelName } from "./ui/layout";
 import { loadLanguage, openLanguagePicker, renderCode, renderLanguageButton, saveLanguage } from "./ui/codeview";
 import type { Language } from "./core/codegen";
@@ -569,11 +570,12 @@ function showSaveMenu(): void {
   showPopup(
     r.left,
     r.bottom + 4,
-    item("save", "Save", `${mod}S`) + item("save-as", "Save As…", `${mod}⇧S`) + `<div class="sep"></div>` + item("fprg", "Save as Flowgorithm (.fprg)…") + item("native", "Save as Pseudora (.pseudora)…"),
+    item("save", "Save", `${mod}S`) + item("save-as", "Save As…", `${mod}⇧S`) + `<div class="sep"></div>` + item("fprg", "Save as Flowgorithm (.fprg)…") + item("rap", "Save as RAPTOR (.rap)…") + item("native", "Save as Pseudora (.pseudora)…"),
     (a) => {
       if (a === "save") void saveFile();
       if (a === "save-as") void saveFile(true);
       if (a === "fprg") void saveFile(true, "fprg");
+      if (a === "rap") void saveFile(true, "rap");
       if (a === "native") void saveFile(true, "pseudora");
     },
   );
@@ -776,7 +778,12 @@ async function openFile(): Promise<void> {
   try {
     const f = await platform.openFile();
     if (!f) return;
-    if (looksLikeFprg(f.content, f.name)) {
+    if (f.bytes && looksLikeRaptor(f.bytes, f.name)) {
+      const { program: p, notes } = importRaptor(f.bytes);
+      // no path: Save asks where to put it, so the original RAPTOR file is never overwritten by mistake
+      loadProgram(p, null, f.name.replace(/\.(rap|oldrap)$/i, ".pseudora"));
+      setStatus([`Opened the RAPTOR flowchart ${f.name}.`, ...notes].join(" "));
+    } else if (looksLikeFprg(f.content, f.name)) {
       const { program: p, notes } = importFprg(f.content);
       loadProgram(p, f.path, f.name);
       setStatus([`Opened the Flowgorithm program ${f.name}.`, ...notes].join(" "));
@@ -791,12 +798,17 @@ async function openFile(): Promise<void> {
 /** Saves in the current file's format. Save As lets you pick .pseudora or .fprg; `as` forces one. */
 async function saveFile(saveAs = false, as?: platform.FileFormat): Promise<void> {
   try {
-    const base = fileName.replace(/\.(pseudora|cgm|fprg)$/i, "");
+    const base = fileName.replace(/\.(pseudora|cgm|fprg|rap|oldrap)$/i, "");
     const format = as ?? platform.formatOf(fileName);
     const suggested = `${base}.${format}`;
     let notes: string[] = [];
     const saved = await platform.saveFile(saveAs || as ? null : filePath, suggested, (fmt) => {
       if (fmt === "pseudora") return JSON.stringify(program, null, 2);
+      if (fmt === "rap") {
+        const r = exportRaptor(program);
+        notes = r.notes;
+        return r.xml;
+      }
       const out = exportFprg(program);
       notes = out.notes;
       return out.xml;
@@ -806,7 +818,7 @@ async function saveFile(saveAs = false, as?: platform.FileFormat): Promise<void>
     if (platform.isTauri) filePath = path;
     fileName = path.split(/[\\/]/).pop() ?? path;
     setDirty(false);
-    setStatus([`Saved ${fileName}${saved.format === "fprg" ? " in Flowgorithm format" : ""}.`, ...notes].join(" "));
+    setStatus([`Saved ${fileName}${saved.format === "fprg" ? " in Flowgorithm format" : saved.format === "rap" ? " in RAPTOR format" : ""}.`, ...notes].join(" "));
   } catch (e) {
     await platform.showError((e as Error).message ?? String(e));
   }
