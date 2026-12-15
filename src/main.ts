@@ -1,4 +1,4 @@
-import { cloneStmt, locate, newProgram, newStmt, parseProgramFile, walk, childLists, programUses, NO_FIELDS, TURTLE_KINDS, type Program, type Stmt, type StmtKind } from "./core/model";
+import { cloneStmt, declareBefore, declaredNames, locate, newProgram, newStmt, parseProgramFile, walk, childLists, programUses, NO_FIELDS, TURTLE_KINDS, type Program, type Stmt, type StmtKind } from "./core/model";
 import { describeFrame, endBlockId, startBlockId, type Interpreter } from "./core/interpreter";
 import { Renderer, blockLabel, shapeIcon, type Slot } from "./ui/render";
 import { editBlock, editFunction, programProperties } from "./ui/dialogs";
@@ -410,13 +410,22 @@ function insertNew(kind: StmtKind, slot: Slot): void {
     });
     return;
   }
-  editBlock(stmt, (apply) =>
-    mutate(() => {
-      apply();
-      slot.list.splice(slot.index, 0, stmt);
-      selectedId = stmt.id;
-    }),
+  editBlock(
+    stmt,
+    (apply, extras) =>
+      mutate(() => {
+        apply();
+        slot.list.splice(slot.index, 0, stmt);
+        if (extras?.declare) declareBefore(slot.list, slot.index, extras.declare.name, extras.declare.type);
+        selectedId = stmt.id;
+      }),
+    isDeclared,
   );
+}
+
+/** Whether the current function already has a parameter or a Declare block with this name. */
+function isDeclared(name: string): boolean {
+  return declaredNames(currentFunc()).has(name.toLowerCase());
 }
 
 function editSelected(id: string): void {
@@ -430,13 +439,19 @@ function editSelected(id: string): void {
   if (!found) return;
   // Edit a copy so Cancel leaves the block untouched; apply on the real block through mutate.
   const copy = JSON.parse(JSON.stringify(found.stmt)) as Stmt;
-  editBlock(copy, (apply) =>
-    mutate(() => {
-      apply();
-      const live = findStmt(id);
-      // Replace the block (not merge), so options that were turned off are really removed.
-      if (live) live.list[live.index] = copy;
-    }),
+  editBlock(
+    copy,
+    (apply, extras) =>
+      mutate(() => {
+        apply();
+        const live = findStmt(id);
+        // Replace the block (not merge), so options that were turned off are really removed.
+        if (live) {
+          live.list[live.index] = copy;
+          if (extras?.declare) declareBefore(live.list, live.index, extras.declare.name, extras.declare.type);
+        }
+      }),
+    isDeclared,
   );
 }
 

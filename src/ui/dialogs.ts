@@ -1,5 +1,5 @@
 // Modal dialogs for editing blocks and function properties.
-import { DATA_TYPES, splitNames, type DataType, type Func, type Program, type Stmt } from "../core/model";
+import { DATA_TYPES, plainVariable, splitNames, type DataType, type Func, type Program, type Stmt } from "../core/model";
 import { checkIdentifier, parseExpr, parseTarget } from "../core/expr";
 
 export function esc(s: string): string {
@@ -32,7 +32,7 @@ const TITLES: Record<Stmt["kind"], string> = {
 const HELP: Record<Stmt["kind"], string> = {
   declare: "Creates variables. Separate several names with commas.",
   assign: "Stores the result of an expression in a variable.",
-  input: "Reads a value typed by the user into a variable. The prompt is shown first, on the same line where the user types.",
+  input: "Reads a value typed by the user into a variable. The prompt is shown first, on the same line where the user types. A variable that does not exist yet can be declared here.",
   output: "Shows a value in the console. Join texts with &.",
   if: "Runs the True branch when the condition holds, the False branch otherwise.",
   while: "Repeats the body while the condition is true. Checked before each pass.",
@@ -165,7 +165,61 @@ function checkTarget(src: string): string | null {
 
 const typeOptions = DATA_TYPES.map((t) => [t, t] as [string, string]);
 
-export function editBlock(s: Stmt, onSave: (apply: () => void) => void): void {
+/**
+ * The Input block's "Declare this variable" option follows the variable being typed: it is offered (and
+ * ticked, until the user chooses otherwise) only for a plain name that does not exist yet.
+ */
+function wireDeclareOption(root: HTMLElement, isDeclared: (name: string) => boolean): void {
+  const variable = root.querySelector("#f-variable") as HTMLInputElement;
+  const box = root.querySelector("#f-declare") as HTMLInputElement;
+  const typeField = root.querySelector('[data-key="declareType"]') as HTMLElement;
+  const hint = root.querySelector(".declare-hint") as HTMLElement;
+  let touched = false;
+  box.addEventListener("change", () => {
+    touched = true;
+    sync();
+  });
+  const sync = () => {
+    const raw = variable.value.trim();
+    const name = plainVariable(raw);
+    let note = "";
+    if (!raw) {
+      box.disabled = true;
+      box.checked = false;
+    } else if (!name) {
+      box.disabled = true;
+      box.checked = false;
+      if (raw.includes("[")) note = "An array element such as a[i] cannot be declared here. Declare the array with a Declare block.";
+    } else if (checkIdentifier(name)) {
+      box.disabled = true;
+      box.checked = false;
+    } else if (isDeclared(name)) {
+      box.disabled = true;
+      box.checked = false;
+      note = `${name} is already declared.`;
+    } else {
+      box.disabled = false;
+      if (!touched) box.checked = true;
+      note = box.checked ? `A Declare block for ${name} will be added above this block.` : `${name} is not declared yet. Tick the box to add its Declare block.`;
+    }
+    typeField.hidden = !box.checked;
+    hint.hidden = !note;
+    hint.textContent = note;
+  };
+  variable.addEventListener("input", sync);
+  sync();
+}
+
+/** What an Input block asks the editor to add next to it. */
+export interface InputExtras {
+  declare?: { name: string; type: DataType };
+}
+
+/**
+ * `isDeclared` tells whether a variable name already exists in the function being edited; the Input
+ * block uses it to offer declaring its variable right there (the editor then adds the Declare block).
+ */
+export function editBlock(s: Stmt, onSave: (apply: () => void, extras?: InputExtras) => void, isDeclared: (name: string) => boolean = () => true): void {
   let fields: Field[] = [];
   switch (s.kind) {
     case "declare":
@@ -186,6 +240,8 @@ export function editBlock(s: Stmt, onSave: (apply: () => void) => void): void {
       fields = [
         { key: "prompt", label: "Prompt (optional)", type: "text", value: s.prompt ?? "", placeholder: 'e.g. "Enter your age: "' },
         { key: "variable", label: "Variable", type: "text", value: s.variable, placeholder: "e.g. age" },
+        { key: "declare", label: "Declare this variable (adds a Declare block above this one)", type: "check", value: false },
+        { key: "declareType", label: "Type", type: "select", value: "Integer", options: typeOptions },
       ];
       break;
     case "output":
@@ -294,8 +350,9 @@ export function editBlock(s: Stmt, onSave: (apply: () => void) => void): void {
   openDialog({
     title: `${TITLES[s.kind]} block`,
     help: HELP[s.kind],
-    bodyHtml: fields.map(fieldHtml).join(""),
+    bodyHtml: fields.map(fieldHtml).join("") + (s.kind === "input" ? '<p class="help declare-hint" hidden></p>' : ""),
     onMount: (root) => {
+      if (s.kind === "input") wireDeclareOption(root, isDeclared);
       if (s.kind === "declare") {
         const box = root.querySelector("#f-isArray") as HTMLInputElement;
         const sizeField = root.querySelector('[data-key="size"]') as HTMLElement;
@@ -332,11 +389,17 @@ export function editBlock(s: Stmt, onSave: (apply: () => void) => void): void {
           const prompt = val(root, "prompt");
           const err = checkTarget(val(root, "variable")) ?? (prompt ? checkExpr(prompt, "the prompt") : null);
           if (err) return err;
-          onSave(() => {
-            s.variable = val(root, "variable");
-            if (prompt) s.prompt = prompt;
-            else delete s.prompt;
-          });
+          const name = plainVariable(val(root, "variable"));
+          const box = root.querySelector("#f-declare") as HTMLInputElement;
+          const declare = name && box.checked && !box.disabled ? { name, type: val(root, "declareType") as DataType } : undefined;
+          onSave(
+            () => {
+              s.variable = val(root, "variable");
+              if (prompt) s.prompt = prompt;
+              else delete s.prompt;
+            },
+            declare ? { declare } : undefined,
+          );
           return null;
         }
         case "output": {

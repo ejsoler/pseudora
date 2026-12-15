@@ -138,13 +138,15 @@ export const LESSONS: Lesson[] = [
 <pre>"You are " &amp; age &amp; " years old"</pre>
 <p>Untick <b>Start a new line</b> to keep writing on the same line.</p>
 <p>{{input}} <b>Input</b> waits for the user to type a value and stores it in a variable. When the program reaches it, a box appears under the Console: type the value and press <kbd>Enter</kbd>. If the value doesn't match the variable's type (for example, letters for an Integer), Pseudora asks again.</p>
-<p><b>Prompt:</b> fill in the Input's <b>Prompt</b> to show a question first, for example <code>"Enter your age: "</code>. The user types the answer on the same line. Like Output, it can join texts and values: <code>"Grade " &amp; i &amp; ": "</code>.</p>`,
+<p><b>Prompt:</b> fill in the Input's <b>Prompt</b> to show a question first, for example <code>"Enter your age: "</code>. The user types the answer on the same line. Like Output, it can join texts and values: <code>"Grade " &amp; i &amp; ": "</code>.</p>
+<p><b>Declare:</b> an Input needs its variable to exist. In the Input box, tick <b>Declare this variable</b> and choose its <b>Type</b>: Pseudora adds the {{declare}} <b>Declare</b> block right above the Input for you. It is ticked automatically when the variable is new.</p>`,
       es: `
 <p>{{output}} <b>Output</b> escribe un valor en la Console. Une textos y valores con <code>&amp;</code>:</p>
 <pre>"You are " &amp; age &amp; " years old"</pre>
 <p>Desmarca <b>Start a new line</b> para seguir escribiendo en la misma línea.</p>
 <p>{{input}} <b>Input</b> espera a que el usuario escriba un valor y lo guarda en una variable. Cuando el programa llega ahí, aparece un cuadro debajo de la Console: escribe el valor y presiona <kbd>Enter</kbd>. Si el valor no coincide con el tipo de la variable (por ejemplo, letras para un Integer), Pseudora lo vuelve a pedir.</p>
-<p><b>Prompt:</b> llena el campo <b>Prompt</b> del Input para mostrar una pregunta primero, por ejemplo <code>"Entre su edad: "</code>. El usuario escribe la respuesta en la misma línea. Igual que en Output, puedes unir textos y valores: <code>"Nota " &amp; i &amp; ": "</code>.</p>`,
+<p><b>Prompt:</b> llena el campo <b>Prompt</b> del Input para mostrar una pregunta primero, por ejemplo <code>"Entre su edad: "</code>. El usuario escribe la respuesta en la misma línea. Igual que en Output, puedes unir textos y valores: <code>"Nota " &amp; i &amp; ": "</code>.</p>
+<p><b>Declare:</b> un Input necesita que su variable exista. En el cuadro del Input, marca <b>Declare this variable</b> y elige su <b>Type</b>: Pseudora agrega el bloque {{declare}} <b>Declare</b> justo encima del Input. Se marca solo cuando la variable es nueva.</p>`,
     },
   },
   {

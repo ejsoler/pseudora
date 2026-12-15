@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { newFunction, newProgram, newStmt, parseProgramFile, type Program, type Stmt } from "../src/core/model";
+import { declareBefore, declaredNames, newFunction, newProgram, newStmt, parseProgramFile, plainVariable, type Program, type Stmt } from "../src/core/model";
 import { describeFrame, Interpreter, RuntimeError } from "../src/core/interpreter";
 import { parseExpr } from "../src/core/expr";
 import { generateCode, LANGUAGES } from "../src/core/codegen";
@@ -395,5 +395,36 @@ describe("update check", () => {
   });
   it("rejects answers without a version", () => {
     expect(() => parseRelease({ message: "Not Found" })).toThrow();
+  });
+});
+
+
+describe("declaring a variable from an Input block", () => {
+  it("knows which names a function already has", () => {
+    const f = newFunction("Total");
+    f.params = [{ name: "Amount", type: "Real", isArray: false }];
+    f.body = [s("declare", { names: "count, Sum", type: "Integer" }), s("if", { condition: "true", then: [s("declare", { names: "inner", type: "String" })], else: [] })];
+    const names = declaredNames(f);
+    for (const n of ["amount", "count", "sum", "inner"]) expect(names.has(n), n).toBe(true);
+    expect(names.has("age")).toBe(false);
+  });
+  it("offers only plain variable names", () => {
+    expect(plainVariable("age")).toBe("age");
+    expect(plainVariable("  total_2 ")).toBe("total_2");
+    expect(plainVariable("scores[i]")).toBeNull();
+    expect(plainVariable("2cool")).toBeNull();
+    expect(plainVariable("")).toBeNull();
+  });
+  it("adds the Declare block right before the Input, and the program then runs", () => {
+    const p = newProgram();
+    const input = s("input", { variable: "age", prompt: '"Age: "' });
+    p.functions[0].body = [input, s("output", { expression: 'age & " years"' })];
+    declareBefore(p.functions[0].body, 0, "age", "Integer");
+    const [first, second] = p.functions[0].body;
+    expect(first.kind).toBe("declare");
+    expect(first).toMatchObject({ names: "age", type: "Integer", isArray: false });
+    expect(second).toBe(input);
+    expect(generateCode(p, "Python")).toContain("age = 0");
+    expect(run(p, ["42"])).toBe("Age: 42 years\n");
   });
 });

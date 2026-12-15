@@ -90,7 +90,7 @@ haz clic en **Más información** y luego en **Ejecutar de todos modos**.
 
 ## Features
 
-- **Blocks**: Declare, Assign, Input (with an optional prompt), Output, If, While, For, Do, Call, Comment, Breakpoint,
+- **Blocks**: Declare, Assign, Input (with an optional prompt, and it can declare its own variable), Output, If, While, For, Do, Call, Comment, Breakpoint,
   turtle graphics (Forward, Turn, Pen, Home, Clear) and text files (Open, Read, Write, Close).
 - **Functions** with parameters (arrays are passed by reference) and return values; recursion works.
 - **Run, pause, step and stop** at 5 speeds. The current block is highlighted and the view follows calls into functions.

@@ -290,6 +290,29 @@ export function walk(list: Stmt[], fn: (s: Stmt) => void): void {
   }
 }
 
+/** Names a function can already use, in lowercase: its parameters and every variable it declares. */
+export function declaredNames(f: Func): Set<string> {
+  const names = new Set<string>(f.params.map((p) => p.name.toLowerCase()));
+  walk(f.body, (s) => {
+    if (s.kind === "declare") for (const n of splitNames(s.names)) names.add(n.toLowerCase());
+  });
+  return names;
+}
+
+/** The variable an Input block reads into, when it is a plain name (not an array element like a[i]). */
+export function plainVariable(target: string): string | null {
+  const t = target.trim();
+  return /^[A-Za-z_]\w*$/.test(t) ? t : null;
+}
+
+/** Puts a new Declare block for `name` just before position `index` of `list`, and returns it. */
+export function declareBefore(list: Stmt[], index: number, name: string, type: DataType): Stmt {
+  const decl = newStmt("declare");
+  Object.assign(decl, { names: name, type });
+  list.splice(index, 0, decl);
+  return decl;
+}
+
 export function splitNames(names: string): string[] {
   return names
     .split(",")
